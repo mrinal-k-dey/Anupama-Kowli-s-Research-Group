@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economic Analysis &amp; Market Studies | Anupama Kowli's Research Group, IIT Bombay</title>
+<meta name="description" content="Research group at the Department of Electrical Engineering, IIT Bombay, working on smart buildings, energy data analytics and electricity markets.">
+<link rel="icon" type="image/png" href="photos/site/iitb-logo.png">
+<script>window.__resources = {'https://unpkg.com/react@18.3.1/umd/react.production.min.js': './code/react.production.min.js', 'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js': './code/react-dom.production.min.js'};</script>
+<script src="./code/support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    html{scroll-behavior:smooth;}
+    body{margin:0; background:#FFFFFF; color:#16212B; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+    a{color:inherit;}
+    @keyframes ddPulseA{0%,100%{background-color:rgba(168,101,15,0)}50%{background-color:rgba(168,101,15,0.12)}}
+    @keyframes ddPulseC{0%,100%{background-color:rgba(122,59,107,0)}50%{background-color:rgba(122,59,107,0.12)}}
+    @keyframes ddPulseB{0%,100%{background-color:rgba(30,128,116,0)}50%{background-color:rgba(30,128,116,0.12)}}
+      .tw-on::after{content:'';display:inline-block;width:0.08em;height:0.9em;margin-left:0.08em;vertical-align:-0.08em;background:#A8650F;animation:twBlink .8s steps(1) infinite;}
+    @keyframes twBlink{50%{opacity:0;}}
+    /* site: smooth menus, pop-ups and phone layout */
+    html{scrollbar-gutter:stable; -webkit-text-size-adjust:100%;}
+    .nav-btn{display:none;}
+    .dd{opacity:0; visibility:hidden; transform:translateX(-50%) translateY(-6px) !important; transition:opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;}
+    .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{opacity:1; visibility:visible; transform:translateX(-50%) !important;}
+    .lb-prev, .lb-next, .lb-x{z-index:30 !important;}
+    .cv-wrap button{white-space:nowrap;}
+    section[id]{scroll-margin-top:64px;}
+    .lb{touch-action:pinch-zoom; overscroll-behavior:contain;}
+    .stk{will-change:transform, opacity;}
+    button, a{-webkit-tap-highlight-color:rgba(168,101,15,0.12); touch-action:manipulation;}
+    @media (hover:none){[style*="rgba(22,33,43,0.95) 0%"], [style*="rgba(22, 33, 43, 0.95) 0%"]{display:none !important;}}
+    @media (max-width:900px){
+      nav{background:#FFFFFF !important; backdrop-filter:none !important;}
+      .nav-row{flex-wrap:nowrap !important; padding:8px 20px !important; min-height:56px !important;}
+      .nav-row > a{font-size:16px !important; min-width:0;}
+      .nav-row > a img{height:38px !important;}
+      .nav-btn{display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin-right:-8px; padding:0; border:0; background:none; color:#16212B; cursor:pointer; flex-shrink:0;}
+      .nav-btn path{transition:transform 0.25s ease, opacity 0.2s ease; transform-origin:12px 12px;}
+      .nav-open .nav-btn path:nth-child(1){transform:translateY(5px) rotate(45deg);}
+      .nav-open .nav-btn path:nth-child(2){opacity:0;}
+      .nav-open .nav-btn path:nth-child(3){transform:translateY(-5px) rotate(-45deg);}
+      .nav-list{position:absolute; top:100%; left:0; right:0; display:block !important; background:#FFFFFF; padding:6px 20px 18px !important; border-bottom:1px solid rgba(22,33,43,0.12); box-shadow:rgba(22,33,43,0.14) 0 18px 30px; max-height:calc(100vh - 58px); max-height:calc(100dvh - 58px); overflow-y:auto; overscroll-behavior:contain; white-space:normal !important; opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;}
+      .nav-open .nav-list{opacity:1; visibility:visible; transform:none;}
+      .nav-list > li{border-bottom:1px solid rgba(22,33,43,0.08);}
+      .nav-list > li:last-child{border-bottom:0;}
+      .nav-list > li > a{display:flex !important; align-items:center; justify-content:space-between; min-height:46px; font-size:13px !important; border-bottom:0 !important;}
+      .nav-list > li > a > span{font-size:12px !important; transition:transform 0.25s ease;}
+      .has-dd.open > a > span{transform:rotate(180deg) !important;}
+      .nav-list .dd, .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{position:static !important; opacity:1; visibility:hidden; transform:none !important; max-width:none !important; min-width:0 !important; border:0 !important; box-shadow:none !important; padding:0 0 0 12px !important; max-height:0; overflow:hidden; transition:max-height 0.3s ease, visibility 0.3s;}
+      .has-dd.open > .dd{visibility:visible !important; max-height:340px;}
+      .dd a{animation:none !important; padding:11px 8px !important; font-size:13px !important;}
+      footer > div:first-child{grid-template-columns:1fr 1fr !important; gap:30px 20px !important;}
+      footer > div:first-child > div:first-child{grid-column:1 / -1;}
+      footer a{padding-top:8px !important; padding-bottom:8px !important;}
+      .lb .stk{width:88vw !important; height:calc(100vh - 230px) !important; height:calc(100dvh - 230px) !important; top:calc(50% - 40px) !important; filter:none !important;}
+      .lb .stk-auto{height:auto !important; width:min(90vw, calc((100vh - 240px) * var(--r))) !important;}
+      .lb-prev, .lb-next{top:auto !important; bottom:16px !important; transform:none !important; z-index:30;}
+      .lb-prev{left:16px !important;} .lb-next{right:16px !important;}
+      .lb-x{top:14px !important; right:14px !important; z-index:30;}
+      .lb-cap{width:auto !important; left:20px !important; right:20px !important; font-size:12px !important; transform:none !important; max-width:none !important;}
+    }
+    @media (max-width:700px){
+      [style*="padding: 0px 32px"], [style*="padding: 18px 32px"]{padding-left:20px !important; padding-right:20px !important;}
+      section[style*="padding: 72px 0px"], section[style*="padding: 80px 0px"], section[style*="padding: 88px 0px"], section[style*="padding: 96px 0px"]{padding-top:48px !important; padding-bottom:48px !important;}
+      section [style*="grid-template-columns: 1fr 1fr"], section [style*="grid-template-columns: repeat(2"], section [style*="grid-template-columns: repeat(3"], section [style*="grid-template-columns: 1fr auto 1fr"], section [style*="minmax(320px"]{grid-template-columns:minmax(0, 1fr) !important;}
+      section .team-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:12px !important;}
+      .team-grid > div > div:last-child{padding:12px !important;}
+      .team-grid a, .team-grid button{white-space:nowrap;}
+      .cv-wrap{padding:0 !important;} .cv-wrap > div{border:0 !important; border-radius:0 !important;} #cv-scroll{padding:10px 10px 4px !important;}
+      section .prow{grid-template-columns:34px minmax(0, 1fr) !important; gap:6px 10px !important; padding:20px 0 !important;}
+      section .prow > *{grid-column:2;} section .prow > *:first-child{grid-column:1;}
+      #news [style*="height: 100%"]{height:auto !important;} #news a[style*="margin-top: auto"]{margin-top:18px !important;}
+      [style*="text-align: justify"]{text-align:left !important;}
+      .hero-key{display:none !important;} .hero-art{opacity:0.25 !important;}
+      .lb .lb-cap-side{left:70px !important; right:70px !important; bottom:20px !important;}
+      .prow-head{display:none !important;}
+      input, textarea, select{font-size:16px !important;}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition-duration:0.01ms !important; scroll-behavior:auto !important;}}
+  </style>
+</helmet>
+
+<nav style="position: sticky; top: 0px; z-index: 50; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+  <div class="nav-row" style="max-width: 1180px; margin: 0px auto; padding: 10px 32px; display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; flex-wrap: wrap;">
+    <a href="index.html#home" style="font-family: Fraunces, serif; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; text-decoration: none; color: inherit;"><img src="photos/site/iitb-logo.png" decoding="async" alt="IIT Bombay logo" style="height: 44px; width: auto; display: block; flex-shrink: 0;"><span style="color: rgb(168, 101, 15);">Anupama Kowli's</span> Research Group</a>
+    <button class="nav-btn" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg></button>
+    <ul class="nav-list" style="display: flex; gap: 13px; list-style: none; margin: 0px; padding: 0px; align-items: center; white-space: nowrap; flex-wrap: wrap; row-gap: 8px;">
+      <li><a tabindex="0" href="index.html#home" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Home</a></li>
+      <li><a tabindex="0" href="about.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">About</a></li>
+      <li class="has-dd" style="position: relative;">
+        <a role="button" tabindex="0" style="cursor: pointer; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(22, 33, 43); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid #A8650F; display: inline-flex; align-items: center; gap: 4px;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Research <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 190px; max-width: 190px; padding: 20px 8px 8px; z-index: 60; white-space: normal;">
+          <a href="smart-buildings.html" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Smart Buildings &amp; Automation</a>
+          <a href="energy-analytics.html" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Data-Driven Energy Analytics &amp; Digitalization</a>
+          <a href="market-studies.html" style="animation: ddPulseC 2.6s ease-in-out 0.9s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(122, 59, 107); background: rgb(243, 244, 246); text-decoration: none;">Economic Analysis &amp; Market Studies for Modern Grids</a>
+        </div>
+      </li>
+      <li class="has-dd" style="position: relative;">
+        <a role="button" tabindex="0" style="cursor: pointer; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Publications &amp; Projects <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 240px; padding: 20px 8px 8px; z-index: 60;">
+          <a href="publications.html" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Publications</a>
+          <a href="projects.html" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Projects</a>
+        </div>
+      </li>
+      <li class="has-dd" style="position: relative;">
+        <a tabindex="0" href="team.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Team <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 200px; padding: 20px 8px 8px; z-index: 60;">
+          <a href="team.html#pi" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Professor</a>
+          <a href="team.html#alumni" style="animation: ddPulseC 2.6s ease-in-out 0.9s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Alumni</a>
+          <a href="team.html#admin" style="animation: ddPulseA 2.6s ease-in-out 1.3s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Admin Staff</a>
+          <a href="team.html#gallery" style="animation: ddPulseB 2.6s ease-in-out 1.7s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Gallery</a>
+          <a href="team.html#postdocs" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Postdoctoral Fellows</a>
+          <a href="team.html#current" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Current Students</a>
+        </div>
+      </li>
+      <li><a tabindex="0" href="news.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">News &amp; Blogs</a></li>
+      <li><a tabindex="0" href="contact.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header style="position: relative; padding: 72px 0px 56px; overflow: hidden; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+  <div style="position: absolute; inset: 0px; background-image: linear-gradient(rgba(22, 33, 43, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 33, 43, 0.12) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(black, transparent 85%); opacity: 0.5;"></div>
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; position: relative; z-index: 2;">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <h1 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(28px, 4vw, 42px); max-width: 22ch; line-height: 1.05; margin: 0px;">Economic Analysis &amp; Market Studies for Modern Grids</h1>
+      <div style="width: 56px; height: 48px; flex-shrink: 0; color: rgb(122, 59, 107);"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; display: block;">
+        <g style="transform-origin:32px 28px;"><animateTransform attributeName="transform" type="scale" values="1 1;0.12 1;1 1" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite"></animateTransform><circle cx="32" cy="28" r="16" stroke="currentColor" stroke-width="2"></circle><path d="M26 20 h12 M26 25 h12 M36 20 c0 6 -5 5 -8 5 l9 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></g>
+        <line x1="10" y1="52" x2="54" y2="52" stroke="currentColor" stroke-width="1.4" opacity="0.35"></line>
+        <polygon points="0,-3.5 6,0 0,3.5" fill="currentColor"><animateMotion dur="1.6s" repeatCount="indefinite" path="M10,52 L50,52"></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.6s" repeatCount="indefinite"></animate></polygon>
+        <line x1="10" y1="59" x2="54" y2="59" stroke="currentColor" stroke-width="1.4" opacity="0.35"></line>
+        <polygon points="0,-3.5 -6,0 0,3.5" fill="currentColor"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M54,59 L14,59"></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.6s" begin="0.8s" repeatCount="indefinite"></animate></polygon>
+      </svg></div>
+    </div>
+    <p data-tw="30" style="max-width: 62ch; font-size: 17px; color: rgb(22, 33, 43); margin-top: 18px;">Tariff design, peer-to-peer energy sharing, prosumer economics, community storage, and electricity markets.</p>
+  </div>
+</header>
+
+<section style="padding: 72px 0px;">
+  <div style="max-width: 780px; margin: 0px auto; padding: 0px 32px;">
+    <p style="font-size: 18px; color: rgb(22, 33, 43); margin: 0px 0px 26px; line-height: 1.7;">As distributed generation, storage, and flexible demand grow, the economic structures that price and settle electricity need to evolve with them. This theme studies how markets, tariffs, and incentive mechanisms should be designed for a grid with far more decentralized, uncertain, and price-responsive participants than the one they were originally built for.</p>
+    <p style="font-size: 18px; color: rgb(22, 33, 43); margin: 0px; line-height: 1.7;">Work spans the theory of dynamic and stochastic electricity markets, tariff and mechanism design for demand response, and the economics of peer-to-peer energy sharing and community storage among prosumers.</p>
+  </div>
+</section>
+
+<section style="padding: 0px 0px 88px;">
+  <style>
+    @keyframes ddRise{0%{transform:translateY(5px);opacity:0.2;}30%{opacity:1;}70%{opacity:1;}100%{transform:translateY(-6px);opacity:0.2;}}
+    @media (max-width: 860px){ .dd-story{grid-template-columns: 1fr !important; gap: 20px !important;} }
+  </style>
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <h2 data-tw="44" style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(24px, 2.8vw, 30px); margin: 0px 0px 14px;">From a flat price to a price signal.</h2>
+    <p style="color: rgb(22, 33, 43); font-size: 16px; max-width: none; margin: 0px 0px 40px;">When every hour costs the same, demand piles up at the evening peak. A step tariff — a higher rate in the peak block and lower rates when supply is plentiful — gives flexible customers a reason to move their use. That is the idea behind tariff design and demand response mechanisms.</p>
+    <div class="dd-story" style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: center;">
+
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 3px; padding: 26px 22px 22px; text-align: center;">
+        <div data-tw="38" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: rgb(168, 101, 15); margin-bottom: 14px;">Flat tariff</div>
+        <svg viewBox="0 0 320 190" style="width: 100%; height: auto; display: block;"><line x1="20" y1="150" x2="300" y2="150" stroke="#5B6B78" stroke-width="1.4"/><text x="20" y="164" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">0h</text><text x="93" y="164" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">6h</text><text x="166" y="164" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">12h</text><text x="239" y="164" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">18h</text><text x="300" y="164" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">24h</text><path d="M20,150 L20.0,121.5 L32.2,124.3 L44.3,126.2 L56.5,126.2 L68.7,124.3 L80.9,116.8 L93.0,97.8 L105.2,83.5 L117.4,93.0 L129.6,107.2 L141.7,112.0 L153.9,113.9 L166.1,113.9 L178.3,114.8 L190.4,113.9 L202.6,110.1 L214.8,97.8 L227.0,78.8 L239.1,59.8 L251.3,55.0 L263.5,62.6 L275.7,78.8 L287.8,102.5 L300.0,113.9 L300,150 Z" fill="#1E8074" fill-opacity="0.18" stroke="#1E8074" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="20" y1="93.0" x2="300" y2="93.0" stroke="#7A3B6B" stroke-width="2.4" stroke-dasharray="5 4"/>
+<circle cx="251.3" cy="55.0" r="4" fill="#A8650F"><animate attributeName="r" values="3;9;3" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="241" y="47" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#A8650F;">peak stress</text>
+<text x="24" y="87" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#7A3B6B;">same price all day</text><rect x="20" y="176" width="9" height="7" fill="#1E8074" opacity="0.5"/><text x="33" y="183" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Demand</text><line x1="88" y1="180" x2="102" y2="180" stroke="#7A3B6B" stroke-width="2.4" stroke-dasharray="4 3"/><text x="106" y="183" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Flat tariff</text></svg>
+        <div style="color: rgb(91, 107, 120); font-size: 13.5px; margin-top: 14px;">One rate all day — no signal to avoid the peak.</div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0px 6px;">
+        <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 20px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; white-space: nowrap;">
+          <span style="color: rgb(22, 33, 43);">Renewable share</span><span style="font-size: 10.5px; color: rgb(30, 128, 116);"><span style="display: inline-block; animation: ddRise 1.4s ease-in-out infinite;">↑</span> rising</span>
+        </div>
+        <div style="font-size: 26px; color: rgb(91, 107, 120); line-height: 1;">⟶</div>
+        <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 20px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; white-space: nowrap;">
+          <span style="color: rgb(22, 33, 43);">Price volatility</span><span style="font-size: 10.5px; color: rgb(168, 101, 15);"><span style="display: inline-block; animation: ddRise 1.4s ease-in-out infinite;">↑</span> growing</span>
+        </div>
+      </div>
+
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 3px; padding: 26px 22px 22px; text-align: center;">
+        <div data-tw="38" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: rgb(168, 101, 15); margin-bottom: 14px;">Step tariff</div>
+        <svg viewBox="0 0 320 190" style="width: 100%; height: auto; display: block;"><line x1="20" y1="150" x2="300" y2="150" stroke="#5B6B78" stroke-width="1.4"/><text x="20" y="164" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">0h</text><text x="93" y="164" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">6h</text><text x="166" y="164" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">12h</text><text x="239" y="164" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">18h</text><text x="300" y="164" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">24h</text><path fill="#1E8074" fill-opacity="0.18" stroke="#1E8074" stroke-width="1.8" stroke-linejoin="round" d="M20,150 L20.0,121.5 L32.2,124.3 L44.3,126.2 L56.5,126.2 L68.7,124.3 L80.9,116.8 L93.0,97.8 L105.2,83.5 L117.4,93.0 L129.6,107.2 L141.7,112.0 L153.9,113.9 L166.1,113.9 L178.3,114.8 L190.4,113.9 L202.6,110.1 L214.8,97.8 L227.0,78.8 L239.1,59.8 L251.3,55.0 L263.5,62.6 L275.7,78.8 L287.8,102.5 L300.0,113.9 L300,150 Z"><animate attributeName="d" dur="6s" repeatCount="indefinite" keyTimes="0;0.15;0.5;0.85;1" values="M20,150 L20.0,121.5 L32.2,124.3 L44.3,126.2 L56.5,126.2 L68.7,124.3 L80.9,116.8 L93.0,97.8 L105.2,83.5 L117.4,93.0 L129.6,107.2 L141.7,112.0 L153.9,113.9 L166.1,113.9 L178.3,114.8 L190.4,113.9 L202.6,110.1 L214.8,97.8 L227.0,78.8 L239.1,59.8 L251.3,55.0 L263.5,62.6 L275.7,78.8 L287.8,102.5 L300.0,113.9 L300,150 Z;M20,150 L20.0,121.5 L32.2,124.3 L44.3,126.2 L56.5,126.2 L68.7,124.3 L80.9,116.8 L93.0,97.8 L105.2,83.5 L117.4,93.0 L129.6,107.2 L141.7,112.0 L153.9,113.9 L166.1,113.9 L178.3,114.8 L190.4,113.9 L202.6,110.1 L214.8,97.8 L227.0,78.8 L239.1,59.8 L251.3,55.0 L263.5,62.6 L275.7,78.8 L287.8,102.5 L300.0,113.9 L300,150 Z;M20,150 L20.0,113.9 L32.2,115.8 L44.3,116.8 L56.5,116.8 L68.7,115.8 L80.9,112.0 L93.0,102.5 L105.2,94.9 L117.4,97.8 L129.6,97.8 L141.7,91.1 L153.9,88.2 L166.1,88.2 L178.3,91.1 L190.4,93.0 L202.6,94.9 L214.8,94.9 L227.0,91.1 L239.1,87.3 L251.3,87.3 L263.5,91.1 L275.7,94.9 L287.8,102.5 L300.0,110.1 L300,150 Z;M20,150 L20.0,113.9 L32.2,115.8 L44.3,116.8 L56.5,116.8 L68.7,115.8 L80.9,112.0 L93.0,102.5 L105.2,94.9 L117.4,97.8 L129.6,97.8 L141.7,91.1 L153.9,88.2 L166.1,88.2 L178.3,91.1 L190.4,93.0 L202.6,94.9 L214.8,94.9 L227.0,91.1 L239.1,87.3 L251.3,87.3 L263.5,91.1 L275.7,94.9 L287.8,102.5 L300.0,110.1 L300,150 Z;M20,150 L20.0,121.5 L32.2,124.3 L44.3,126.2 L56.5,126.2 L68.7,124.3 L80.9,116.8 L93.0,97.8 L105.2,83.5 L117.4,93.0 L129.6,107.2 L141.7,112.0 L153.9,113.9 L166.1,113.9 L178.3,114.8 L190.4,113.9 L202.6,110.1 L214.8,97.8 L227.0,78.8 L239.1,59.8 L251.3,55.0 L263.5,62.6 L275.7,78.8 L287.8,102.5 L300.0,113.9 L300,150 Z"/></path>
+<path d="M20.0,121.5 H93.0 V97.8 H141.7 V121.5 H227.0 V55.0 H287.8 V107.2 H300.0" fill="none" stroke="#7A3B6B" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="257" y="48" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#7A3B6B;">peak-rate block</text>
+<text x="117" y="64" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#1E8074;">load shifts</text>
+<g stroke="#1E8074" stroke-width="1.6" fill="none"><line x1="227" y1="102" x2="178" y2="102"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.15;0.4;0.8;1" dur="6s" repeatCount="indefinite"/></line><polyline points="183,98 178,102 183,106"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.15;0.4;0.8;1" dur="6s" repeatCount="indefinite"/></polyline></g><rect x="20" y="176" width="9" height="7" fill="#1E8074" opacity="0.5"/><text x="33" y="183" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Demand</text><line x1="88" y1="180" x2="102" y2="180" stroke="#7A3B6B" stroke-width="2.4" /><text x="106" y="183" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Step tariff (by time block)</text></svg>
+        <div style="color: rgb(91, 107, 120); font-size: 13.5px; margin-top: 14px;">Rates change by time block; flexible demand moves off the peak.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 0px 0px 88px;">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+      <div style="background: rgb(243, 244, 246); border-radius: 3px; padding: 24px 22px; border-top: 3px solid rgb(122, 59, 107); display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A3B6B" stroke-width="1.6" style="flex-shrink:0;"><line x1="12" y1="20" x2="12" y2="5"></line><g><animateTransform attributeName="transform" type="rotate" values="-10 12 5;10 12 5;-10 12 5" dur="2.6s" repeatCount="indefinite"></animateTransform><line x1="5" y1="6" x2="19" y2="6"></line><line x1="5" y1="6" x2="5" y2="8"></line><line x1="19" y1="6" x2="19" y2="8"></line><circle cx="5" cy="10" r="2"></circle><circle cx="19" cy="10" r="2"></circle></g></svg>
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px;">Electricity Market Design</h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14.5px; margin: 0px;">Dynamic competitive equilibria and pricing under uncertainty, volatility, and physical grid constraints.</p>
+        <div style="max-height: {{ pubListHeight }}px; overflow-y: auto; margin-top: 16px; padding-right: 22px;">
+          <a href="https://link.springer.com/chapter/10.1007/978-1-4614-1605-0_2" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(243,237,242); box-shadow: inset 3px 0 0 rgb(122,59,107), 0 6px 14px -8px rgba(122,59,107,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Dynamic Competitive Equilibria in Electricity Markets</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Wang, Negrete-Pincetic, Kowli, Shafieepoorfard, Meyn, Shanbhag</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(122, 59, 107); white-space: nowrap;">Springer 2012</span></div></a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/5717327" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(243,237,242); box-shadow: inset 3px 0 0 rgb(122,59,107), 0 6px 14px -8px rgba(122,59,107,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">The Value of Volatile Resources in Electricity Markets</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Meyn, Negrete-Pincetic, Wang, Kowli, Shafieepoorfard</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(122, 59, 107); white-space: nowrap;">IEEE CDC 2010</span></div></a>
+        </div>
+      </div>
+      <div style="background: rgb(243, 244, 246); border-radius: 3px; padding: 24px 22px; border-top: 3px solid rgb(122, 59, 107); display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A3B6B" style="flex-shrink:0;"><circle cx="12" cy="12" r="1.6" fill="#7A3B6B" stroke="none"></circle><circle cx="12" cy="12" r="5" stroke-width="1.4" opacity="0.7"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="2s" repeatCount="indefinite"></animate></circle><circle cx="12" cy="12" r="9" stroke-width="1.4" opacity="0.35"><animate attributeName="opacity" values="0.35;0;0.35" dur="2s" begin="0.4s" repeatCount="indefinite"></animate></circle></svg>
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px;">Demand Response Mechanisms</h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14.5px; margin: 0px;">Signalling and incentive design so that demand response resources report their flexibility truthfully.</p>
+        <div style="max-height: {{ pubListHeight }}px; overflow-y: auto; margin-top: 16px; padding-right: 22px;">
+          <a href="https://arxiv.org/abs/2302.12770" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(243,237,242); box-shadow: inset 3px 0 0 rgb(122,59,107), 0 6px 14px -8px rgba(122,59,107,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Signalling for Electricity Demand Response: When is Truth Telling Optimal?</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Aïd, Kowli, Kulkarni</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(122, 59, 107); white-space: nowrap;">arXiv 2023</span></div></a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/5589407" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(246,240,245); box-shadow: inset 3px 0 0 rgb(122,59,107), 0 6px 14px -8px rgba(122,59,107,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">A Successful Implementation with the Smart Grid: Demand Response Resources</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Kowli, Negrete-Pincetic, Gross</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(122, 59, 107); white-space: nowrap;">2010</span></div></a>
+        </div>
+      </div>
+      <div style="background: rgb(243, 244, 246); border-radius: 3px; padding: 24px 22px; border-top: 3px solid rgb(122, 59, 107); display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A3B6B" stroke-width="1.6" style="flex-shrink:0;"><circle cx="5" cy="12" r="3"></circle><circle cx="19" cy="12" r="3"></circle><line x1="8" y1="12" x2="16" y2="12" opacity="0.4"></line><circle r="1.4" cy="12" fill="#7A3B6B" stroke="none"><animate attributeName="cx" values="8;16;8" dur="2.2s" repeatCount="indefinite"></animate></circle></svg>
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px;">Peer-to-Peer Energy Sharing</h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14.5px; margin: 0px;">Economics of community energy sharing and storage among prosumers in Indian residences.</p>
+        <div style="max-height: {{ pubListHeight }}px; overflow-y: auto; margin-top: 16px; padding-right: 22px;">
+          <a href="https://link.springer.com/chapter/10.1007/978-3-031-74741-0_5" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(243,237,242); box-shadow: inset 3px 0 0 rgb(122,59,107), 0 6px 14px -8px rgba(122,59,107,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Investigations on Community Energy Sharing in Indian Residences</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Kalojiya, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(122, 59, 107); white-space: nowrap;">EI.A 2024</span></div></a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/11364945" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(243,237,242); box-shadow: inset 3px 0 0 rgb(122,59,107), 0 6px 14px -8px rgba(122,59,107,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Tariff Impact Analysis on Peer-to-Peer Energy Sharing in Residential Communities</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Kalojiya, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(122, 59, 107); white-space: nowrap;">ICPS 2025</span></div></a>
+          <a href="https://www.sciencedirect.com/science/article/pii/S0038092X24000951" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(243,237,242); box-shadow: inset 3px 0 0 rgb(122,59,107), 0 6px 14px -8px rgba(122,59,107,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Handling Forecast Uncertainty and Variability in Solar Generation to Mitigate Schedule Deviation Penalties</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Raj, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(122, 59, 107); white-space: nowrap;">Solar Energy · 2024</span></div></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 0px 0px 88px;">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <h2 data-tw="44" style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(24px, 2.8vw, 30px); margin: 0px 0px 14px;">Neighbours as a market.</h2>
+    <p style="color: rgb(22, 33, 43); font-size: 16px; max-width: none; margin: 0px 0px 40px;">A home with surplus solar usually sells to the grid at a low price while its neighbour buys at a high one. Peer-to-peer sharing lets them trade directly at a price in between — and the economics of getting that price right is what this work studies.</p>
+    <div class="dd-story" style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: center;">
+
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 3px; padding: 26px 22px 22px; text-align: center;">
+        <div data-tw="38" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: rgb(168, 101, 15); margin-bottom: 14px;">Trading only via the grid</div>
+        <svg viewBox="0 0 320 190" style="width: 100%; height: auto; display: block;"><g opacity="1"><line x1="160" y1="70" x2="160" y2="22" stroke="#5B6B78" stroke-width="2.2"/><line x1="148" y1="22" x2="172" y2="22" stroke="#5B6B78" stroke-width="2.2"/><line x1="160" y1="34" x2="148" y2="70" stroke="#5B6B78" stroke-width="2"/><line x1="160" y1="34" x2="172" y2="70" stroke="#5B6B78" stroke-width="2"/><line x1="153" y1="48" x2="167" y2="48" stroke="#5B6B78" stroke-width="1.6"/><text x="160" y="84" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Grid</text></g><polygon points="14,128 49,100 84,128" fill="none" stroke="#16212B" stroke-width="2"/>
+<rect x="16" y="128" width="66" height="40" fill="none" stroke="#16212B" stroke-width="2"/>
+<rect x="42" y="145" width="14" height="23" fill="none" stroke="#16212B" stroke-width="1.5"/>
+<rect x="23" y="136" width="12" height="12" fill="#A8650F" opacity="0.5"/><rect x="63" y="136" width="12" height="12" fill="#A8650F" opacity="0.5"/><polygon points="52,108 69,118 74,112 57,102" fill="#1E8074" opacity="0.8"/><circle cx="26" cy="88" r="6" fill="#A8650F" opacity="0.3" stroke="#A8650F" stroke-width="1.5"/><text x="49" y="182" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Home A · has PV</text><polygon points="236,128 271,100 306,128" fill="none" stroke="#16212B" stroke-width="2"/>
+<rect x="238" y="128" width="66" height="40" fill="none" stroke="#16212B" stroke-width="2"/>
+<rect x="264" y="145" width="14" height="23" fill="none" stroke="#16212B" stroke-width="1.5"/>
+<rect x="245" y="136" width="12" height="12" fill="#A8650F" opacity="0.5"/><rect x="285" y="136" width="12" height="12" fill="#A8650F" opacity="0.5"/><text x="271" y="182" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Home B · buys power</text><path d="M80,104 Q100,50 142,44" fill="none" stroke="#1E8074" stroke-width="1.8" stroke-dasharray="3 4" opacity="0.7"/><circle r="3.4" fill="#1E8074"><animateMotion dur="2s" begin="0s" repeatCount="indefinite" path="M80,104 Q100,50 142,44"/></circle><path d="M178,44 Q222,50 244,104" fill="none" stroke="#A8650F" stroke-width="1.8" stroke-dasharray="3 4" opacity="0.7"/><circle r="3.4" fill="#A8650F"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M178,44 Q222,50 244,104"/></circle><text x="30" y="50" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#1E8074;">sells at</text><text x="30" y="61" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#1E8074;">feed-in rate</text><text x="290" y="50" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#A8650F;">buys at</text><text x="290" y="61" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#A8650F;">retail rate</text></svg>
+        <div style="color: rgb(91, 107, 120); font-size: 13.5px; margin-top: 14px;">Surplus sold at the low feed-in rate, power bought at the high retail rate — the gap is lost value.</div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0px 6px;">
+        <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 20px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; white-space: nowrap;">
+          <span style="color: rgb(22, 33, 43);">Rooftop PV</span><span style="font-size: 10.5px; color: rgb(30, 128, 116);"><span style="display: inline-block; animation: ddRise 1.4s ease-in-out infinite;">↑</span> rising</span>
+        </div>
+        <div style="font-size: 26px; color: rgb(91, 107, 120); line-height: 1;">⟶</div>
+        <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 20px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; white-space: nowrap;">
+          <span style="color: rgb(22, 33, 43);">Community storage</span><span style="font-size: 10.5px; color: rgb(168, 101, 15);"><span style="display: inline-block; animation: ddRise 1.4s ease-in-out infinite;">↑</span> growing</span>
+        </div>
+      </div>
+
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 3px; padding: 26px 22px 22px; text-align: center;">
+        <div data-tw="38" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: rgb(168, 101, 15); margin-bottom: 14px;">Peer-to-peer sharing</div>
+        <svg viewBox="0 0 320 190" style="width: 100%; height: auto; display: block;"><g opacity="1"><line x1="160" y1="70" x2="160" y2="22" stroke="#5B6B78" stroke-width="2.2"/><line x1="148" y1="22" x2="172" y2="22" stroke="#5B6B78" stroke-width="2.2"/><line x1="160" y1="34" x2="148" y2="70" stroke="#5B6B78" stroke-width="2"/><line x1="160" y1="34" x2="172" y2="70" stroke="#5B6B78" stroke-width="2"/><line x1="153" y1="48" x2="167" y2="48" stroke="#5B6B78" stroke-width="1.6"/><text x="160" y="84" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Grid</text></g><polygon points="14,128 49,100 84,128" fill="none" stroke="#16212B" stroke-width="2"/>
+<rect x="16" y="128" width="66" height="40" fill="none" stroke="#16212B" stroke-width="2"/>
+<rect x="42" y="145" width="14" height="23" fill="none" stroke="#16212B" stroke-width="1.5"/>
+<rect x="23" y="136" width="12" height="12" fill="#A8650F" opacity="0.5"/><rect x="63" y="136" width="12" height="12" fill="#A8650F" opacity="0.5"/><polygon points="52,108 69,118 74,112 57,102" fill="#1E8074" opacity="0.8"/><circle cx="26" cy="88" r="6" fill="#A8650F" opacity="0.3" stroke="#A8650F" stroke-width="1.5"/><text x="49" y="182" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Home A · has PV</text><polygon points="236,128 271,100 306,128" fill="none" stroke="#16212B" stroke-width="2"/>
+<rect x="238" y="128" width="66" height="40" fill="none" stroke="#16212B" stroke-width="2"/>
+<rect x="264" y="145" width="14" height="23" fill="none" stroke="#16212B" stroke-width="1.5"/>
+<rect x="245" y="136" width="12" height="12" fill="#A8650F" opacity="0.5"/><rect x="285" y="136" width="12" height="12" fill="#A8650F" opacity="0.5"/><text x="271" y="182" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Home B · buys power</text><path d="M88,138 L230,138" fill="none" stroke="#1E8074" stroke-width="1.8" stroke-dasharray="3 4" opacity="0.7"/><circle r="3.4" fill="#1E8074"><animateMotion dur="2s" begin="0s" repeatCount="indefinite" path="M88,138 L230,138"/></circle><path d="M88,138 L230,138" fill="none" stroke="#1E8074" stroke-width="1.8" stroke-dasharray="3 4" opacity="0.7"/><circle r="3.4" fill="#1E8074"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M88,138 L230,138"/></circle><rect x="108" y="108" width="104" height="18" rx="9" fill="#fff" stroke="#1E8074"/><text x="160" y="120" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#1E8074;">fair local price</text><path d="M80,104 Q100,50 142,44" fill="none" stroke="#A8650F" stroke-width="1.8" stroke-dasharray="3 4" opacity="0.7"/><circle r="3.4" fill="#A8650F"><animateMotion dur="2s" begin="0.3s" repeatCount="indefinite" path="M80,104 Q100,50 142,44"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2s" begin="0.3s" repeatCount="indefinite"/></circle><path d="M244,104 Q222,50 178,44" fill="none" stroke="#A8650F" stroke-width="1.8" stroke-dasharray="3 4" opacity="0.7"/><circle r="3.4" fill="#A8650F"><animateMotion dur="2s" begin="1.3s" repeatCount="indefinite" path="M244,104 Q222,50 178,44"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2s" begin="1.3s" repeatCount="indefinite"/></circle><text x="30" y="50" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#A8650F;">wheeling</text><text x="30" y="61" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#A8650F;">charge</text><text x="290" y="50" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#A8650F;">wheeling</text><text x="290" y="61" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#A8650F;">charge</text></svg>
+        <div style="color: rgb(91, 107, 120); font-size: 13.5px; margin-top: 14px;">Neighbours trade directly, each paying the grid a wheeling charge for the network.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="connects" style="padding: 88px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12); background: rgb(243, 244, 246);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <div data-tw="38" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(91, 107, 120); margin-bottom: 18px;">Connects with other themes</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+      <a href="smart-buildings.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; text-decoration: none; border: 1px solid rgb(168, 101, 15); border-radius: 20px; padding: 10px 18px; color: rgb(168, 101, 15); transition: background 0.2s;" style-hover="background:#FFFFFF;">Smart Buildings &amp; Automation →</a>
+      <a href="energy-analytics.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; text-decoration: none; border: 1px solid rgb(30, 128, 116); border-radius: 20px; padding: 10px 18px; color: rgb(30, 128, 116); transition: background 0.2s;" style-hover="background:#FFFFFF;">Data-Driven Energy Analytics &amp; Digitalization →</a>
+    </div>
+    <sc-if value="{{ showCrossThemePubs }}" hint-placeholder-val="{{ true }}">
+    <div style="background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 22px 24px; margin-top: 24px;">
+      <div data-tw="38" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(91, 107, 120); margin-bottom: 10px;">Cross-theme publications</div>
+      <div style="max-height: 240px; overflow-y: auto; padding-right: 22px;">
+        <div style="padding: 10px 0px;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;"><a href="https://link.springer.com/chapter/10.1007/978-3-031-74741-0_5" target="_blank" rel="noopener" title="Open publication" style="color: inherit; text-decoration: none;" style-hover="color:rgb(168,101,15); text-decoration:underline;">Investigations on Community Energy Sharing in Indian Residences</a></div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Kalojiya, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(168, 101, 15); white-space: nowrap;"><a href="smart-buildings.html#connects" style="color: inherit; text-decoration: none;" style-hover="text-decoration:underline;">with Buildings</a> · EI.A 2024</span></div></div>
+        <div style="padding: 10px 0px; border-top: 1px solid rgba(22,33,43,0.12);"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;"><a href="https://ieeexplore.ieee.org/abstract/document/11364945" target="_blank" rel="noopener" title="Open publication" style="color: inherit; text-decoration: none;" style-hover="color:rgb(168,101,15); text-decoration:underline;">Tariff Impact Analysis on Peer-to-Peer Energy Sharing in Residential Communities</a></div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Kalojiya, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(168, 101, 15); white-space: nowrap;"><a href="smart-buildings.html#connects" style="color: inherit; text-decoration: none;" style-hover="text-decoration:underline;">with Buildings</a> · ICPS 2025</span></div></div>
+        <div style="padding: 10px 0px; border-top: 1px solid rgba(22,33,43,0.12);"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;"><a href="https://ieeexplore.ieee.org/abstract/document/8378433" target="_blank" rel="noopener" title="Open publication" style="color: inherit; text-decoration: none;" style-hover="color:rgb(168,101,15); text-decoration:underline;">A Dynamic Programming Framework for Optimal Home Scheduling</a></div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Kowli, Jose, Borkar, Imthias Ahamed</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(168, 101, 15); white-space: nowrap;"><a href="smart-buildings.html#connects" style="color: inherit; text-decoration: none;" style-hover="text-decoration:underline;">with Buildings</a> · ISGT Asia 2017</span></div></div>
+        <div style="padding: 10px 0px; border-top: 1px solid rgba(22,33,43,0.12);"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;"><a href="https://link.springer.com/chapter/10.1007/978-3-031-48652-4_12" target="_blank" rel="noopener" title="Open publication" style="color: inherit; text-decoration: none;" style-hover="color:rgb(30,128,116); text-decoration:underline;">New Perspectives on Clustering for Demand Response</a></div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Choksi, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;"><a href="energy-analytics.html#connects" style="color: inherit; text-decoration: none;" style-hover="text-decoration:underline;">with Analytics</a> · EI.A 2023</span></div></div>
+        <div style="padding: 10px 0px; border-top: 1px solid rgba(22,33,43,0.12);"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;"><a href="https://ieeexplore.ieee.org/abstract/document/8727910" target="_blank" rel="noopener" title="Open publication" style="color: inherit; text-decoration: none;" style-hover="color:rgb(30,128,116); text-decoration:underline;">Path-Based Distribution Feeder Reconfiguration for Optimization of Losses and Reliability</a></div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Jose, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;"><a href="energy-analytics.html#connects" style="color: inherit; text-decoration: none;" style-hover="text-decoration:underline;">with Analytics</a> · IEEE Systems Journal 2019</span></div></div>
+        <div style="padding: 10px 0px; border-top: 1px solid rgba(22,33,43,0.12);"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;"><a href="https://www.sciencedirect.com/science/article/pii/S0038092X24000951" target="_blank" rel="noopener" title="Open publication" style="color: inherit; text-decoration: none;" style-hover="color:rgb(30,128,116); text-decoration:underline;">Handling Forecast Uncertainty and Variability in Solar Generation to Mitigate Schedule Deviation Penalties</a></div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Raj, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;"><a href="energy-analytics.html#connects" style="color: inherit; text-decoration: none;" style-hover="text-decoration:underline;">with Analytics</a> · Solar Energy 2024</span></div></div>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+</section>
+
+<footer style="padding: 60px 0px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12); background: rgb(243, 244, 246);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 32px;">
+    <div>
+      <a href="index.html#home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
+        <img src="photos/site/iitb-logo.png" decoding="async" alt="IIT Bombay logo" style="height: 38px; width: auto; display: block; flex-shrink: 0;">
+        <span style="font-family: Fraunces, serif; font-size: 16px; font-weight: 600; line-height: 1.25;"><span style="color: rgb(168, 101, 15);">Anupama Kowli's</span><br>Research Group</span>
+      </a>
+      <p style="color: rgb(22, 33, 43); font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12.5px; line-height: 1.7; margin: 16px 0px 0px;">Department of Electrical Engineering<br>Indian Institute of Technology Bombay<br>Powai, Mumbai 400076</p>
+      <div style="display: flex; gap: 10px; margin-top: 18px;">
+        <a href="mailto:anu.kowli@iitb.ac.in" aria-label="Email" style="width: 34px; height: 34px; border-radius: 3px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; color: rgb(91, 107, 120); transition: color 0.15s, border-color 0.15s;" style-hover="color:#A8650F; border-color:rgba(168,101,15,0.4);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 7l10 6 10-6"></path></svg></a>
+        <a href="https://scholar.google.com/citations?user=0cuvAPkAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" style="width: 34px; height: 34px; border-radius: 3px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; color: rgb(91, 107, 120); transition: color 0.15s, border-color 0.15s;" style-hover="color:#A8650F; border-color:rgba(168,101,15,0.4);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path><path d="M6.5 9.75V15c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V9.75"></path><path d="M21 8v6"></path></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Research</h3>
+      <a href="smart-buildings.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Smart Buildings</a>
+      <a href="energy-analytics.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Energy Analytics</a>
+      <a href="market-studies.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Market Studies</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Resources</h3>
+      <a href="publications.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Publications</a>
+      <a href="projects.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Projects</a>
+      <a href="news.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">News &amp; Blogs</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">About</h3>
+      <a href="about.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">About the Lab</a>
+      <a href="team.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Our Team</a>
+      <a href="https://www.iitb.ac.in" target="_blank" rel="noopener" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">IIT Bombay</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Connect</h3>
+      <a href="contact.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Contact Us</a>
+      <a href="contact.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Prospective Students</a>
+    </div>
+  </div>
+  <div style="max-width: 1180px; margin: 40px auto 0px; padding: 18px 32px; border-top: 1px solid rgba(22, 33, 43, 0.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(91, 107, 120);">© {{ currentYear }} Anupama Kowli's Research Group</div>
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(91, 107, 120);">Department of Electrical Engineering, IIT Bombay</div>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;pubListHeight&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:210,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:150,&quot;max&quot;:400,&quot;step&quot;:10,&quot;unit&quot;:&quot;px&quot;,&quot;section&quot;:&quot;Publications&quot;},&quot;showCrossThemePubs&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Publications&quot;}}">
+/* One set of page-wide listeners: phone menu, swipe in photo viewers. */
+function siteInit() {
+  if (typeof document === 'undefined' || window.__siteInit) return;
+  window.__siteInit = true;
+  const root = document.documentElement;
+  const setNav = (on) => {
+    root.classList.toggle('nav-open', on);
+    const b = document.querySelector('.nav-btn');
+    if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) document.querySelectorAll('.has-dd.open').forEach(l => l.classList.remove('open'));
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.nav-btn')) { setNav(!root.classList.contains('nav-open')); return; }
+    if (!root.classList.contains('nav-open')) return;
+    const top = e.target.closest('.has-dd > a');
+    if (top) {
+      e.preventDefault();
+      const li = top.parentElement, on = !li.classList.contains('open');
+      document.querySelectorAll('.has-dd.open').forEach(l => l.classList.remove('open'));
+      li.classList.toggle('open', on);
+      return;
+    }
+    if (e.target.closest('.nav-list a') || !e.target.closest('nav')) setNav(false);
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+  let t0 = null;
+  document.addEventListener('touchstart', (e) => { const lb = e.target.closest && e.target.closest('.lb'); t0 = lb && e.touches.length === 1 ? { lb, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!t0) return;
+    const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { const b = t0.lb.querySelector(dx < 0 ? '.lb-next' : '.lb-prev'); if (b) b.click(); }
+    t0 = null;
+  }, { passive: true });
+}
+
+class Component extends DCLogic {
+  state = { };
+
+  componentDidMount() {
+    this.initTypewriter();
+    if (window.location.hash) {
+      const id = window.location.hash.slice(1);
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    }
+  }
+
+  initTypewriter() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+    const els = Array.from(document.querySelectorAll('[data-tw]')).filter(el =>
+      el.childNodes.length === 1 && el.firstChild.nodeType === 3);
+    const type = el => {
+      const node = el.firstChild, full = node.nodeValue, speed = +el.dataset.tw || 40;
+      el.style.minHeight = el.offsetHeight + 'px';
+      el.style.minWidth = el.tagName === 'H1' ? el.offsetWidth + 'px' : '';
+      node.nodeValue = '';
+      el.classList.add('tw-on');
+      let i = 0;
+      const step = () => {
+        i += 1;
+        node.nodeValue = full.slice(0, i);
+        if (i < full.length) { this._twT = setTimeout(step, speed); return; }
+        setTimeout(() => { el.classList.remove('tw-on'); el.style.minHeight = ''; el.style.minWidth = ''; }, 900);
+      };
+      step();
+    };
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { io.unobserve(e.target); type(e.target); }
+    }), { threshold: 0.6 });
+    els.forEach(el => io.observe(el));
+    this._twIO = io;
+  }
+
+  componentWillUnmount() {
+    if (this._twIO) this._twIO.disconnect();
+  }
+
+  renderVals() {
+    siteInit();
+    return {
+      currentYear: new Date().getFullYear(),
+      pubListHeight: this.props.pubListHeight ?? 210,
+      showCrossThemePubs: this.props.showCrossThemePubs ?? true
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Anupama Kowli's Research Group, IIT Bombay</title>
+<meta name="description" content="Research group at the Department of Electrical Engineering, IIT Bombay, working on smart buildings, energy data analytics and electricity markets.">
+<link rel="icon" type="image/png" href="photos/site/iitb-logo.png">
+<script>window.__resources = {'https://unpkg.com/react@18.3.1/umd/react.production.min.js': './code/react.production.min.js', 'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js': './code/react-dom.production.min.js'};</script>
+<script src="./content/about-photos.js"></script>
+<script src="./code/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    html{scroll-behavior:smooth;}
+    body{margin:0; background:#FFFFFF; color:#16212B; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+    a{color:inherit;}
+    @keyframes ddPulseA{0%,100%{background-color:rgba(168,101,15,0)}50%{background-color:rgba(168,101,15,0.12)}}
+    @keyframes ddPulseC{0%,100%{background-color:rgba(122,59,107,0)}50%{background-color:rgba(122,59,107,0.12)}}
+    @keyframes ddPulseB{0%,100%{background-color:rgba(30,128,116,0)}50%{background-color:rgba(30,128,116,0.12)}}
+    /* site: smooth menus, pop-ups and phone layout */
+    html{scrollbar-gutter:stable; -webkit-text-size-adjust:100%;}
+    .nav-btn{display:none;}
+    .dd{opacity:0; visibility:hidden; transform:translateX(-50%) translateY(-6px) !important; transition:opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;}
+    .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{opacity:1; visibility:visible; transform:translateX(-50%) !important;}
+    .lb-prev, .lb-next, .lb-x{z-index:30 !important;}
+    .cv-wrap button{white-space:nowrap;}
+    section[id]{scroll-margin-top:64px;}
+    .lb{touch-action:pinch-zoom; overscroll-behavior:contain;}
+    .stk{will-change:transform, opacity;}
+    button, a{-webkit-tap-highlight-color:rgba(168,101,15,0.12); touch-action:manipulation;}
+    @media (hover:none){[style*="rgba(22,33,43,0.95) 0%"], [style*="rgba(22, 33, 43, 0.95) 0%"]{display:none !important;}}
+    @media (max-width:900px){
+      nav{background:#FFFFFF !important; backdrop-filter:none !important;}
+      .nav-row{flex-wrap:nowrap !important; padding:8px 20px !important; min-height:56px !important;}
+      .nav-row > a{font-size:16px !important; min-width:0;}
+      .nav-row > a img{height:38px !important;}
+      .nav-btn{display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin-right:-8px; padding:0; border:0; background:none; color:#16212B; cursor:pointer; flex-shrink:0;}
+      .nav-btn path{transition:transform 0.25s ease, opacity 0.2s ease; transform-origin:12px 12px;}
+      .nav-open .nav-btn path:nth-child(1){transform:translateY(5px) rotate(45deg);}
+      .nav-open .nav-btn path:nth-child(2){opacity:0;}
+      .nav-open .nav-btn path:nth-child(3){transform:translateY(-5px) rotate(-45deg);}
+      .nav-list{position:absolute; top:100%; left:0; right:0; display:block !important; background:#FFFFFF; padding:6px 20px 18px !important; border-bottom:1px solid rgba(22,33,43,0.12); box-shadow:rgba(22,33,43,0.14) 0 18px 30px; max-height:calc(100vh - 58px); max-height:calc(100dvh - 58px); overflow-y:auto; overscroll-behavior:contain; white-space:normal !important; opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;}
+      .nav-open .nav-list{opacity:1; visibility:visible; transform:none;}
+      .nav-list > li{border-bottom:1px solid rgba(22,33,43,0.08);}
+      .nav-list > li:last-child{border-bottom:0;}
+      .nav-list > li > a{display:flex !important; align-items:center; justify-content:space-between; min-height:46px; font-size:13px !important; border-bottom:0 !important;}
+      .nav-list > li > a > span{font-size:12px !important; transition:transform 0.25s ease;}
+      .has-dd.open > a > span{transform:rotate(180deg) !important;}
+      .nav-list .dd, .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{position:static !important; opacity:1; visibility:hidden; transform:none !important; max-width:none !important; min-width:0 !important; border:0 !important; box-shadow:none !important; padding:0 0 0 12px !important; max-height:0; overflow:hidden; transition:max-height 0.3s ease, visibility 0.3s;}
+      .has-dd.open > .dd{visibility:visible !important; max-height:340px;}
+      .dd a{animation:none !important; padding:11px 8px !important; font-size:13px !important;}
+      footer > div:first-child{grid-template-columns:1fr 1fr !important; gap:30px 20px !important;}
+      footer > div:first-child > div:first-child{grid-column:1 / -1;}
+      footer a{padding-top:8px !important; padding-bottom:8px !important;}
+      .lb .stk{width:88vw !important; height:calc(100vh - 230px) !important; height:calc(100dvh - 230px) !important; top:calc(50% - 40px) !important; filter:none !important;}
+      .lb .stk-auto{height:auto !important; width:min(90vw, calc((100vh - 240px) * var(--r))) !important;}
+      .lb-prev, .lb-next{top:auto !important; bottom:16px !important; transform:none !important; z-index:30;}
+      .lb-prev{left:16px !important;} .lb-next{right:16px !important;}
+      .lb-x{top:14px !important; right:14px !important; z-index:30;}
+      .lb-cap{width:auto !important; left:20px !important; right:20px !important; font-size:12px !important; transform:none !important; max-width:none !important;}
+    }
+    @media (max-width:700px){
+      [style*="padding: 0px 32px"], [style*="padding: 18px 32px"]{padding-left:20px !important; padding-right:20px !important;}
+      section[style*="padding: 72px 0px"], section[style*="padding: 80px 0px"], section[style*="padding: 88px 0px"], section[style*="padding: 96px 0px"]{padding-top:48px !important; padding-bottom:48px !important;}
+      section [style*="grid-template-columns: 1fr 1fr"], section [style*="grid-template-columns: repeat(2"], section [style*="grid-template-columns: repeat(3"], section [style*="grid-template-columns: 1fr auto 1fr"], section [style*="minmax(320px"]{grid-template-columns:minmax(0, 1fr) !important;}
+      section .team-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:12px !important;}
+      .team-grid > div > div:last-child{padding:12px !important;}
+      .team-grid a, .team-grid button{white-space:nowrap;}
+      .cv-wrap{padding:0 !important;} .cv-wrap > div{border:0 !important; border-radius:0 !important;} #cv-scroll{padding:10px 10px 4px !important;}
+      section .prow{grid-template-columns:34px minmax(0, 1fr) !important; gap:6px 10px !important; padding:20px 0 !important;}
+      section .prow > *{grid-column:2;} section .prow > *:first-child{grid-column:1;}
+      #news [style*="height: 100%"]{height:auto !important;} #news a[style*="margin-top: auto"]{margin-top:18px !important;}
+      [style*="text-align: justify"]{text-align:left !important;}
+      .hero-key{display:none !important;} .hero-art{opacity:0.25 !important;}
+      .lb .lb-cap-side{left:70px !important; right:70px !important; bottom:20px !important;}
+      .prow-head{display:none !important;}
+      input, textarea, select{font-size:16px !important;}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition-duration:0.01ms !important; scroll-behavior:auto !important;}}
+  </style>
+</helmet>
+
+<nav style="position: sticky; top: 0px; z-index: 50; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+  <div class="nav-row" style="max-width: 1180px; margin: 0px auto; padding: 10px 32px; display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; flex-wrap: wrap;">
+    <a href="index.html#home" style="font-family: Fraunces, serif; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; text-decoration: none; color: inherit;"><img src="photos/site/iitb-logo.png" decoding="async" alt="IIT Bombay logo" style="height: 44px; width: auto; display: block; flex-shrink: 0;"><span style="color: rgb(168, 101, 15);">Anupama Kowli's</span> Research Group</a>
+    <button class="nav-btn" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg></button>
+    <ul class="nav-list" style="display: flex; gap: 13px; list-style: none; margin: 0px; padding: 0px; align-items: center; white-space: nowrap; flex-wrap: wrap; row-gap: 8px;">
+      <li><a tabindex="0" href="index.html#home" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Home</a></li>
+      <li><a tabindex="0" href="about.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(22, 33, 43); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid #A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">About</a></li>
+      <li class="has-dd" style="position: relative;">
+        <a role="button" tabindex="0" style="cursor: pointer; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Research <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 190px; max-width: 190px; padding: 20px 8px 8px; z-index: 60; white-space: normal;">
+          <a href="smart-buildings.html" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Smart Buildings &amp; Automation</a>
+          <a href="energy-analytics.html" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Data-Driven Energy Analytics &amp; Digitalization</a>
+          <a href="market-studies.html" style="animation: ddPulseC 2.6s ease-in-out 0.9s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Economic Analysis &amp; Market Studies for Modern Grids</a>
+        </div>
+      </li>
+      <li class="has-dd" style="position: relative;">
+        <a role="button" tabindex="0" style="cursor: pointer; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Publications &amp; Projects <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 240px; padding: 20px 8px 8px; z-index: 60;">
+          <a href="publications.html" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Publications</a>
+          <a href="projects.html" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Projects</a>
+        </div>
+      </li>
+      <li class="has-dd" style="position: relative;">
+        <a tabindex="0" href="team.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Team <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 200px; padding: 20px 8px 8px; z-index: 60;">
+          <a href="team.html#pi" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Professor</a>
+          <a href="team.html#postdocs" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Postdoctoral Fellows</a>
+          <a href="team.html#current" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Current Students</a>
+          <a href="team.html#alumni" style="animation: ddPulseC 2.6s ease-in-out 0.9s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Alumni</a>
+          <a href="team.html#admin" style="animation: ddPulseA 2.6s ease-in-out 1.3s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Admin Staff</a>
+          <a href="team.html#gallery" style="animation: ddPulseB 2.6s ease-in-out 1.7s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Gallery</a>
+        </div>
+      </li>
+      <li><a tabindex="0" href="news.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">News &amp; Blogs</a></li>
+      <li><a tabindex="0" href="contact.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header style="position: relative; padding: 72px 0px 56px; overflow: hidden; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+  <div style="position: absolute; inset: 0px; background-image: linear-gradient(rgba(22, 33, 43, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 33, 43, 0.12) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(black, transparent 85%); opacity: 0.5;"></div>
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; position: relative; z-index: 2;">
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(168, 101, 15); display: flex; align-items: center; gap: 10px;" style-before="content:&quot;&quot;;width:22px; height:1px; background:#A8650F; display:inline-block;">Department of Electrical Engineering · IIT Bombay</div>
+    <div style="display: flex; align-items: center; gap: 16px; margin-top: 18px;">
+      <h1 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(34px, 5vw, 52px); max-width: 16ch; line-height: 1.05; margin: 0px;">About the research group</h1>
+      <div style="width: 44px; height: 44px; border-radius: 3px; background: rgb(243, 244, 246); display: flex; align-items: center; justify-content: center; color: rgb(168, 101, 15); flex-shrink: 0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><g><path d="M9 3h6v4l4 8a3 3 0 0 1-2.7 4.3H7.7A3 3 0 0 1 5 15l4-8V3z"></path><path d="M7.5 15h9"></path><animateTransform attributeName="transform" type="rotate" values="-4 12 19;4 12 19;-4 12 19" dur="3s" repeatCount="indefinite"/><path d="M6.2 16.5c1.6-1.2 3.2 1.2 5.8 0s4.2-1.2 5.8 0l.9 1.7a2 2 0 0 1-1.7 2.6H7a2 2 0 0 1-1.7-2.6z" fill="currentColor" fill-opacity="0.2" stroke="none"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" values="M6.2 16.5c1.6-1.2 3.2 1.2 5.8 0s4.2-1.2 5.8 0l.9 1.7a2 2 0 0 1-1.7 2.6H7a2 2 0 0 1-1.7-2.6z;M6.2 16.5c1.6 1.2 3.2-1.2 5.8 0s4.2 1.2 5.8 0l.9 1.7a2 2 0 0 1-1.7 2.6H7a2 2 0 0 1-1.7-2.6z;M6.2 16.5c1.6-1.2 3.2 1.2 5.8 0s4.2-1.2 5.8 0l.9 1.7a2 2 0 0 1-1.7 2.6H7a2 2 0 0 1-1.7-2.6z"/></path><circle cx="10" cy="18.5" r="1" fill="currentColor" stroke="none"><animate attributeName="cy" values="18.5;11" dur="2.2s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.7;1" dur="2.2s" begin="0s" repeatCount="indefinite"/></circle><circle cx="13.5" cy="19" r="0.8" fill="currentColor" stroke="none"><animate attributeName="cy" values="19;10" dur="2.2s" begin="0.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.7;1" dur="2.2s" begin="0.7s" repeatCount="indefinite"/></circle><circle cx="11.8" cy="18.8" r="0.9" fill="currentColor" stroke="none"><animate attributeName="cy" values="18.8;12" dur="2.2s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.7;1" dur="2.2s" begin="1.4s" repeatCount="indefinite"/></circle></g></svg></div>
+    </div>
+    <p style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 18px 0px 0px; text-align: center;">Welcome</p>
+  </div>
+</header>
+
+<section style="padding: 56px 0px 0px; overflow: hidden;">
+  <div style="position: relative; max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <div style="position: relative; height: clamp(300px, 40vw, 460px);">
+      <sc-for list="{{ galleryPhotos }}" as="p" hint-placeholder-count="5">
+        <div onClick="{{ p.click }}" style="position: absolute; top: 0px; left: 50%; width: min(560px, 62vw); height: 100%; box-sizing: border-box; padding: 6px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: 0 18px 40px -18px rgba(22, 33, 43, 0.35); transform: {{ p.t }}; opacity: {{ p.o }}; filter: blur({{ p.b }}px); z-index: {{ p.z }}; pointer-events: {{ p.pe }}; cursor: {{ p.cur }}; transition: transform 0.7s cubic-bezier(.2,.7,.2,1), opacity 0.7s ease, filter 0.7s ease;">
+          <img src="{{ p.src }}" alt="Research group photo" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: {{ p.fit }}; border-radius: 1px;">
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 28px;">
+      <button onClick="{{ prevPhoto }}" aria-label="Previous photo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(22,33,43,0.12); background: rgb(255,255,255); cursor: pointer; font-size: 20px; color: #16212B; transition: border-color 0.2s, color 0.2s;" style-hover="border-color:#A8650F; color:#A8650F;">‹</button>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #5B6B78; min-width: 64px; text-align: center;">{{ carCounter }}</div>
+      <button onClick="{{ nextPhoto }}" aria-label="Next photo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(22,33,43,0.12); background: rgb(255,255,255); cursor: pointer; font-size: 20px; color: #16212B; transition: border-color 0.2s, color 0.2s;" style-hover="border-color:#A8650F; color:#A8650F;">›</button>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 72px 0px;">
+  <div style="max-width: 780px; margin: 0px auto; padding: 0px 32px;">
+    <p style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 15.5px; color: rgb(22, 33, 43); margin: 0px 0px 26px; line-height: 1.7;">Anupama Kowli's Research Group at the Department of Electrical Engineering, IIT Bombay works at the intersection of energy systems, computation, data, control, and economics. The group develops models, algorithms, and experimental platforms to understand and enable the operation of increasingly decentralized, digital, and flexible energy systems.</p>
+    <p style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 15.5px; color: rgb(22, 33, 43); margin: 0px 0px 26px; line-height: 1.7;">The research spans smart buildings and automation, data-driven energy analytics and digitalization of energy systems, and economic analysis and market studies of modern grids. Within these themes, the group works on problems including Home Energy Management Systems, demand response, HVAC and cooling control, heat pumps, thermal comfort, energy storage, smart-meter analytics, load disaggregation, consumer profiling, anomaly detection, synthetic data generation, peer-to-peer energy sharing, prosumer behaviour, electricity markets, and techno-economic analysis.</p>
+    <p style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 15.5px; color: rgb(22, 33, 43); margin: 0px; line-height: 1.7;">A distinguishing aspect of the group's research is the integration of modelling, optimization, data-driven methods, control, and experimental validation. In-house hardware and real-world testbeds are used alongside simulation and analytical methods to evaluate how energy systems perform beyond purely theoretical settings.</p>
+  </div>
+</section>
+
+<div class="lb" style="position: fixed; inset: 0px; z-index: 999; display: flex; opacity: {{ lbOpacity }}; visibility: {{ lbVisibility }}; transition: opacity 0.3s ease, visibility 0.3s; align-items: center; justify-content: center; background: rgb(255,255,255); cursor: zoom-out; padding: 40px;" onClick="{{ closeLightbox }}">
+  <div class="lb-x" style="position: absolute; top: 26px; right: 32px; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #16212B; background: #F3F4F6; border: 1px solid rgba(22,33,43,0.12); padding: 8px 16px; border-radius: 20px; cursor: pointer;">Close ✕</div>
+  <button class="lb-prev" onClick="{{ lightboxPrev }}" aria-label="Previous photo" style="position: absolute; left: 32px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(22,33,43,0.12); background: rgba(255,255,255,0.92); cursor: pointer; font-size: 20px; color: #16212B; transition: border-color 0.2s, color 0.2s;" style-hover="border-color:#A8650F; color:#A8650F;">‹</button>
+  <button class="lb-next" onClick="{{ lightboxNext }}" aria-label="Next photo" style="position: absolute; right: 32px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(22,33,43,0.12); background: rgba(255,255,255,0.92); cursor: pointer; font-size: 20px; color: #16212B; transition: border-color 0.2s, color 0.2s;" style-hover="border-color:#A8650F; color:#A8650F;">›</button>
+  <div style="position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #16212B; background: #F3F4F6; border: 1px solid rgba(22,33,43,0.12); padding: 6px 14px; border-radius: 20px;">{{ lightboxCounter }}</div>
+  <div style="position: absolute; inset: 0px; pointer-events: none;">
+    <sc-for list="{{ lbPhotos }}" as="p" hint-placeholder-count="0">
+      <img class="stk" decoding="async" src="{{ p.src }}" alt="Enlarged photo" onClick="{{ p.click }}" style="position: absolute; top: 50%; left: 50%; width: 62vw; height: 82vh; object-fit: contain; border-radius: 4px; transform: {{ p.t }}; opacity: {{ p.o }}; z-index: {{ p.z }}; pointer-events: {{ p.pe }}; cursor: {{ p.cur }}; transition: transform 0.45s cubic-bezier(.22,.7,.2,1), opacity 0.45s ease;">
+    </sc-for>
+  </div>
+</div>
+
+<footer style="padding: 60px 0px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12); background: rgb(243, 244, 246);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 32px;">
+    <div>
+      <a href="index.html#home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
+        <img src="photos/site/iitb-logo.png" decoding="async" alt="IIT Bombay logo" style="height: 38px; width: auto; display: block; flex-shrink: 0;">
+        <span style="font-family: Fraunces, serif; font-size: 16px; font-weight: 600; line-height: 1.25;"><span style="color: rgb(168, 101, 15);">Anupama Kowli's</span><br>Research Group</span>
+      </a>
+      <p style="color: rgb(22, 33, 43); font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12.5px; line-height: 1.7; margin: 16px 0px 0px;">Department of Electrical Engineering<br>Indian Institute of Technology Bombay<br>Powai, Mumbai 400076</p>
+      <div style="display: flex; gap: 10px; margin-top: 18px;">
+        <a href="mailto:anu.kowli@iitb.ac.in" aria-label="Email" style="width: 34px; height: 34px; border-radius: 3px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; color: rgb(91, 107, 120); transition: color 0.15s, border-color 0.15s;" style-hover="color:#A8650F; border-color:rgba(168,101,15,0.4);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 7l10 6 10-6"></path></svg></a>
+        <a href="https://scholar.google.com/citations?user=0cuvAPkAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" style="width: 34px; height: 34px; border-radius: 3px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; color: rgb(91, 107, 120); transition: color 0.15s, border-color 0.15s;" style-hover="color:#A8650F; border-color:rgba(168,101,15,0.4);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path><path d="M6.5 9.75V15c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V9.75"></path><path d="M21 8v6"></path></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Research</h3>
+      <a href="smart-buildings.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Smart Buildings</a>
+      <a href="energy-analytics.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Energy Analytics</a>
+      <a href="market-studies.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Market Studies</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Resources</h3>
+      <a href="publications.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Publications</a>
+      <a href="projects.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Projects</a>
+      <a href="news.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">News &amp; Blogs</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">About</h3>
+      <a href="about.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">About the Lab</a>
+      <a href="team.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Our Team</a>
+      <a href="https://www.iitb.ac.in" target="_blank" rel="noopener" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">IIT Bombay</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Connect</h3>
+      <a href="contact.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Contact Us</a>
+      <a href="contact.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Prospective Students</a>
+    </div>
+  </div>
+  <div style="max-width: 1180px; margin: 40px auto 0px; padding: 18px 32px; border-top: 1px solid rgba(22, 33, 43, 0.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(91, 107, 120);">© {{ currentYear }} Anupama Kowli's Research Group</div>
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(91, 107, 120);">Department of Electrical Engineering, IIT Bombay</div>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+/* One set of page-wide listeners: phone menu, swipe in photo viewers. */
+function siteInit() {
+  if (typeof document === 'undefined' || window.__siteInit) return;
+  window.__siteInit = true;
+  const root = document.documentElement;
+  const setNav = (on) => {
+    root.classList.toggle('nav-open', on);
+    const b = document.querySelector('.nav-btn');
+    if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) document.querySelectorAll('.has-dd.open').forEach(l => l.classList.remove('open'));
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.nav-btn')) { setNav(!root.classList.contains('nav-open')); return; }
+    if (!root.classList.contains('nav-open')) return;
+    const top = e.target.closest('.has-dd > a');
+    if (top) {
+      e.preventDefault();
+      const li = top.parentElement, on = !li.classList.contains('open');
+      document.querySelectorAll('.has-dd.open').forEach(l => l.classList.remove('open'));
+      li.classList.toggle('open', on);
+      return;
+    }
+    if (e.target.closest('.nav-list a') || !e.target.closest('nav')) setNav(false);
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+  let t0 = null;
+  document.addEventListener('touchstart', (e) => { const lb = e.target.closest && e.target.closest('.lb'); t0 = lb && e.touches.length === 1 ? { lb, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!t0) return;
+    const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { const b = t0.lb.querySelector(dx < 0 ? '.lb-next' : '.lb-prev'); if (b) b.click(); }
+    t0 = null;
+  }, { passive: true });
+}
+
+class Component extends DCLogic {
+  state = { lb: -1, ci: 0 };
+  photos = window.ABOUT_PHOTOS;
+  componentDidMount() { this.timer = setInterval(() => { if (this.state.lb < 0) this.go(1); }, 5000);  this.onKey = (e) => { if (this.state.lb < 0) return; if (e.key === 'Escape') this.setState({ lb: -1 }); else if (e.key === 'ArrowRight') this.step(1); else if (e.key === 'ArrowLeft') this.step(-1); }; window.addEventListener('keydown', this.onKey); }
+  go(d) { this.setState(s => ({ ci: (s.ci + d + this.photos.length) % this.photos.length })); }
+  componentWillUnmount() { clearInterval(this.timer); window.removeEventListener('keydown', this.onKey); }
+  step(d) { this.setState(s => ({ lb: (s.lb + d + this.photos.length) % this.photos.length })); }
+
+  renderVals() {
+    siteInit();
+    if (this.state.lb >= 0) this.lbLast = this.state.lb;
+    const lb = this.lbLast || 0;
+    return {
+      currentYear: new Date().getFullYear(),
+      galleryPhotos: this.photos.map((src, i) => {
+        const n = this.photos.length; let d = i - this.state.ci; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+        const a = Math.abs(d), sg = d < 0 ? -1 : 1;
+        const x = a === 0 ? 0 : a === 1 ? 66 : a === 2 ? 98 : 120, sc = a === 0 ? 1 : a === 1 ? 0.8 : a === 2 ? 0.64 : 0.5;
+        return { src, fit: /n(09|12)\.jpg$/.test(src) ? 'contain' : 'cover', t: 'translateX(calc(-50% + ' + (sg * x) + '%)) scale(' + sc + ')', o: a === 0 ? 1 : a === 1 ? 0.88 : a === 2 ? 0.6 : 0, b: a === 0 ? 0 : a === 1 ? 2.5 : 5, z: 10 - a, pe: a > 2 ? 'none' : 'auto', cur: a === 0 ? 'zoom-in' : 'pointer',
+          click: () => { if (d === 0) this.setState({ lb: i }); else this.setState({ ci: i }); } };
+      }),
+      carCounter: (this.state.ci + 1) + ' / ' + this.photos.length,
+      prevPhoto: () => this.go(-1),
+      nextPhoto: () => this.go(1),
+      lbOpacity: this.state.lb >= 0 ? 1 : 0,
+      lbVisibility: this.state.lb >= 0 ? 'visible' : 'hidden',
+      lbPhotos: this.photos.map((src, i) => {
+        const n = this.photos.length; let d = i - lb; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+        const a = Math.abs(d), sg = d < 0 ? -1 : 1, x = a === 0 ? 0 : a === 1 ? 70 : 105, sc = a === 0 ? 1 : a === 1 ? 0.6 : 0.45;
+        return { src, t: 'translate(-50%, -50%) translateX(' + (sg * x) + '%) scale(' + sc + ')', o: a === 0 ? 1 : a === 1 ? 0.4 : 0, z: 10 - a, pe: a > 1 ? 'none' : 'auto', cur: a === 0 ? 'default' : 'pointer', click: (e) => { e.stopPropagation(); if (d !== 0) this.step(d); } };
+      }),
+      lightboxCounter: (lb + 1) + ' / ' + this.photos.length,
+      closeLightbox: () => this.setState({ lb: -1 }),
+      lightboxPrev: (e) => { e.stopPropagation(); this.step(-1); },
+      lightboxNext: (e) => { e.stopPropagation(); this.step(1); },
+      stopProp: (e) => e.stopPropagation(),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data-Driven Energy Analytics &amp; Digitalization | Anupama Kowli's Research Group, IIT Bombay</title>
+<meta name="description" content="Research group at the Department of Electrical Engineering, IIT Bombay, working on smart buildings, energy data analytics and electricity markets.">
+<link rel="icon" type="image/png" href="photos/site/iitb-logo.png">
+<script>window.__resources = {'https://unpkg.com/react@18.3.1/umd/react.production.min.js': './code/react.production.min.js', 'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js': './code/react-dom.production.min.js'};</script>
+<script src="./code/support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    html{scroll-behavior:smooth;}
+    body{margin:0; background:#FFFFFF; color:#16212B; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+    a{color:inherit;}
+    @keyframes ddPulseA{0%,100%{background-color:rgba(168,101,15,0)}50%{background-color:rgba(168,101,15,0.12)}}
+    @keyframes ddPulseC{0%,100%{background-color:rgba(122,59,107,0)}50%{background-color:rgba(122,59,107,0.12)}}
+    @keyframes ddPulseB{0%,100%{background-color:rgba(30,128,116,0)}50%{background-color:rgba(30,128,116,0.12)}}
+      .tw-on::after{content:'';display:inline-block;width:0.08em;height:0.9em;margin-left:0.08em;vertical-align:-0.08em;background:#A8650F;animation:twBlink .8s steps(1) infinite;}
+    @keyframes twBlink{50%{opacity:0;}}
+    /* site: smooth menus, pop-ups and phone layout */
+    html{scrollbar-gutter:stable; -webkit-text-size-adjust:100%;}
+    .nav-btn{display:none;}
+    .dd{opacity:0; visibility:hidden; transform:translateX(-50%) translateY(-6px) !important; transition:opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;}
+    .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{opacity:1; visibility:visible; transform:translateX(-50%) !important;}
+    .lb-prev, .lb-next, .lb-x{z-index:30 !important;}
+    .cv-wrap button{white-space:nowrap;}
+    section[id]{scroll-margin-top:64px;}
+    .lb{touch-action:pinch-zoom; overscroll-behavior:contain;}
+    .stk{will-change:transform, opacity;}
+    button, a{-webkit-tap-highlight-color:rgba(168,101,15,0.12); touch-action:manipulation;}
+    @media (hover:none){[style*="rgba(22,33,43,0.95) 0%"], [style*="rgba(22, 33, 43, 0.95) 0%"]{display:none !important;}}
+    @media (max-width:900px){
+      nav{background:#FFFFFF !important; backdrop-filter:none !important;}
+      .nav-row{flex-wrap:nowrap !important; padding:8px 20px !important; min-height:56px !important;}
+      .nav-row > a{font-size:16px !important; min-width:0;}
+      .nav-row > a img{height:38px !important;}
+      .nav-btn{display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin-right:-8px; padding:0; border:0; background:none; color:#16212B; cursor:pointer; flex-shrink:0;}
+      .nav-btn path{transition:transform 0.25s ease, opacity 0.2s ease; transform-origin:12px 12px;}
+      .nav-open .nav-btn path:nth-child(1){transform:translateY(5px) rotate(45deg);}
+      .nav-open .nav-btn path:nth-child(2){opacity:0;}
+      .nav-open .nav-btn path:nth-child(3){transform:translateY(-5px) rotate(-45deg);}
+      .nav-list{position:absolute; top:100%; left:0; right:0; display:block !important; background:#FFFFFF; padding:6px 20px 18px !important; border-bottom:1px solid rgba(22,33,43,0.12); box-shadow:rgba(22,33,43,0.14) 0 18px 30px; max-height:calc(100vh - 58px); max-height:calc(100dvh - 58px); overflow-y:auto; overscroll-behavior:contain; white-space:normal !important; opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;}
+      .nav-open .nav-list{opacity:1; visibility:visible; transform:none;}
+      .nav-list > li{border-bottom:1px solid rgba(22,33,43,0.08);}
+      .nav-list > li:last-child{border-bottom:0;}
+      .nav-list > li > a{display:flex !important; align-items:center; justify-content:space-between; min-height:46px; font-size:13px !important; border-bottom:0 !important;}
+      .nav-list > li > a > span{font-size:12px !important; transition:transform 0.25s ease;}
+      .has-dd.open > a > span{transform:rotate(180deg) !important;}
+      .nav-list .dd, .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{position:static !important; opacity:1; visibility:hidden; transform:none !important; max-width:none !important; min-width:0 !important; border:0 !important; box-shadow:none !important; padding:0 0 0 12px !important; max-height:0; overflow:hidden; transition:max-height 0.3s ease, visibility 0.3s;}
+      .has-dd.open > .dd{visibility:visible !important; max-height:340px;}
+      .dd a{animation:none !important; padding:11px 8px !important; font-size:13px !important;}
+      footer > div:first-child{grid-template-columns:1fr 1fr !important; gap:30px 20px !important;}
+      footer > div:first-child > div:first-child{grid-column:1 / -1;}
+      footer a{padding-top:8px !important; padding-bottom:8px !important;}
+      .lb .stk{width:88vw !important; height:calc(100vh - 230px) !important; height:calc(100dvh - 230px) !important; top:calc(50% - 40px) !important; filter:none !important;}
+      .lb .stk-auto{height:auto !important; width:min(90vw, calc((100vh - 240px) * var(--r))) !important;}
+      .lb-prev, .lb-next{top:auto !important; bottom:16px !important; transform:none !important; z-index:30;}
+      .lb-prev{left:16px !important;} .lb-next{right:16px !important;}
+      .lb-x{top:14px !important; right:14px !important; z-index:30;}
+      .lb-cap{width:auto !important; left:20px !important; right:20px !important; font-size:12px !important; transform:none !important; max-width:none !important;}
+    }
+    @media (max-width:700px){
+      [style*="padding: 0px 32px"], [style*="padding: 18px 32px"]{padding-left:20px !important; padding-right:20px !important;}
+      section[style*="padding: 72px 0px"], section[style*="padding: 80px 0px"], section[style*="padding: 88px 0px"], section[style*="padding: 96px 0px"]{padding-top:48px !important; padding-bottom:48px !important;}
+      section [style*="grid-template-columns: 1fr 1fr"], section [style*="grid-template-columns: repeat(2"], section [style*="grid-template-columns: repeat(3"], section [style*="grid-template-columns: 1fr auto 1fr"], section [style*="minmax(320px"]{grid-template-columns:minmax(0, 1fr) !important;}
+      section .team-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:12px !important;}
+      .team-grid > div > div:last-child{padding:12px !important;}
+      .team-grid a, .team-grid button{white-space:nowrap;}
+      .cv-wrap{padding:0 !important;} .cv-wrap > div{border:0 !important; border-radius:0 !important;} #cv-scroll{padding:10px 10px 4px !important;}
+      section .prow{grid-template-columns:34px minmax(0, 1fr) !important; gap:6px 10px !important; padding:20px 0 !important;}
+      section .prow > *{grid-column:2;} section .prow > *:first-child{grid-column:1;}
+      #news [style*="height: 100%"]{height:auto !important;} #news a[style*="margin-top: auto"]{margin-top:18px !important;}
+      [style*="text-align: justify"]{text-align:left !important;}
+      .hero-key{display:none !important;} .hero-art{opacity:0.25 !important;}
+      .lb .lb-cap-side{left:70px !important; right:70px !important; bottom:20px !important;}
+      .prow-head{display:none !important;}
+      input, textarea, select{font-size:16px !important;}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition-duration:0.01ms !important; scroll-behavior:auto !important;}}
+  </style>
+</helmet>
+
+<nav style="position: sticky; top: 0px; z-index: 50; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+  <div class="nav-row" style="max-width: 1180px; margin: 0px auto; padding: 10px 32px; display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; flex-wrap: wrap;">
+    <a href="index.html#home" style="font-family: Fraunces, serif; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; text-decoration: none; color: inherit;"><img src="photos/site/iitb-logo.png" decoding="async" alt="IIT Bombay logo" style="height: 44px; width: auto; display: block; flex-shrink: 0;"><span style="color: rgb(168, 101, 15);">Anupama Kowli's</span> Research Group</a>
+    <button class="nav-btn" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg></button>
+    <ul class="nav-list" style="display: flex; gap: 13px; list-style: none; margin: 0px; padding: 0px; align-items: center; white-space: nowrap; flex-wrap: wrap; row-gap: 8px;">
+      <li><a tabindex="0" href="index.html#home" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Home</a></li>
+      <li><a tabindex="0" href="about.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">About</a></li>
+      <li class="has-dd" style="position: relative;">
+        <a role="button" tabindex="0" style="cursor: pointer; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(22, 33, 43); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid #A8650F; display: inline-flex; align-items: center; gap: 4px;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Research <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 190px; max-width: 190px; padding: 20px 8px 8px; z-index: 60; white-space: normal;">
+          <a href="smart-buildings.html" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Smart Buildings &amp; Automation</a>
+          <a href="energy-analytics.html" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(30, 128, 116); background: rgb(243, 244, 246); text-decoration: none;">Data-Driven Energy Analytics &amp; Digitalization</a>
+          <a href="market-studies.html" style="animation: ddPulseC 2.6s ease-in-out 0.9s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Economic Analysis &amp; Market Studies for Modern Grids</a>
+        </div>
+      </li>
+      <li class="has-dd" style="position: relative;">
+        <a role="button" tabindex="0" style="cursor: pointer; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Publications &amp; Projects <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 240px; padding: 20px 8px 8px; z-index: 60;">
+          <a href="publications.html" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Publications</a>
+          <a href="projects.html" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Projects</a>
+        </div>
+      </li>
+      <li class="has-dd" style="position: relative;">
+        <a tabindex="0" href="team.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Team <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 200px; padding: 20px 8px 8px; z-index: 60;">
+          <a href="team.html#pi" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Professor</a>
+          <a href="team.html#postdocs" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Postdoctoral Fellows</a>
+          <a href="team.html#current" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Current Students</a>
+          <a href="team.html#alumni" style="animation: ddPulseC 2.6s ease-in-out 0.9s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Alumni</a>
+          <a href="team.html#admin" style="animation: ddPulseA 2.6s ease-in-out 1.3s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Admin Staff</a>
+          <a href="team.html#gallery" style="animation: ddPulseB 2.6s ease-in-out 1.7s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Gallery</a>
+        </div>
+      </li>
+      <li><a tabindex="0" href="news.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">News &amp; Blogs</a></li>
+      <li><a tabindex="0" href="contact.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header style="position: relative; padding: 72px 0px 56px; overflow: hidden; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+  <div style="position: absolute; inset: 0px; background-image: linear-gradient(rgba(22, 33, 43, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 33, 43, 0.12) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(black, transparent 85%); opacity: 0.5;"></div>
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; position: relative; z-index: 2;">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <h1 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(30px, 4.2vw, 44px); max-width: 20ch; line-height: 1.05; margin: 0px;">Data-Driven Energy Analytics &amp; Digitalization</h1>
+      <div style="width: 60px; height: 52px; flex-shrink: 0; color: rgb(30, 128, 116);"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; display: block; overflow: visible;">
+        <line x1="10" y1="10" x2="10" y2="52" stroke="currentColor" stroke-width="2.6"></line>
+        <line x1="10" y1="52" x2="54" y2="52" stroke="currentColor" stroke-width="2.6"></line>
+        <rect x="17" y="34" width="7" height="18" fill="currentColor" opacity="0.75"><animate attributeName="height" values="18;30;18" dur="3s" repeatCount="indefinite"></animate><animate attributeName="y" values="34;22;34" dur="3s" repeatCount="indefinite"></animate></rect>
+        <rect x="28" y="24" width="7" height="28" fill="currentColor" opacity="0.75"><animate attributeName="height" values="28;14;28" dur="3s" begin="0.4s" repeatCount="indefinite"></animate><animate attributeName="y" values="24;38;24" dur="3s" begin="0.4s" repeatCount="indefinite"></animate></rect>
+        <rect x="39" y="30" width="7" height="22" fill="currentColor" opacity="0.75"><animate attributeName="height" values="22;33;22" dur="3s" begin="0.8s" repeatCount="indefinite"></animate><animate attributeName="y" values="30;19;30" dur="3s" begin="0.8s" repeatCount="indefinite"></animate></rect>
+        <line y1="12" y2="52" stroke="currentColor" stroke-width="1.4" opacity="0.55"><animate attributeName="x1" values="14;52;14" dur="4s" repeatCount="indefinite"></animate><animate attributeName="x2" values="14;52;14" dur="4s" repeatCount="indefinite"></animate></line>
+      </svg></div>
+    </div>
+    <p data-tw="30" style="max-width: 62ch; font-size: 17px; color: rgb(22, 33, 43); margin-top: 18px;">Smart meter analytics, NILM and appliance detection, consumer profiling, forecasting, and anomaly detection.</p>
+  </div>
+</header>
+
+<section style="padding: 72px 0px;">
+  <div style="max-width: 780px; margin: 0px auto; padding: 0px 32px;">
+    <p style="font-size: 18px; color: rgb(22, 33, 43); margin: 0px 0px 26px; line-height: 1.7;">The rollout of smart meters and digital infrastructure is generating fine-grained data about how energy is produced and consumed. This theme develops the analytical methods that turn that data into usable insight — for utilities managing the grid, and for consumers and buildings managing their own energy use.</p>
+    <p style="font-size: 18px; color: rgb(22, 33, 43); margin: 0px; line-height: 1.7;">Work spans smart-meter analytics and load disaggregation (NILM) to identify appliance-level usage from aggregate readings, consumer profiling and forecasting to characterise demand patterns, and anomaly detection and synthetic data generation to keep analytics reliable when real data is limited or noisy.</p>
+  </div>
+</section>
+
+<section style="padding: 0px 0px 88px;">
+  <style>
+    @keyframes ddRise{0%{transform:translateY(5px);opacity:0.2;}30%{opacity:1;}70%{opacity:1;}100%{transform:translateY(-6px);opacity:0.2;}}
+    @keyframes ddBlink{0%,100%{opacity:0.25;}50%{opacity:1;}}
+    @media (max-width: 860px){ .dd-story{grid-template-columns: 1fr !important; gap: 20px !important;} }
+  </style>
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <h2 data-tw="44" style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(24px, 2.8vw, 30px); margin: 0px 0px 14px;">From a monthly total to a daily story.</h2>
+    <p style="color: rgb(22, 33, 43); font-size: 16px; max-width: none; margin: 0px 0px 40px;">Smart meters are replacing one reading a month with a reading every 15 minutes or less. Hidden inside that single load curve are the appliances, habits and anomalies this theme's analytics learn to uncover.</p>
+    <div class="dd-story" style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: center;">
+
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 3px; padding: 26px 22px 22px; text-align: center;">
+        <div data-tw="38" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: rgb(168, 101, 15); margin-bottom: 14px;">Conventional meter</div>
+        <svg viewBox="0 0 320 190" style="width: 100%; height: auto; display: block;">
+          <rect x="22" y="40" width="64" height="78" rx="4" fill="none" stroke="#16212B" stroke-width="2"/>
+          <circle cx="54" cy="72" r="20" fill="none" stroke="#16212B" stroke-width="1.8"/>
+          <line x1="54" y1="72" x2="54" y2="56" stroke="#A8650F" stroke-width="2.2" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 54 72;360 54 72" dur="9s" repeatCount="indefinite"/></line>
+          <circle cx="54" cy="72" r="2.5" fill="#16212B"/>
+          <rect x="31.5" y="96" width="45" height="11" fill="#fff" stroke="#16212B" stroke-width="1.2"/><text id="ddMeterD0" x="36.0" y="104.3" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;fill:#16212B;">1</text><line x1="40.5" y1="96" x2="40.5" y2="107" stroke="#16212B" stroke-width="0.8"/><text id="ddMeterD1" x="45.0" y="104.3" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;fill:#16212B;">8</text><line x1="49.5" y1="96" x2="49.5" y2="107" stroke="#16212B" stroke-width="0.8"/><text id="ddMeterD2" x="54.0" y="104.3" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;fill:#16212B;">4</text><line x1="58.5" y1="96" x2="58.5" y2="107" stroke="#16212B" stroke-width="0.8"/><text id="ddMeterD3" x="63.0" y="104.3" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;fill:#16212B;">1</text><line x1="67.5" y1="96" x2="67.5" y2="107" stroke="#16212B" stroke-width="0.8"/><rect x="68.1" y="96.6" width="7.8" height="9.8" fill="#A8650F"/><text id="ddMeterD4" x="72.0" y="104.3" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;fill:#fff;">2</text><text x="54" y="114.5" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:5.5px;letter-spacing:0.05em;fill:#5B6B78;">kWh</text>
+          <line x1="90" y1="79" x2="196" y2="79" stroke="#A8650F" stroke-width="2" stroke-dasharray="3 4" opacity="0.6"/>
+          <circle cy="79" r="3.5" fill="#A8650F"><animate attributeName="cx" values="92;192;192" keyTimes="0;0.35;1" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.33;0.36;1" dur="4s" repeatCount="indefinite"/></circle>
+          <rect x="200" y="36" width="96" height="86" rx="3" fill="#fff" stroke="#16212B" stroke-width="2"/>
+          <text x="248" y="56" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#5B6B78;">MONTHLY BILL</text>
+          <line x1="210" y1="64" x2="286" y2="64" stroke="rgba(22,33,43,0.15)"/>
+          <text x="248" y="92" text-anchor="middle" style="font-family:Fraunces,serif;font-size:21px;font-weight:600;fill:#16212B;">412 kWh</text>
+          <text x="248" y="110" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">1 reading / month</text>
+          <text x="20" y="143" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">30 days</text>
+          <line x1="20.0" y1="150" x2="20.0" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="29.6" y1="150" x2="29.6" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="39.2" y1="150" x2="39.2" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="48.8" y1="150" x2="48.8" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="58.4" y1="150" x2="58.4" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="68.0" y1="150" x2="68.0" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="77.6" y1="150" x2="77.6" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="87.2" y1="150" x2="87.2" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="96.8" y1="150" x2="96.8" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="106.4" y1="150" x2="106.4" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="116.0" y1="150" x2="116.0" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="125.6" y1="150" x2="125.6" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="135.2" y1="150" x2="135.2" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="144.8" y1="150" x2="144.8" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="154.4" y1="150" x2="154.4" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="164.0" y1="150" x2="164.0" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="173.6" y1="150" x2="173.6" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="183.2" y1="150" x2="183.2" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="192.8" y1="150" x2="192.8" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="202.4" y1="150" x2="202.4" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="212.0" y1="150" x2="212.0" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="221.6" y1="150" x2="221.6" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="231.2" y1="150" x2="231.2" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="240.8" y1="150" x2="240.8" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="250.4" y1="150" x2="250.4" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="260.0" y1="150" x2="260.0" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="269.6" y1="150" x2="269.6" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="279.2" y1="150" x2="279.2" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/><line x1="288.8" y1="150" x2="288.8" y2="158" stroke="#5B6B78" stroke-opacity="0.45" stroke-width="1.2"/>
+          <line x1="298.4" y1="146" x2="298.4" y2="162" stroke="#A8650F" stroke-width="2.4"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite"/></line>
+          <text x="294.4" y="178" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#A8650F;">only this day is read</text>
+        </svg>
+        <div style="color: rgb(91, 107, 120); font-size: 13.5px; margin-top: 14px;">One total per month — no view of when, or why, energy was used.</div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0px 6px;">
+        <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 20px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; white-space: nowrap;">
+          <span style="color: rgb(22, 33, 43);">Smart meter rollout</span><span style="font-size: 10.5px; color: rgb(30, 128, 116);"><span style="display: inline-block; animation: ddRise 1.4s ease-in-out infinite;">↑</span> rising</span>
+        </div>
+        <div style="font-size: 26px; color: rgb(91, 107, 120); line-height: 1;">⟶</div>
+        <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 20px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; white-space: nowrap;">
+          <span style="color: rgb(22, 33, 43);">Data per home</span><span style="font-size: 10.5px; color: rgb(168, 101, 15);"><span style="display: inline-block; animation: ddRise 1.4s ease-in-out infinite;">↑</span> growing</span>
+        </div>
+      </div>
+
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 3px; padding: 26px 22px 22px; text-align: center;">
+        <div data-tw="38" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: rgb(168, 101, 15); margin-bottom: 14px;">Smart meter + analytics</div>
+        <svg viewBox="0 0 320 190" style="width: 100%; height: auto; display: block;">
+          <defs><clipPath id="ddReveal"><rect x="104" y="0" height="190" width="0"><animate attributeName="width" values="0;204;204;204" keyTimes="0;0.6;0.95;1" dur="7s" repeatCount="indefinite"/></rect></clipPath></defs>
+          <rect x="14" y="62" width="50" height="66" rx="4" fill="none" stroke="#16212B" stroke-width="2"/>
+          <rect x="21" y="69" width="36" height="32" rx="2" fill="none" stroke="#1E8074" stroke-width="1.2"/><polyline points="24,79 31,74 37,77 43,71.5 54,76" fill="none" stroke="#1E8074" stroke-width="1.2"/><line x1="24" y1="82" x2="54" y2="82" stroke="rgba(30,128,116,0.35)" stroke-width="0.6"/>
+          <text x="54.5" y="89.5" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:4.5px;fill:#5B6B78;">kW</text><text id="ddSmKw" x="44" y="90" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;fill:#16212B;">1.24</text><text id="ddSmKwh" x="45.5" y="97.8" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:5.2px;fill:#16212B;">18412.7</text><text x="54.5" y="97.6" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:4px;fill:#5B6B78;">kWh</text>
+          <circle cx="24" cy="111" r="3" fill="#1E8074"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.2s" repeatCount="indefinite"/></circle>
+          <text x="29.5" y="112.6" style="font-family:'JetBrains Mono',monospace;font-size:4px;fill:#5B6B78;">1000 imp/kWh</text>
+          <line x1="66" y1="95" x2="96" y2="95" stroke="#1E8074" stroke-width="1.6" stroke-dasharray="2 3"/>
+          <circle cy="95" r="2.6" fill="#1E8074"><animate attributeName="cx" values="67;95" dur="0.7s" repeatCount="indefinite"/></circle>
+          <circle cy="95" r="2.6" fill="#1E8074"><animate attributeName="cx" values="67;95" dur="0.7s" begin="0.35s" repeatCount="indefinite"/></circle>
+          <rect x="98" y="12" width="214" height="168" rx="3" fill="#fff" stroke="rgba(22,33,43,0.15)"/>
+          <text x="104" y="26" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#16212B;">Total load · every 15 min</text>
+          <g clip-path="url(#ddReveal)">
+            <path d="M104,84 L104,52.1 L121,52.1 L121,54.3 L138,54.3 L138,52.1 L155,52.1 L155,32.3 L172,32.3 L172,76.3 L189,76.3 L189,78.5 L206,78.5 L206,80.7 L223,80.7 L223,78.5 L240,78.5 L240,80.7 L257,80.7 L257,71.9 L274,71.9 L274,45.5 L291,45.5 L291,51.0 L308,51.0 L308,84" fill="none" stroke="#16212B" stroke-width="1.8" stroke-linejoin="round"/>
+            <text x="104" y="95" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#A8650F;">AC</text><line x1="104" y1="112" x2="308" y2="112" stroke="rgba(22,33,43,0.12)" stroke-width="1"/><path d="M104,112 L104,98 L121,98 L121,98 L138,98 L138,98 L155,98 L155,112 L172,112 L172,112 L189,112 L189,112 L206,112 L206,112 L223,112 L223,112 L240,112 L240,112 L257,112 L257,112 L274,112 L274,98 L291,98 L291,98 L308,98 L308,112" fill="none" stroke="#A8650F" stroke-width="1.6" stroke-linejoin="round"/><text x="104" y="125" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#1E8074;">Fridge</text><line x1="104" y1="138" x2="308" y2="138" stroke="rgba(22,33,43,0.12)" stroke-width="1"/><path d="M104,138 L104,128 L121,128 L121,138 L138,138 L138,128 L155,128 L155,138 L172,138 L172,128 L189,128 L189,128 L206,128 L206,138 L223,138 L223,128 L240,128 L240,138 L257,138 L257,128 L274,128 L274,128 L291,128 L291,138 L308,138 L308,138" fill="none" stroke="#1E8074" stroke-width="1.6" stroke-linejoin="round"/><text x="104" y="147" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#7A3B6B;">Geyser</text><line x1="104" y1="164" x2="308" y2="164" stroke="rgba(22,33,43,0.12)" stroke-width="1"/><path d="M104,164 L104,164 L121,164 L121,164 L138,164 L138,164 L155,164 L155,150 L172,150 L172,164 L189,164 L189,164 L206,164 L206,164 L223,164 L223,164 L240,164 L240,164 L257,164 L257,164 L274,164 L274,164 L291,164 L291,164 L308,164 L308,164" fill="none" stroke="#7A3B6B" stroke-width="1.6" stroke-linejoin="round"/>
+          </g>
+          <text x="104" y="175" text-anchor="start" style="font-family:'JetBrains Mono',monospace;font-size:7.5px;fill:#5B6B78;">12 am</text><text x="155" y="175" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:7.5px;fill:#5B6B78;">6 am</text><text x="206" y="175" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:7.5px;fill:#5B6B78;">12 pm</text><text x="257" y="175" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:7.5px;fill:#5B6B78;">6 pm</text><text x="308" y="175" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:7.5px;fill:#5B6B78;">12 am</text>
+          <line y1="30" y2="170" stroke="#1E8074" stroke-width="1.2" stroke-dasharray="3 3"><animate attributeName="x1" values="104;308;308;308" keyTimes="0;0.6;0.95;1" dur="7s" repeatCount="indefinite"/><animate attributeName="x2" values="104;308;308;308" keyTimes="0;0.6;0.95;1" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.6;0.65;1" dur="7s" repeatCount="indefinite"/></line>
+        </svg>
+        <div style="color: rgb(91, 107, 120); font-size: 13.5px; margin-top: 14px;">One load curve, split into appliances — the basis of NILM.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="padding: 0px 0px 88px;">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+      <div style="background: rgb(243, 244, 246); border-radius: 3px; padding: 24px 22px; border-top: 3px solid rgb(30, 128, 116); display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E8074" stroke-width="1.7" style="flex-shrink:0;"><path d="M4 18a8 8 0 0 1 16 0"></path><line x1="12" y1="18" x2="12" y2="10" style="transform-origin:12px 18px;"><animateTransform attributeName="transform" type="rotate" values="-40 12 18;40 12 18;-40 12 18" dur="2.6s" repeatCount="indefinite"></animateTransform></line><circle cx="12" cy="18" r="1.3" fill="#1E8074" stroke="none"></circle></svg>
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px;">Smart Meter Analytics</h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14.5px; margin: 0px;">Extracting daily and monthly load profiles and usage patterns from smart-meter readings.</p>
+        <div style="max-height: 210px; overflow-y: auto; margin-top: 16px; padding-right: 22px;">
+          <a href="https://link.springer.com/chapter/10.1007/978-3-031-74738-0_21" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Extracting Daily Aggregate Load Profiles from Monthly Consumption</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Saraf, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">EI.A 2024</span></div></a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/10987187" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Smart Meter Data Analytics for Residential Consumers</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Shakya, Vibhute, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">NPSC 2024</span></div></a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/8727910" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Path-Based Distribution Feeder Reconfiguration for Optimization of Losses and Reliability</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Jose, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">IEEE Systems Journal · 2019</span></div></a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/9471828" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(247,241,233); box-shadow: inset 3px 0 0 rgb(168,101,15), 0 6px 14px -8px rgba(168,101,15,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Optimal Augmentation of Distribution Networks for Improved Reliability</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Jose, Kowli</span></div></a>
+        </div>
+      </div>
+      <div style="background: rgb(243, 244, 246); border-radius: 3px; padding: 24px 22px; border-top: 3px solid rgb(30, 128, 116); display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E8074" stroke-width="1.7" style="flex-shrink:0;"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0V8z"></path><line x1="12" y1="17" x2="12" y2="21"></line><circle cx="12" cy="21" r="1.3" fill="#1E8074" stroke="none"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.8s" repeatCount="indefinite"></animate></circle></svg>
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px;">NILM &amp; Appliance Detection</h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14.5px; margin: 0px;">Identifying individual appliances and their ownership from non-intrusive load monitoring of aggregate meter data.</p>
+        <div style="max-height: 210px; overflow-y: auto; margin-top: 16px; padding-right: 22px;">
+          <a href="https://dl.acm.org/doi/abs/10.1145/3632775.3661989" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Appliance Ownership Prediction With Smart Meter Data</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Saraf, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">e-Energy 2024</span></div></a>
+          <a href="https://www.sciencedirect.com/science/article/pii/S0378778826012053" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Data Driven Appliance Identification for Residential Demand Response</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Shakya, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">Energy and Buildings 2026</span></div></a>
+        </div>
+      </div>
+      <div style="background: rgb(243, 244, 246); border-radius: 3px; padding: 24px 22px; border-top: 3px solid rgb(30, 128, 116); display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" style="flex-shrink:0;"><circle cx="6" cy="6" r="1.6" fill="#1E8074"><animate attributeName="cx" values="6;10;6" dur="2.2s" repeatCount="indefinite"></animate><animate attributeName="cy" values="6;10;6" dur="2.2s" repeatCount="indefinite"></animate></circle><circle cx="18" cy="6" r="1.6" fill="#1E8074"><animate attributeName="cx" values="18;14;18" dur="2.2s" repeatCount="indefinite"></animate><animate attributeName="cy" values="6;10;6" dur="2.2s" repeatCount="indefinite"></animate></circle><circle cx="6" cy="18" r="1.6" fill="#1E8074"><animate attributeName="cx" values="6;10;6" dur="2.2s" repeatCount="indefinite"></animate><animate attributeName="cy" values="18;14;18" dur="2.2s" repeatCount="indefinite"></animate></circle><circle cx="18" cy="18" r="1.6" fill="#1E8074"><animate attributeName="cx" values="18;14;18" dur="2.2s" repeatCount="indefinite"></animate><animate attributeName="cy" values="18;14;18" dur="2.2s" repeatCount="indefinite"></animate></circle><circle cx="12" cy="12" r="1.6" fill="#1E8074" opacity="0.5"></circle></svg>
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px;">Consumer Profiling &amp; Clustering</h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14.5px; margin: 0px;">Grouping consumers by usage behaviour to design more effective demand response programs.</p>
+        <div style="max-height: 210px; overflow-y: auto; margin-top: 16px; padding-right: 22px;">
+          <a href="https://link.springer.com/chapter/10.1007/978-3-031-48652-4_12" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">New Perspectives on Clustering for Demand Response</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Choksi, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">EI.A 2023</span></div></a>
+          <a href="https://energiseindia.in/2023/wp-content/uploads/2024/05/Quantifying-the-Demand-Response-Potential-of-Residential-Loads.pdf" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Quantifying the Demand Response Potential of Residential Loads in India</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Vibhute, Shakya, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">Energise 2023</span></div></a>
+        </div>
+      </div>
+      <div style="background: rgb(243, 244, 246); border-radius: 3px; padding: 24px 22px; border-top: 3px solid rgb(30, 128, 116); display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E8074" stroke-width="1.5" style="flex-shrink:0;"><rect x="7" y="7" width="10" height="10" rx="1"></rect><line x1="9" y1="4" x2="9" y2="7"></line><line x1="15" y1="4" x2="15" y2="7"></line><line x1="9" y1="17" x2="9" y2="20"></line><line x1="15" y1="17" x2="15" y2="20"></line><line x1="4" y1="9" x2="7" y2="9"></line><line x1="4" y1="15" x2="7" y2="15"></line><line x1="17" y1="9" x2="20" y2="9"></line><line x1="17" y1="15" x2="20" y2="15"></line><rect x="10" y="10" width="4" height="4" fill="#1E8074" stroke="none"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"></animate></rect></svg>
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px;">Power Electronics Converters Control</h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14.5px; margin: 0px; text-align: justify;">We developed a hardware platform to accelerate the computation required for real-time simulation, optimization, and control of power electronic converters. The platform enables fast and efficient implementation of advanced computational algorithms for power electronics applications.</p>
+        <div style="max-height: 210px; overflow-y: auto; margin-top: 16px; padding-right: 22px;">
+          <a href="https://ieeexplore.ieee.org/abstract/document/10312681" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Analog Acceleration in Digital and Real-Time Simulation for Power Engineering Applications</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Shah, Kowli, Chandorkar</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">IECON 2023</span></div></a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/10861391" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Analog Accelerated Model Reference Adaptive System-based Speed Estimation for Motor Control</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Shah, Kowli, Chandorkar</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">ECCE 2024</span></div></a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/11221585" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Analog-Digital System for Model Predictive Control of Grid-Connected Voltage Source Converter</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Shah, Kowli, Chandorkar</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">IECON 2025</span></div></a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/11221411" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">A Digital Twin Approach for Health Conditioning of DC-DC Buck Converter using Analog-Digital Co-simulation</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Shah, Kowli, Chandorkar</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">IECON 2025</span></div></a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/11450282" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; border-top: 1px solid rgba(22,33,43,0.12); text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(235,244,242); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">A Low Cost Distributed Computing Cluster for Power Electronics</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Nath, Shah, Chandorkar</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">NPEC 2025</span></div></a>
+        </div>
+      </div>
+      <div style="background: rgb(243, 244, 246); border-radius: 3px; padding: 24px 22px; border-top: 3px solid rgb(30, 128, 116); display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E8074" stroke-width="1.6" style="flex-shrink:0;"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.3" fill="#1E8074" stroke="none"><animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"></animate></circle><circle cx="15.5" cy="8.5" r="1.3" fill="#1E8074" stroke="none"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"></animate></circle><circle cx="12" cy="12" r="1.3" fill="#1E8074" stroke="none"><animate attributeName="opacity" values="1;0.2;1" dur="1.8s" begin="0.3s" repeatCount="indefinite"></animate></circle><circle cx="8.5" cy="15.5" r="1.3" fill="#1E8074" stroke="none"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" begin="0.3s" repeatCount="indefinite"></animate></circle><circle cx="15.5" cy="15.5" r="1.3" fill="#1E8074" stroke="none"><animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"></animate></circle></svg>
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px;">Stochastic &amp; Reinforcement Learning Control</h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14.5px; margin: 0px;">Learning-based control techniques for managing resources under uncertainty in power networks.</p>
+        <div style="max-height: 210px; overflow-y: auto; margin-top: 16px; padding-right: 22px;">
+          <a href="https://www.proquest.com/docview/1517469849" target="_blank" rel="noopener" title="Open publication" style="display: block; padding: 10px 12px; margin: 0px -12px; text-decoration: none; color: inherit; border-radius: 0px; position: relative; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; cursor: pointer;" style-hover="background-color:rgb(232,243,241); box-shadow: inset 3px 0 0 rgb(30,128,116), 0 6px 14px -8px rgba(30,128,116,0.35); transform: translateY(-2px) scale(1.006); z-index: 2;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;">Reinforcement Learning Techniques for Controlling Resources in Power Networks</div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(30, 128, 116); white-space: nowrap;">PhD Thesis, UIUC 2013</span></div></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 0px 0px 88px;">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <h2 data-tw="44" style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(24px, 2.8vw, 30px); margin: 0px 0px 14px;">Simulating converters at the speed of the hardware.</h2>
+    <p style="color: rgb(22, 33, 43); font-size: 16px; max-width: none; margin: 0px 0px 40px;">Power-electronic converters switch thousands of times a second, so purely digital simulation needs tiny time steps and struggles to keep up with real time. Pairing an analog solver with a digital controller lets fast, advanced algorithms run alongside the hardware.</p>
+    <div class="dd-story" style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: center;">
+
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 3px; padding: 26px 22px 22px; text-align: center;">
+        <div data-tw="38" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: rgb(168, 101, 15); margin-bottom: 14px;">Digital-only simulation</div>
+        <svg viewBox="0 0 320 190" style="width: 100%; height: auto; display: block;">
+          <defs><clipPath id="ddpL"><rect x="10" y="0" height="80" width="0"><animate attributeName="width" values="0;105;105" keyTimes="0;0.8;1" dur="7s" repeatCount="indefinite"/></rect></clipPath></defs>
+          <rect x="6" y="8" width="308" height="62" rx="3" fill="#fff" stroke="rgba(22,33,43,0.12)"/>
+          <line x1="10" y1="39" x2="310" y2="39" stroke="rgba(22,33,43,0.08)"/>
+          <polyline clip-path="url(#ddpL)" points="10,27 15,47.1545 20,31.2576 25,51.2593 30,35.1119 35,54.7712 40,38.1977 45,57.3575 50,40.2228 55,58.7732 60,40.9954 65,58.8841 70,40.4421 75,57.6798 80,38.6155 85,55.2744 90,35.6885 95,51.8957 100,31.9385 105,47.8637 110,27.7207 115,43.5605 120,23.4346 125,39.3936 130,19.4863 135,35.7579 140,16.2497 145,32.9976 150,14.0315 155,31.3743 160,13.0418 165,31.0418 170,13.3743 175,32.0315 180,14.9976 185,34.2497 190,17.7579 195,37.4863 200,21.3936 205,41.4346 210,25.5605 215,45.7207 220,29.8637 225,49.9385 230,33.8957 235,53.6885 240,37.2744 245,56.6155 250,39.6798 255,58.4421 260,40.8841 265,58.9954 270,40.7732 275,58.2228 280,39.3575 285,56.1977 290,36.7712 295,53.1119 300,33.2593 305,49.2576 310,29.1545" fill="none" stroke="#16212B" stroke-width="1.6" stroke-linejoin="round"/>
+          <rect x="60" y="78" width="200" height="30" rx="3" fill="none" stroke="#16212B" stroke-width="1.8"/>
+          <text x="160" y="90" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#16212B;">Digital solver</text>
+          <g fill="#A8650F"><rect x="72" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.00s" repeatCount="indefinite"/></rect><rect x="82" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.15s" repeatCount="indefinite"/></rect><rect x="92" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.30s" repeatCount="indefinite"/></rect><rect x="102" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.45s" repeatCount="indefinite"/></rect><rect x="112" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.60s" repeatCount="indefinite"/></rect><rect x="122" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.75s" repeatCount="indefinite"/></rect><rect x="132" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.00s" repeatCount="indefinite"/></rect><rect x="142" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.15s" repeatCount="indefinite"/></rect><rect x="152" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.30s" repeatCount="indefinite"/></rect><rect x="162" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.45s" repeatCount="indefinite"/></rect><rect x="172" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.60s" repeatCount="indefinite"/></rect><rect x="182" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.75s" repeatCount="indefinite"/></rect><rect x="192" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.00s" repeatCount="indefinite"/></rect><rect x="202" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.15s" repeatCount="indefinite"/></rect><rect x="212" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.30s" repeatCount="indefinite"/></rect><rect x="222" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.45s" repeatCount="indefinite"/></rect><rect x="232" y="96" width="4" height="7" opacity="0.25"><animate attributeName="opacity" values="0.15;1;0.15" dur="0.9s" begin="0.60s" repeatCount="indefinite"/></rect></g>
+          <text x="10" y="132" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Real time</text>
+          <rect x="72" y="124" width="228" height="9" rx="2" fill="#fff" stroke="rgba(22,33,43,0.2)"/>
+          <rect x="72" y="124" height="9" rx="2" fill="#1E8074" width="0"><animate attributeName="width" values="0;228;228" keyTimes="0;0.8;1" dur="7s" repeatCount="indefinite"/></rect>
+          <text x="10" y="156" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Simulated</text>
+          <rect x="72" y="148" width="228" height="9" rx="2" fill="#fff" stroke="rgba(22,33,43,0.2)"/>
+          <rect x="72" y="148" height="9" rx="2" fill="#A8650F" width="0"><animate attributeName="width" values="0;79;79" keyTimes="0;0.8;1" dur="7s" repeatCount="indefinite"/></rect>
+          <text x="300" y="176" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#A8650F;">⚠ tiny time steps — falls behind</text></svg>
+        <div style="color: rgb(91, 107, 120); font-size: 13.5px; margin-top: 14px;">Many small steps per switching cycle — the simulation lags the real system.</div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0px 6px;">
+        <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 20px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; white-space: nowrap;">
+          <span style="color: rgb(22, 33, 43);">Switching speed</span><span style="font-size: 10.5px; color: rgb(30, 128, 116);"><span style="display: inline-block; animation: ddRise 1.4s ease-in-out infinite;">↑</span> rising</span>
+        </div>
+        <div style="font-size: 26px; color: rgb(91, 107, 120); line-height: 1;">⟶</div>
+        <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 20px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; white-space: nowrap;">
+          <span style="color: rgb(22, 33, 43);">Control complexity</span><span style="font-size: 10.5px; color: rgb(168, 101, 15);"><span style="display: inline-block; animation: ddRise 1.4s ease-in-out infinite;">↑</span> growing</span>
+        </div>
+      </div>
+
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); border-radius: 3px; padding: 26px 22px 22px; text-align: center;">
+        <div data-tw="38" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: rgb(168, 101, 15); margin-bottom: 14px;">Analog–digital platform</div>
+        <svg viewBox="0 0 320 190" style="width: 100%; height: auto; display: block;">
+          <defs><clipPath id="ddpR"><rect x="10" y="0" height="80" width="0"><animate attributeName="width" values="0;300;300" keyTimes="0;0.8;1" dur="7s" repeatCount="indefinite"/></rect></clipPath></defs>
+          <rect x="6" y="8" width="308" height="62" rx="3" fill="#fff" stroke="rgba(22,33,43,0.12)"/>
+          <line x1="10" y1="39" x2="310" y2="39" stroke="rgba(22,33,43,0.08)"/>
+          <polyline clip-path="url(#ddpR)" points="10,27 15,47.1545 20,31.2576 25,51.2593 30,35.1119 35,54.7712 40,38.1977 45,57.3575 50,40.2228 55,58.7732 60,40.9954 65,58.8841 70,40.4421 75,57.6798 80,38.6155 85,55.2744 90,35.6885 95,51.8957 100,31.9385 105,47.8637 110,27.7207 115,43.5605 120,23.4346 125,39.3936 130,19.4863 135,35.7579 140,16.2497 145,32.9976 150,14.0315 155,31.3743 160,13.0418 165,31.0418 170,13.3743 175,32.0315 180,14.9976 185,34.2497 190,17.7579 195,37.4863 200,21.3936 205,41.4346 210,25.5605 215,45.7207 220,29.8637 225,49.9385 230,33.8957 235,53.6885 240,37.2744 245,56.6155 250,39.6798 255,58.4421 260,40.8841 265,58.9954 270,40.7732 275,58.2228 280,39.3575 285,56.1977 290,36.7712 295,53.1119 300,33.2593 305,49.2576 310,29.1545" fill="none" stroke="#16212B" stroke-width="1.6" stroke-linejoin="round"/>
+          <rect x="22" y="78" width="104" height="30" rx="3" fill="none" stroke="#1E8074" stroke-width="1.8"/>
+          <text x="74" y="97" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#1E8074;">Analog solver</text>
+          <rect x="194" y="78" width="104" height="30" rx="3" fill="none" stroke="#7A3B6B" stroke-width="1.8"/>
+          <text x="246" y="97" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#7A3B6B;">Digital MPC</text>
+          <line x1="130" y1="87" x2="190" y2="87" stroke="#5B6B78" stroke-width="1.4"/>
+          <line x1="130" y1="99" x2="190" y2="99" stroke="#5B6B78" stroke-width="1.4"/>
+          <circle cy="87" r="2.8" fill="#1E8074"><animate attributeName="cx" values="132;188" dur="0.9s" repeatCount="indefinite"/></circle>
+          <circle cy="99" r="2.8" fill="#7A3B6B"><animate attributeName="cx" values="188;132" dur="0.9s" repeatCount="indefinite"/></circle>
+          <text x="10" y="132" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Real time</text>
+          <rect x="72" y="124" width="228" height="9" rx="2" fill="#fff" stroke="rgba(22,33,43,0.2)"/>
+          <rect x="72" y="124" height="9" rx="2" fill="#1E8074" width="0"><animate attributeName="width" values="0;228;228" keyTimes="0;0.8;1" dur="7s" repeatCount="indefinite"/></rect>
+          <text x="10" y="156" style="font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5B6B78;">Simulated</text>
+          <rect x="72" y="148" width="228" height="9" rx="2" fill="#fff" stroke="rgba(22,33,43,0.2)"/>
+          <rect x="72" y="148" height="9" rx="2" fill="#A8650F" width="0"><animate attributeName="width" values="0;228;228" keyTimes="0;0.8;1" dur="7s" repeatCount="indefinite"/></rect>
+          <text x="300" y="176" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:#1E8074;">✓ keeps pace with real time</text></svg>
+        <div style="color: rgb(91, 107, 120); font-size: 13.5px; margin-top: 14px;">Analog handles fast switching, digital handles control — in step with real time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="connects" style="padding: 88px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12); background: rgb(243, 244, 246);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <div data-tw="38" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(91, 107, 120); margin-bottom: 18px;">Connects with other themes</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+      <a href="smart-buildings.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; text-decoration: none; border: 1px solid rgb(168, 101, 15); border-radius: 20px; padding: 10px 18px; color: rgb(168, 101, 15); transition: background 0.2s;" style-hover="background:#FFFFFF;">Smart Buildings &amp; Automation →</a>
+      <a href="market-studies.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; text-decoration: none; border: 1px solid rgb(122, 59, 107); border-radius: 20px; padding: 10px 18px; color: rgb(122, 59, 107); transition: background 0.2s;" style-hover="background:#FFFFFF;">Economic Analysis &amp; Market Studies for Modern Grids →</a>
+    </div>
+    <div style="background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 22px 24px; margin-top: 24px;">
+      <div data-tw="38" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(91, 107, 120); margin-bottom: 10px;">Cross-theme publications</div>
+      <div style="max-height: 240px; overflow-y: auto; padding-right: 22px;">
+        <div style="padding: 10px 0px;"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;"><a href="https://ieeexplore.ieee.org/abstract/document/10987187" target="_blank" rel="noopener" title="Open publication" style="color: inherit; text-decoration: none;" style-hover="color:rgb(168,101,15); text-decoration:underline;">Smart Meter Data Analytics for Residential Consumers</a></div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Shakya, Vibhute, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(168, 101, 15); white-space: nowrap;"><a href="smart-buildings.html#connects" style="color: inherit; text-decoration: none;" style-hover="text-decoration:underline;">with Buildings</a> · NPSC 2024</span></div></div>
+        <div style="padding: 10px 0px; border-top: 1px solid rgba(22,33,43,0.12);"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;"><a href="documents/ace-poster.pdf" target="_blank" rel="noopener" title="Open publication" style="color: inherit; text-decoration: none;" style-hover="color:rgb(168,101,15); text-decoration:underline;">Experimental Assessment of Residential Cooling Flexibility for Demand Response in Mumbai</a></div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Dey, Kalojiya, Sankaran, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(168, 101, 15); white-space: nowrap;"><a href="smart-buildings.html#connects" style="color: inherit; text-decoration: none;" style-hover="text-decoration:underline;">with Buildings</a> · Poster</span></div></div>
+        <div style="padding: 10px 0px; border-top: 1px solid rgba(22,33,43,0.12);"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;"><a href="https://link.springer.com/chapter/10.1007/978-3-031-48652-4_12" target="_blank" rel="noopener" title="Open publication" style="color: inherit; text-decoration: none;" style-hover="color:rgb(122,59,107); text-decoration:underline;">New Perspectives on Clustering for Demand Response</a></div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Choksi, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(122, 59, 107); white-space: nowrap;"><a href="market-studies.html#connects" style="color: inherit; text-decoration: none;" style-hover="text-decoration:underline;">with Markets</a> · EI.A 2023</span></div></div>
+        <div style="padding: 10px 0px; border-top: 1px solid rgba(22,33,43,0.12);"><div style="font-size: 13.5px; color: rgb(22, 33, 43); line-height: 1.4;"><a href="https://www.sciencedirect.com/science/article/pii/S0038092X24000951" target="_blank" rel="noopener" title="Open publication" style="color: inherit; text-decoration: none;" style-hover="color:rgb(122,59,107); text-decoration:underline;">Handling Forecast Uncertainty and Variability in Solar Generation to Mitigate Schedule Deviation Penalties</a></div><div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120);">Raj, Kowli</span><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(122, 59, 107); white-space: nowrap;"><a href="market-studies.html#connects" style="color: inherit; text-decoration: none;" style-hover="text-decoration:underline;">with Markets</a> · Solar Energy 2024</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding: 60px 0px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12); background: rgb(243, 244, 246);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 32px;">
+    <div>
+      <a href="index.html#home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
+        <img src="photos/site/iitb-logo.png" decoding="async" alt="IIT Bombay logo" style="height: 38px; width: auto; display: block; flex-shrink: 0;">
+        <span style="font-family: Fraunces, serif; font-size: 16px; font-weight: 600; line-height: 1.25;"><span style="color: rgb(168, 101, 15);">Anupama Kowli's</span><br>Research Group</span>
+      </a>
+      <p style="color: rgb(22, 33, 43); font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12.5px; line-height: 1.7; margin: 16px 0px 0px;">Department of Electrical Engineering<br>Indian Institute of Technology Bombay<br>Powai, Mumbai 400076</p>
+      <div style="display: flex; gap: 10px; margin-top: 18px;">
+        <a href="mailto:anu.kowli@iitb.ac.in" aria-label="Email" style="width: 34px; height: 34px; border-radius: 3px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; color: rgb(91, 107, 120); transition: color 0.15s, border-color 0.15s;" style-hover="color:#A8650F; border-color:rgba(168,101,15,0.4);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 7l10 6 10-6"></path></svg></a>
+        <a href="https://scholar.google.com/citations?user=0cuvAPkAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" style="width: 34px; height: 34px; border-radius: 3px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; color: rgb(91, 107, 120); transition: color 0.15s, border-color 0.15s;" style-hover="color:#A8650F; border-color:rgba(168,101,15,0.4);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path><path d="M6.5 9.75V15c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V9.75"></path><path d="M21 8v6"></path></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Research</h3>
+      <a href="smart-buildings.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Smart Buildings</a>
+      <a href="energy-analytics.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Energy Analytics</a>
+      <a href="market-studies.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Market Studies</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Resources</h3>
+      <a href="publications.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Publications</a>
+      <a href="projects.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Projects</a>
+      <a href="news.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">News &amp; Blogs</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">About</h3>
+      <a href="about.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">About the Lab</a>
+      <a href="team.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Our Team</a>
+      <a href="https://www.iitb.ac.in" target="_blank" rel="noopener" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">IIT Bombay</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Connect</h3>
+      <a href="contact.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Contact Us</a>
+      <a href="contact.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Prospective Students</a>
+    </div>
+  </div>
+  <div style="max-width: 1180px; margin: 40px auto 0px; padding: 18px 32px; border-top: 1px solid rgba(22, 33, 43, 0.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(91, 107, 120);">© {{ currentYear }} Anupama Kowli's Research Group</div>
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(91, 107, 120);">Department of Electrical Engineering, IIT Bombay</div>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+/* One set of page-wide listeners: phone menu, swipe in photo viewers. */
+function siteInit() {
+  if (typeof document === 'undefined' || window.__siteInit) return;
+  window.__siteInit = true;
+  const root = document.documentElement;
+  const setNav = (on) => {
+    root.classList.toggle('nav-open', on);
+    const b = document.querySelector('.nav-btn');
+    if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) document.querySelectorAll('.has-dd.open').forEach(l => l.classList.remove('open'));
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.nav-btn')) { setNav(!root.classList.contains('nav-open')); return; }
+    if (!root.classList.contains('nav-open')) return;
+    const top = e.target.closest('.has-dd > a');
+    if (top) {
+      e.preventDefault();
+      const li = top.parentElement, on = !li.classList.contains('open');
+      document.querySelectorAll('.has-dd.open').forEach(l => l.classList.remove('open'));
+      li.classList.toggle('open', on);
+      return;
+    }
+    if (e.target.closest('.nav-list a') || !e.target.closest('nav')) setNav(false);
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+  let t0 = null;
+  document.addEventListener('touchstart', (e) => { const lb = e.target.closest && e.target.closest('.lb'); t0 = lb && e.touches.length === 1 ? { lb, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!t0) return;
+    const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { const b = t0.lb.querySelector(dx < 0 ? '.lb-next' : '.lb-prev'); if (b) b.click(); }
+    t0 = null;
+  }, { passive: true });
+}
+
+class Component extends DCLogic {
+  state = { };
+
+  componentDidMount() {
+    this.initTypewriter();
+    this.initMeter();
+    if (window.location.hash) {
+      const id = window.location.hash.slice(1);
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    }
+  }
+
+  initTypewriter() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+    const els = Array.from(document.querySelectorAll('[data-tw]')).filter(el =>
+      el.childNodes.length === 1 && el.firstChild.nodeType === 3);
+    const type = el => {
+      const node = el.firstChild, full = node.nodeValue, speed = +el.dataset.tw || 40;
+      el.style.minHeight = el.offsetHeight + 'px';
+      el.style.minWidth = el.tagName === 'H1' ? el.offsetWidth + 'px' : '';
+      node.nodeValue = '';
+      el.classList.add('tw-on');
+      let i = 0;
+      const step = () => {
+        i += 1;
+        node.nodeValue = full.slice(0, i);
+        if (i < full.length) { this._twT = setTimeout(step, speed); return; }
+        setTimeout(() => { el.classList.remove('tw-on'); el.style.minHeight = ''; el.style.minWidth = ''; }, 900);
+      };
+      step();
+    };
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { io.unobserve(e.target); type(e.target); }
+    }), { threshold: 0.6 });
+    els.forEach(el => io.observe(el));
+    this._twIO = io;
+  }
+
+  initMeter() {
+    let reading = 18412;
+    const cells = [0, 1, 2, 3, 4].map(k => document.getElementById('ddMeterD' + k));
+    if (cells.some(c => !c || !c.firstChild)) return;
+    this._meterT = setInterval(() => {
+      reading = reading >= 99999 ? 0 : reading + 1;
+      String(reading).padStart(5, '0').split('').forEach((d, k) => { cells[k].firstChild.nodeValue = d; });
+    }, 1600);
+    const kw = document.getElementById('ddSmKw'), kwh = document.getElementById('ddSmKwh');
+    if (kw && kw.firstChild && kwh && kwh.firstChild) {
+      let e = 18412.7;
+      this._smT = setInterval(() => {
+        const p = 0.9 + Math.random() * 0.6;
+        e += 0.1;
+        kw.firstChild.nodeValue = p.toFixed(2);
+        kwh.firstChild.nodeValue = e.toFixed(1);
+      }, 2000);
+    }
+  }
+
+  componentWillUnmount() {
+    if (this._twIO) this._twIO.disconnect();
+    if (this._meterT) clearInterval(this._meterT);
+    if (this._smT) clearInterval(this._smT);
+  }
+
+  renderVals() {
+    siteInit();
+    return {
+      currentYear: new Date().getFullYear(),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

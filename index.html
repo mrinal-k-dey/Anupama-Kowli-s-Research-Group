@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anupama Kowli's Research Group, IIT Bombay</title>
+<meta name="description" content="Research group at the Department of Electrical Engineering, IIT Bombay, working on smart buildings, energy data analytics and electricity markets.">
+<link rel="icon" type="image/png" href="photos/site/iitb-logo.png">
+<script>window.__resources = {'https://unpkg.com/react@18.3.1/umd/react.production.min.js': './code/react.production.min.js', 'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js': './code/react-dom.production.min.js'};</script>
+<script src="./code/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    html{scroll-behavior:smooth;}
+    body{margin:0; background:#FFFFFF; color:#16212B; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+    a{color:inherit;}
+    @keyframes ddPulseA{0%,100%{background-color:rgba(168,101,15,0)}50%{background-color:rgba(168,101,15,0.12)}}
+    @keyframes ddPulseC{0%,100%{background-color:rgba(122,59,107,0)}50%{background-color:rgba(122,59,107,0.12)}}
+    @keyframes ddPulseB{0%,100%{background-color:rgba(30,128,116,0)}50%{background-color:rgba(30,128,116,0.12)}}
+    /* site: smooth menus, pop-ups and phone layout */
+    html{scrollbar-gutter:stable; -webkit-text-size-adjust:100%;}
+    .nav-btn{display:none;}
+    .dd{opacity:0; visibility:hidden; transform:translateX(-50%) translateY(-6px) !important; transition:opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;}
+    .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{opacity:1; visibility:visible; transform:translateX(-50%) !important;}
+    .lb-prev, .lb-next, .lb-x{z-index:30 !important;}
+    .cv-wrap button{white-space:nowrap;}
+    section[id]{scroll-margin-top:64px;}
+    .lb{touch-action:pinch-zoom; overscroll-behavior:contain;}
+    .stk{will-change:transform, opacity;}
+    button, a{-webkit-tap-highlight-color:rgba(168,101,15,0.12); touch-action:manipulation;}
+    @media (hover:none){[style*="rgba(22,33,43,0.95) 0%"], [style*="rgba(22, 33, 43, 0.95) 0%"]{display:none !important;}}
+    @media (max-width:900px){
+      nav{background:#FFFFFF !important; backdrop-filter:none !important;}
+      .nav-row{flex-wrap:nowrap !important; padding:8px 20px !important; min-height:56px !important;}
+      .nav-row > a{font-size:16px !important; min-width:0;}
+      .nav-row > a img{height:38px !important;}
+      .nav-btn{display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin-right:-8px; padding:0; border:0; background:none; color:#16212B; cursor:pointer; flex-shrink:0;}
+      .nav-btn path{transition:transform 0.25s ease, opacity 0.2s ease; transform-origin:12px 12px;}
+      .nav-open .nav-btn path:nth-child(1){transform:translateY(5px) rotate(45deg);}
+      .nav-open .nav-btn path:nth-child(2){opacity:0;}
+      .nav-open .nav-btn path:nth-child(3){transform:translateY(-5px) rotate(-45deg);}
+      .nav-list{position:absolute; top:100%; left:0; right:0; display:block !important; background:#FFFFFF; padding:6px 20px 18px !important; border-bottom:1px solid rgba(22,33,43,0.12); box-shadow:rgba(22,33,43,0.14) 0 18px 30px; max-height:calc(100vh - 58px); max-height:calc(100dvh - 58px); overflow-y:auto; overscroll-behavior:contain; white-space:normal !important; opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;}
+      .nav-open .nav-list{opacity:1; visibility:visible; transform:none;}
+      .nav-list > li{border-bottom:1px solid rgba(22,33,43,0.08);}
+      .nav-list > li:last-child{border-bottom:0;}
+      .nav-list > li > a{display:flex !important; align-items:center; justify-content:space-between; min-height:46px; font-size:13px !important; border-bottom:0 !important;}
+      .nav-list > li > a > span{font-size:12px !important; transition:transform 0.25s ease;}
+      .has-dd.open > a > span{transform:rotate(180deg) !important;}
+      .nav-list .dd, .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{position:static !important; opacity:1; visibility:hidden; transform:none !important; max-width:none !important; min-width:0 !important; border:0 !important; box-shadow:none !important; padding:0 0 0 12px !important; max-height:0; overflow:hidden; transition:max-height 0.3s ease, visibility 0.3s;}
+      .has-dd.open > .dd{visibility:visible !important; max-height:340px;}
+      .dd a{animation:none !important; padding:11px 8px !important; font-size:13px !important;}
+      footer > div:first-child{grid-template-columns:1fr 1fr !important; gap:30px 20px !important;}
+      footer > div:first-child > div:first-child{grid-column:1 / -1;}
+      footer a{padding-top:8px !important; padding-bottom:8px !important;}
+      .lb .stk{width:88vw !important; height:calc(100vh - 230px) !important; height:calc(100dvh - 230px) !important; top:calc(50% - 40px) !important; filter:none !important;}
+      .lb .stk-auto{height:auto !important; width:min(90vw, calc((100vh - 240px) * var(--r))) !important;}
+      .lb-prev, .lb-next{top:auto !important; bottom:16px !important; transform:none !important; z-index:30;}
+      .lb-prev{left:16px !important;} .lb-next{right:16px !important;}
+      .lb-x{top:14px !important; right:14px !important; z-index:30;}
+      .lb-cap{width:auto !important; left:20px !important; right:20px !important; font-size:12px !important; transform:none !important; max-width:none !important;}
+    }
+    @media (max-width:700px){
+      [style*="padding: 0px 32px"], [style*="padding: 18px 32px"]{padding-left:20px !important; padding-right:20px !important;}
+      section[style*="padding: 72px 0px"], section[style*="padding: 80px 0px"], section[style*="padding: 88px 0px"], section[style*="padding: 96px 0px"]{padding-top:48px !important; padding-bottom:48px !important;}
+      section [style*="grid-template-columns: 1fr 1fr"], section [style*="grid-template-columns: repeat(2"], section [style*="grid-template-columns: repeat(3"], section [style*="grid-template-columns: 1fr auto 1fr"], section [style*="minmax(320px"]{grid-template-columns:minmax(0, 1fr) !important;}
+      section .team-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:12px !important;}
+      .team-grid > div > div:last-child{padding:12px !important;}
+      .team-grid a, .team-grid button{white-space:nowrap;}
+      .cv-wrap{padding:0 !important;} .cv-wrap > div{border:0 !important; border-radius:0 !important;} #cv-scroll{padding:10px 10px 4px !important;}
+      section .prow{grid-template-columns:34px minmax(0, 1fr) !important; gap:6px 10px !important; padding:20px 0 !important;}
+      section .prow > *{grid-column:2;} section .prow > *:first-child{grid-column:1;}
+      #news [style*="height: 100%"]{height:auto !important;} #news a[style*="margin-top: auto"]{margin-top:18px !important;}
+      [style*="text-align: justify"]{text-align:left !important;}
+      .hero-key{display:none !important;} .hero-art{opacity:0.25 !important;}
+      .lb .lb-cap-side{left:70px !important; right:70px !important; bottom:20px !important;}
+      .prow-head{display:none !important;}
+      input, textarea, select{font-size:16px !important;}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition-duration:0.01ms !important; scroll-behavior:auto !important;}}
+  </style>
+</helmet>
+
+<nav style="position: sticky; top: 0px; z-index: 50; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+  <div class="nav-row" style="max-width: 1180px; margin: 0px auto; padding: 10px 32px; display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; flex-wrap: wrap;">
+    <a href="#home" style="font-family: Fraunces, serif; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; text-decoration: none; color: inherit;"><img src="photos/site/iitb-logo.png" decoding="async" alt="IIT Bombay logo" style="height: 44px; width: auto; display: block; flex-shrink: 0;"><span style="color: rgb(168, 101, 15);">Anupama Kowli's</span> Research Group</a>
+    <button class="nav-btn" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg></button>
+    <ul class="nav-list" style="display: flex; gap: 13px; list-style: none; margin: 0px; padding: 0px; align-items: center; white-space: nowrap; flex-wrap: wrap; row-gap: 8px;">
+      <li><a tabindex="0" href="#home" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Home</a></li>
+      <li><a tabindex="0" href="about.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">About</a></li>
+      <li class="has-dd" style="position: relative;">
+        <a role="button" tabindex="0" style="cursor: pointer; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Research <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 190px; max-width: 190px; padding: 20px 8px 8px; z-index: 60; white-space: normal;">
+          <a href="smart-buildings.html" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Smart Buildings &amp; Automation</a>
+          <a href="energy-analytics.html" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Data-Driven Energy Analytics &amp; Digitalization</a>
+          <a href="market-studies.html" style="animation: ddPulseC 2.6s ease-in-out 0.9s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Economic Analysis &amp; Market Studies for Modern Grids</a>
+        </div>
+      </li>
+      <li class="has-dd" style="position: relative;">
+        <a role="button" tabindex="0" style="cursor: pointer; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Publications &amp; Projects <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 240px; padding: 20px 8px 8px; z-index: 60;">
+          <a href="publications.html" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Publications</a>
+          <a href="projects.html" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Projects</a>
+        </div>
+      </li>
+      <li class="has-dd" style="position: relative;">
+        <a tabindex="0" href="team.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Team <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 200px; padding: 20px 8px 8px; z-index: 60;">
+          <a href="team.html#pi" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Professor</a>
+          <a href="team.html#postdocs" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Postdoctoral Fellows</a>
+          <a href="team.html#current" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Current Students</a>
+          <a href="team.html#alumni" style="animation: ddPulseC 2.6s ease-in-out 0.9s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Alumni</a>
+          <a href="team.html#admin" style="animation: ddPulseA 2.6s ease-in-out 1.3s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Admin Staff</a>
+          <a href="team.html#gallery" style="animation: ddPulseB 2.6s ease-in-out 1.7s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Gallery</a>
+        </div>
+      </li>
+      <li><a tabindex="0" href="news.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">News &amp; Blogs</a></li>
+      <li><a tabindex="0" href="contact.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="home" style="position: relative; padding: 96px 0px 72px; overflow: hidden; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+  <div style="position: absolute; inset: 0px; background-image: linear-gradient(rgba(22, 33, 43, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 33, 43, 0.12) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(black, transparent 85%); opacity: 0.5;"></div>
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; position: relative; z-index: 2;">
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(168, 101, 15); display: flex; align-items: center; gap: 10px;" style-before="content:&quot;&quot;;width:22px; height:1px; background:#A8650F; display:inline-block;">Department of Electrical Engineering · IIT Bombay</div>
+    <h1 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(40px, 6vw, 72px); max-width: 14ch; line-height: 1.02; margin: 18px 0px 16px;">Anupama Kowli's Research Group</h1>
+    <p style="font-family: Fraunces, serif; font-style: italic; font-weight: 400; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.6; color: rgb(91, 107, 120); max-width: 560px; margin: 0px 0px 28px; text-wrap: pretty;">We build models, algorithms, and experimental systems for smart buildings, energy analytics, and grid markets — bridging computation, control, and real-world testing for a more efficient, flexible grid.</p>
+    <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="#themes" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; letter-spacing: 0.04em; text-decoration: none; padding: 12px 20px; border-radius: 3px; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.15s, background 0.2s, border-color 0.2s; background: rgb(168, 101, 15); color: rgb(255, 255, 255); font-weight: 500; border: 1px solid rgb(168, 101, 15);" style-hover="transform:translateY(-1px);background:#8C5209;">Explore our research</a>
+      <a href="team.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; letter-spacing: 0.04em; text-decoration: none; padding: 12px 20px; border-radius: 3px; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.15s, background 0.2s, border-color 0.2s; border: 1px solid rgba(22, 33, 43, 0.12); color: rgb(22, 33, 43);" style-hover="transform:translateY(-1px);border-color:#1E8074; color:#1E8074;">Meet the team</a>
+    </div>
+
+    <div class="hero-key" style="position: absolute; top: 96px; right: 32px; display: flex; flex-direction: column; gap: 10px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); opacity: 0.4;">
+      <span style="display: inline-flex; align-items: center; gap: 7px;"><i style="background: #A8650F; width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0;"></i>Solar generation</span>
+      <span style="display: inline-flex; align-items: center; gap: 7px;"><i style="background: #1E8074; width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0;"></i>Household load</span>
+      <span style="display: inline-flex; align-items: center; gap: 7px;"><i style="width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0; background-image: repeating-linear-gradient(45deg, rgb(168, 101, 15) 0px, rgb(168, 101, 15) 2px, transparent 2px, transparent 6px); opacity: 0.8;"></i>Surplus</span>
+    </div>
+
+    </div>
+  <div style="position: absolute; inset: 0px; z-index: 1; opacity: 0.18; pointer-events: none;">
+    <svg id="loadcurve" viewBox="0 0 1120 300" preserveAspectRatio="none" style="width: 100%; height: 100%; display: block;">
+      <defs>
+        <pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="7" height="7" fill="#A8650F" opacity="0.14"></rect>
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#A8650F" stroke-width="2" opacity="0.55"></line>
+        </pattern>
+        <filter id="dotGlow" x="-200%" y="-200%" width="500%" height="500%">
+          <feGaussianBlur stdDeviation="3.2" result="blur"></feGaussianBlur>
+          <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+        </filter>
+        <clipPath id="solarAreaClip">
+          <rect x="90" y="18" width="0" height="220">
+            <animate attributeName="width" from="0" to="990" dur="2.8s" begin="0.3s" repeatCount="indefinite" calcMode="linear"></animate>
+          </rect>
+        </clipPath>
+      </defs>
+      <path d="M90.0,230.0 L100.3,230.0 L110.6,230.0 L120.9,230.0 L131.2,230.0 L141.6,230.0 L151.9,230.0 L162.2,230.0 L172.5,230.0 L182.8,230.0 L193.1,230.0 L203.4,230.0 L213.8,230.0 L224.1,230.0 L234.4,230.0 L244.7,230.0 L255.0,230.0 L265.3,230.0 L275.6,230.0 L285.9,230.0 L296.2,230.0 L306.6,230.0 L316.9,230.0 L327.2,230.0 L337.5,209.8 L347.8,206.0 L358.1,201.8 L368.4,197.1 L378.8,191.8 L389.1,186.0 L399.4,179.5 L409.7,172.6 L420.0,165.1 L430.3,157.0 L440.6,148.6 L450.9,139.7 L461.2,130.5 L471.6,121.1 L481.9,111.5 L492.2,102.0 L502.5,92.6 L512.8,83.5 L523.1,74.7 L533.4,66.6 L543.8,59.1 L554.1,52.4 L564.4,46.6 L574.7,41.9 L585.0,38.3 L595.3,35.9 L605.6,34.8 L615.9,34.9 L626.2,36.3 L636.6,39.0 L646.9,42.8 L657.2,47.7 L667.5,53.6 L677.8,60.5 L688.1,68.1 L698.4,76.5 L708.8,85.3 L719.1,94.5 L729.4,103.9 L739.7,113.5 L750.0,123.0 L760.3,132.4 L770.6,141.5 L780.9,150.3 L791.2,158.7 L801.6,166.6 L811.9,174.0 L822.2,180.9 L832.5,187.2 L842.8,192.9 L853.1,198.1 L863.4,202.7 L873.8,206.8 L884.1,230.0 L894.4,230.0 L904.7,230.0 L915.0,230.0 L925.3,230.0 L935.6,230.0 L945.9,230.0 L956.2,230.0 L966.6,230.0 L976.9,230.0 L987.2,230.0 L997.5,230.0 L1007.8,230.0 L1018.1,230.0 L1028.4,230.0 L1038.8,230.0 L1049.1,230.0 L1059.4,230.0 L1069.7,230.0 L1080.0,230.0 L873.8,230.0 L337.5,230.0 Z" fill="#A8650F" opacity="0.16" stroke="none" clip-path="url(#solarAreaClip)"></path>
+      <path d="M430.3,157.0 L440.6,148.6 L450.9,139.7 L461.2,130.5 L471.6,121.1 L481.9,111.5 L492.2,102.0 L502.5,92.6 L512.8,83.5 L523.1,74.7 L533.4,66.6 L543.8,59.1 L554.1,52.4 L564.4,46.6 L574.7,41.9 L585.0,38.3 L595.3,35.9 L605.6,34.8 L615.9,34.9 L626.2,36.3 L636.6,39.0 L646.9,42.8 L657.2,47.7 L667.5,53.6 L677.8,60.5 L688.1,68.1 L698.4,76.5 L708.8,85.3 L719.1,94.5 L729.4,103.9 L739.7,113.5 L750.0,123.0 L760.3,132.4 L770.6,141.5 L780.9,150.3 L791.2,158.7 L791.2,166.5 L780.9,170.0 L770.6,173.5 L760.3,177.1 L750.0,180.6 L739.7,182.1 L729.4,183.5 L719.1,185.0 L708.8,186.5 L698.4,187.1 L688.1,187.6 L677.8,188.2 L667.5,188.8 L657.2,188.5 L646.9,188.2 L636.6,187.9 L626.2,187.6 L615.9,187.4 L605.6,187.1 L595.3,186.8 L585.0,186.5 L574.7,186.2 L564.4,185.9 L554.1,185.6 L543.8,185.3 L533.4,183.5 L523.1,181.8 L512.8,180.0 L502.5,178.2 L492.2,176.5 L481.9,174.7 L471.6,172.9 L461.2,171.2 L450.9,169.4 L440.6,167.6 L430.3,165.9 Z" fill="url(#hatch)" stroke="none" clip-path="url(#solarAreaClip)"></path>
+      <path id="loadLinePath" d="M90.0,137.5 L100.3,132.7 L110.6,130.8 L120.9,126.4 L131.2,123.3 L141.6,132.1 L151.9,137.7 L162.2,137.9 L172.5,146.8 L182.8,152.8 L193.1,154.0 L203.4,163.1 L213.8,166.8 L224.1,170.7 L234.4,171.5 L244.7,176.3 L255.0,175.1 L265.3,171.3 L275.6,171.0 L285.9,167.3 L296.2,165.4 L306.6,167.4 L316.9,161.4 L327.2,160.6 L337.5,160.6 L347.8,161.7 L358.1,156.0 L368.4,157.8 L378.8,155.7 L389.1,156.5 L399.4,159.3 L409.7,159.8 L420.0,164.8 L430.3,164.0 L440.6,168.0 L450.9,166.7 L461.2,168.9 L471.6,175.4 L481.9,176.9 L492.2,178.2 L502.5,175.4 L512.8,180.4 L523.1,181.0 L533.4,184.7 L543.8,185.2 L554.1,186.3 L564.4,186.8 L574.7,185.7 L585.0,186.0 L595.3,184.3 L605.6,185.9 L615.9,184.7 L626.2,185.5 L636.6,184.9 L646.9,187.2 L657.2,190.6 L667.5,186.6 L677.8,185.4 L688.1,185.2 L698.4,186.6 L708.8,185.2 L719.1,186.8 L729.4,181.5 L739.7,181.6 L750.0,181.9 L760.3,179.7 L770.6,171.4 L780.9,167.0 L791.2,169.0 L801.6,160.5 L811.9,158.8 L822.2,156.3 L832.5,151.3 L842.8,143.1 L853.1,137.1 L863.4,136.9 L873.8,128.1 L884.1,129.8 L894.4,124.0 L904.7,124.6 L915.0,119.4 L925.3,121.2 L935.6,126.4 L945.9,125.8 L956.2,132.3 L966.6,135.5 L976.9,134.1 L987.2,139.3 L997.5,140.1 L1007.8,140.6 L1018.1,141.1 L1028.4,145.6 L1038.8,148.1 L1049.1,140.7 L1059.4,141.7 L1069.7,135.4 L1080.0,133.5" stroke-dasharray="1054.4" stroke-dashoffset="1054.4" style="fill: none; stroke: rgb(30, 128, 116); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round;">
+        <animate attributeName="stroke-dashoffset" values="1054.4;1043.0;1032.5;1021.3;1010.6;997.0;985.2;974.9;961.3;949.4;939.0;925.3;914.2;903.2;892.9;881.5;871.2;860.2;849.9;838.9;828.5;817.9;806.0;795.6;785.3;775.0;763.2;752.7;742.1;731.8;721.1;710.8;699.4;689.0;678.0;667.6;657.1;644.8;634.4;624.0;613.3;601.9;591.6;580.6;570.2;559.9;549.5;539.2;528.9;518.4;508.0;497.6;487.3;476.9;466.3;455.5;444.4;434.1;423.8;413.4;402.9;392.5;380.9;370.6;360.3;349.7;336.5;325.3;314.8;301.4;291.0;280.4;268.9;255.7;243.8;233.5;219.9;209.5;197.6;187.3;175.8;165.3;153.8;143.5;131.3;120.4;110.0;98.5;88.1;77.8;67.5;56.3;45.6;32.9;22.5;10.5;0.0" keyTimes="0.0;0.0104;0.0208;0.0312;0.0417;0.0521;0.0625;0.0729;0.0833;0.0938;0.1042;0.1146;0.125;0.1354;0.1458;0.1562;0.1667;0.1771;0.1875;0.1979;0.2083;0.2188;0.2292;0.2396;0.25;0.2604;0.2708;0.2812;0.2917;0.3021;0.3125;0.3229;0.3333;0.3438;0.3542;0.3646;0.375;0.3854;0.3958;0.4062;0.4167;0.4271;0.4375;0.4479;0.4583;0.4688;0.4792;0.4896;0.5;0.5104;0.5208;0.5312;0.5417;0.5521;0.5625;0.5729;0.5833;0.5938;0.6042;0.6146;0.625;0.6354;0.6458;0.6562;0.6667;0.6771;0.6875;0.6979;0.7083;0.7188;0.7292;0.7396;0.75;0.7604;0.7708;0.7812;0.7917;0.8021;0.8125;0.8229;0.8333;0.8438;0.8542;0.8646;0.875;0.8854;0.8958;0.9062;0.9167;0.9271;0.9375;0.9479;0.9583;0.9688;0.9792;0.9896;1.0" dur="2.8s" begin="0.3s" repeatCount="indefinite" calcMode="linear"></animate>
+      </path>
+      <path id="solarLinePath" d="M90.0,230.0 L100.3,230.0 L110.6,230.0 L120.9,230.0 L131.2,230.0 L141.6,230.0 L151.9,230.0 L162.2,230.0 L172.5,230.0 L182.8,230.0 L193.1,230.0 L203.4,230.0 L213.8,230.0 L224.1,230.0 L234.4,230.0 L244.7,230.0 L255.0,230.0 L265.3,230.0 L275.6,230.0 L285.9,230.0 L296.2,230.0 L306.6,230.0 L316.9,230.0 L327.2,230.0 L337.5,209.8 L347.8,206.0 L358.1,201.8 L368.4,197.1 L378.8,191.8 L389.1,186.0 L399.4,179.5 L409.7,172.6 L420.0,165.1 L430.3,157.0 L440.6,148.6 L450.9,139.7 L461.2,130.5 L471.6,121.1 L481.9,111.5 L492.2,102.0 L502.5,92.6 L512.8,83.5 L523.1,74.7 L533.4,66.6 L543.8,59.1 L554.1,52.4 L564.4,46.6 L574.7,41.9 L585.0,38.3 L595.3,35.9 L605.6,34.8 L615.9,34.9 L626.2,36.3 L636.6,39.0 L646.9,42.8 L657.2,47.7 L667.5,53.6 L677.8,60.5 L688.1,68.1 L698.4,76.5 L708.8,85.3 L719.1,94.5 L729.4,103.9 L739.7,113.5 L750.0,123.0 L760.3,132.4 L770.6,141.5 L780.9,150.3 L791.2,158.7 L801.6,166.6 L811.9,174.0 L822.2,180.9 L832.5,187.2 L842.8,192.9 L853.1,198.1 L863.4,202.7 L873.8,206.8 L884.1,230.0 L894.4,230.0 L904.7,230.0 L915.0,230.0 L925.3,230.0 L935.6,230.0 L945.9,230.0 L956.2,230.0 L966.6,230.0 L976.9,230.0 L987.2,230.0 L997.5,230.0 L1007.8,230.0 L1018.1,230.0 L1028.4,230.0 L1038.8,230.0 L1049.1,230.0 L1059.4,230.0 L1069.7,230.0 L1080.0,230.0" stroke-dasharray="1129.9" stroke-dashoffset="1129.9" style="fill: none; stroke: rgb(168, 101, 15); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round;">
+        <animate attributeName="stroke-dashoffset" values="1129.9;1119.6;1109.3;1099.0;1088.7;1078.3;1068.0;1057.7;1047.4;1037.1;1026.8;1016.5;1006.1;995.8;985.5;975.2;964.9;954.6;944.3;934.0;923.7;913.3;903.0;892.7;870.0;859.1;847.9;836.6;825.0;813.1;801.0;788.6;775.8;762.7;749.4;735.8;722.0;708.0;693.9;679.9;665.9;652.2;638.7;625.5;612.7;600.4;588.6;577.3;566.4;555.8;545.4;535.1;524.8;514.0;503.0;491.6;479.8;467.4;454.6;441.3;427.6;413.8;399.9;385.8;371.8;357.9;344.1;330.6;317.3;304.2;291.5;279.1;267.1;255.3;243.7;232.5;221.3;195.9;185.6;175.3;165.0;154.7;144.4;134.1;123.8;113.4;103.1;92.8;82.5;72.2;61.9;51.6;41.2;30.9;20.6;10.3;0.0" keyTimes="0.0;0.0104;0.0208;0.0312;0.0417;0.0521;0.0625;0.0729;0.0833;0.0938;0.1042;0.1146;0.125;0.1354;0.1458;0.1562;0.1667;0.1771;0.1875;0.1979;0.2083;0.2188;0.2292;0.2396;0.25;0.2604;0.2708;0.2812;0.2917;0.3021;0.3125;0.3229;0.3333;0.3438;0.3542;0.3646;0.375;0.3854;0.3958;0.4062;0.4167;0.4271;0.4375;0.4479;0.4583;0.4688;0.4792;0.4896;0.5;0.5104;0.5208;0.5312;0.5417;0.5521;0.5625;0.5729;0.5833;0.5938;0.6042;0.6146;0.625;0.6354;0.6458;0.6562;0.6667;0.6771;0.6875;0.6979;0.7083;0.7188;0.7292;0.7396;0.75;0.7604;0.7708;0.7812;0.7917;0.8021;0.8125;0.8229;0.8333;0.8438;0.8542;0.8646;0.875;0.8854;0.8958;0.9062;0.9167;0.9271;0.9375;0.9479;0.9583;0.9688;0.9792;0.9896;1.0" dur="2.8s" begin="0.3s" repeatCount="indefinite" calcMode="linear"></animate>
+      </path>
+      <circle r="4.5" cx="90" cy="137.5" fill="#1E8074" filter="url(#dotGlow)">
+        <animate attributeName="cx" values="90.0;100.3;110.6;120.9;131.2;141.6;151.9;162.2;172.5;182.8;193.1;203.4;213.8;224.1;234.4;244.7;255.0;265.3;275.6;285.9;296.2;306.6;316.9;327.2;337.5;347.8;358.1;368.4;378.8;389.1;399.4;409.7;420.0;430.3;440.6;450.9;461.2;471.6;481.9;492.2;502.5;512.8;523.1;533.4;543.8;554.1;564.4;574.7;585.0;595.3;605.6;615.9;626.2;636.6;646.9;657.2;667.5;677.8;688.1;698.4;708.8;719.1;729.4;739.7;750.0;760.3;770.6;780.9;791.2;801.6;811.9;822.2;832.5;842.8;853.1;863.4;873.8;884.1;894.4;904.7;915.0;925.3;935.6;945.9;956.2;966.6;976.9;987.2;997.5;1007.8;1018.1;1028.4;1038.8;1049.1;1059.4;1069.7;1080.0" keyTimes="0.0;0.0104;0.0208;0.0312;0.0417;0.0521;0.0625;0.0729;0.0833;0.0938;0.1042;0.1146;0.125;0.1354;0.1458;0.1562;0.1667;0.1771;0.1875;0.1979;0.2083;0.2188;0.2292;0.2396;0.25;0.2604;0.2708;0.2812;0.2917;0.3021;0.3125;0.3229;0.3333;0.3438;0.3542;0.3646;0.375;0.3854;0.3958;0.4062;0.4167;0.4271;0.4375;0.4479;0.4583;0.4688;0.4792;0.4896;0.5;0.5104;0.5208;0.5312;0.5417;0.5521;0.5625;0.5729;0.5833;0.5938;0.6042;0.6146;0.625;0.6354;0.6458;0.6562;0.6667;0.6771;0.6875;0.6979;0.7083;0.7188;0.7292;0.7396;0.75;0.7604;0.7708;0.7812;0.7917;0.8021;0.8125;0.8229;0.8333;0.8438;0.8542;0.8646;0.875;0.8854;0.8958;0.9062;0.9167;0.9271;0.9375;0.9479;0.9583;0.9688;0.9792;0.9896;1.0" dur="2.8s" begin="0.3s" repeatCount="indefinite" calcMode="linear"></animate>
+        <animate attributeName="cy" values="137.5;132.7;130.8;126.4;123.3;132.1;137.7;137.9;146.8;152.8;154.0;163.1;166.8;170.7;171.5;176.3;175.1;171.3;171.0;167.3;165.4;167.4;161.4;160.6;160.6;161.7;156.0;157.8;155.7;156.5;159.3;159.8;164.8;164.0;168.0;166.7;168.9;175.4;176.9;178.2;175.4;180.4;181.0;184.7;185.2;186.3;186.8;185.7;186.0;184.3;185.9;184.7;185.5;184.9;187.2;190.6;186.6;185.4;185.2;186.6;185.2;186.8;181.5;181.6;181.9;179.7;171.4;167.0;169.0;160.5;158.8;156.3;151.3;143.1;137.1;136.9;128.1;129.8;124.0;124.6;119.4;121.2;126.4;125.8;132.3;135.5;134.1;139.3;140.1;140.6;141.1;145.6;148.1;140.7;141.7;135.4;133.5" keyTimes="0.0;0.0104;0.0208;0.0312;0.0417;0.0521;0.0625;0.0729;0.0833;0.0938;0.1042;0.1146;0.125;0.1354;0.1458;0.1562;0.1667;0.1771;0.1875;0.1979;0.2083;0.2188;0.2292;0.2396;0.25;0.2604;0.2708;0.2812;0.2917;0.3021;0.3125;0.3229;0.3333;0.3438;0.3542;0.3646;0.375;0.3854;0.3958;0.4062;0.4167;0.4271;0.4375;0.4479;0.4583;0.4688;0.4792;0.4896;0.5;0.5104;0.5208;0.5312;0.5417;0.5521;0.5625;0.5729;0.5833;0.5938;0.6042;0.6146;0.625;0.6354;0.6458;0.6562;0.6667;0.6771;0.6875;0.6979;0.7083;0.7188;0.7292;0.7396;0.75;0.7604;0.7708;0.7812;0.7917;0.8021;0.8125;0.8229;0.8333;0.8438;0.8542;0.8646;0.875;0.8854;0.8958;0.9062;0.9167;0.9271;0.9375;0.9479;0.9583;0.9688;0.9792;0.9896;1.0" dur="2.8s" begin="0.3s" repeatCount="indefinite" calcMode="linear"></animate>
+      </circle>
+      <circle r="4.5" cx="90" cy="230.0" fill="#A8650F" filter="url(#dotGlow)">
+        <animate attributeName="cx" values="90.0;100.3;110.6;120.9;131.2;141.6;151.9;162.2;172.5;182.8;193.1;203.4;213.8;224.1;234.4;244.7;255.0;265.3;275.6;285.9;296.2;306.6;316.9;327.2;337.5;347.8;358.1;368.4;378.8;389.1;399.4;409.7;420.0;430.3;440.6;450.9;461.2;471.6;481.9;492.2;502.5;512.8;523.1;533.4;543.8;554.1;564.4;574.7;585.0;595.3;605.6;615.9;626.2;636.6;646.9;657.2;667.5;677.8;688.1;698.4;708.8;719.1;729.4;739.7;750.0;760.3;770.6;780.9;791.2;801.6;811.9;822.2;832.5;842.8;853.1;863.4;873.8;884.1;894.4;904.7;915.0;925.3;935.6;945.9;956.2;966.6;976.9;987.2;997.5;1007.8;1018.1;1028.4;1038.8;1049.1;1059.4;1069.7;1080.0" keyTimes="0.0;0.0104;0.0208;0.0312;0.0417;0.0521;0.0625;0.0729;0.0833;0.0938;0.1042;0.1146;0.125;0.1354;0.1458;0.1562;0.1667;0.1771;0.1875;0.1979;0.2083;0.2188;0.2292;0.2396;0.25;0.2604;0.2708;0.2812;0.2917;0.3021;0.3125;0.3229;0.3333;0.3438;0.3542;0.3646;0.375;0.3854;0.3958;0.4062;0.4167;0.4271;0.4375;0.4479;0.4583;0.4688;0.4792;0.4896;0.5;0.5104;0.5208;0.5312;0.5417;0.5521;0.5625;0.5729;0.5833;0.5938;0.6042;0.6146;0.625;0.6354;0.6458;0.6562;0.6667;0.6771;0.6875;0.6979;0.7083;0.7188;0.7292;0.7396;0.75;0.7604;0.7708;0.7812;0.7917;0.8021;0.8125;0.8229;0.8333;0.8438;0.8542;0.8646;0.875;0.8854;0.8958;0.9062;0.9167;0.9271;0.9375;0.9479;0.9583;0.9688;0.9792;0.9896;1.0" dur="2.8s" begin="0.3s" repeatCount="indefinite" calcMode="linear"></animate>
+        <animate attributeName="cy" values="230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;209.8;206.0;201.8;197.1;191.8;186.0;179.5;172.6;165.1;157.0;148.6;139.7;130.5;121.1;111.5;102.0;92.6;83.5;74.7;66.6;59.1;52.4;46.6;41.9;38.3;35.9;34.8;34.9;36.3;39.0;42.8;47.7;53.6;60.5;68.1;76.5;85.3;94.5;103.9;113.5;123.0;132.4;141.5;150.3;158.7;166.6;174.0;180.9;187.2;192.9;198.1;202.7;206.8;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0;230.0" keyTimes="0.0;0.0104;0.0208;0.0312;0.0417;0.0521;0.0625;0.0729;0.0833;0.0938;0.1042;0.1146;0.125;0.1354;0.1458;0.1562;0.1667;0.1771;0.1875;0.1979;0.2083;0.2188;0.2292;0.2396;0.25;0.2604;0.2708;0.2812;0.2917;0.3021;0.3125;0.3229;0.3333;0.3438;0.3542;0.3646;0.375;0.3854;0.3958;0.4062;0.4167;0.4271;0.4375;0.4479;0.4583;0.4688;0.4792;0.4896;0.5;0.5104;0.5208;0.5312;0.5417;0.5521;0.5625;0.5729;0.5833;0.5938;0.6042;0.6146;0.625;0.6354;0.6458;0.6562;0.6667;0.6771;0.6875;0.6979;0.7083;0.7188;0.7292;0.7396;0.75;0.7604;0.7708;0.7812;0.7917;0.8021;0.8125;0.8229;0.8333;0.8438;0.8542;0.8646;0.875;0.8854;0.8958;0.9062;0.9167;0.9271;0.9375;0.9479;0.9583;0.9688;0.9792;0.9896;1.0" dur="2.8s" begin="0.3s" repeatCount="indefinite" calcMode="linear"></animate>
+      </circle>
+                </svg>
+  </div></header>
+
+<section id="about" style="padding: 88px 0px;">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
+    <div>
+      <div style="width: 44px; height: 44px; border-radius: 3px; background: rgb(243, 244, 246); display: flex; align-items: center; justify-content: center; color: rgb(168, 101, 15); margin-bottom: 20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path><path d="M6.5 9.75V15c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V9.75"></path><path d="M21 8v6"></path></svg></div>
+      <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(168, 101, 15);">About the research group</div>
+      <h2 style="font-family: Fraunces, serif; font-weight: 500; margin: 14px 0px 0px; letter-spacing: -0.01em; font-size: clamp(26px, 3vw, 34px);">From one home to the whole grid.</h2>
+      <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 2px;">
+        <div onMouseEnter="{{ showFig0 }}" onClick="{{ showFig0 }}" style="display: flex; gap: 14px; padding: 12px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ figRowBg0 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(168, 101, 15); font-weight: 600; flex-shrink: 0; padding-top: 1px;">01</div>
+          <div style="color: rgb(22, 33, 43); font-size: 15.5px; line-height: 1.5;"><span style="font-weight: 600;">Homes that plan their own day.</span></div>
+        </div>
+        <div onMouseEnter="{{ showFig1 }}" onClick="{{ showFig1 }}" style="display: flex; gap: 14px; padding: 12px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ figRowBg1 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(168, 101, 15); font-weight: 600; flex-shrink: 0; padding-top: 1px;">02</div>
+          <div style="color: rgb(22, 33, 43); font-size: 15.5px; line-height: 1.5;"><span style="font-weight: 600;">What a meter reading reveals.</span></div>
+        </div>
+        <div onMouseEnter="{{ showFig2 }}" onClick="{{ showFig2 }}" style="display: flex; gap: 14px; padding: 12px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ figRowBg2 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(168, 101, 15); font-weight: 600; flex-shrink: 0; padding-top: 1px;">03</div>
+          <div style="color: rgb(22, 33, 43); font-size: 15.5px; line-height: 1.5;"><span style="font-weight: 600;">Neighbours sharing sunshine.</span></div>
+        </div>
+        <div onMouseEnter="{{ showFig3 }}" onClick="{{ showFig3 }}" style="display: flex; gap: 14px; padding: 12px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ figRowBg3 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(168, 101, 15); font-weight: 600; flex-shrink: 0; padding-top: 1px;">04</div>
+          <div style="color: rgb(22, 33, 43); font-size: 15.5px; line-height: 1.5;"><span style="font-weight: 600;">Built on our own hardware.</span></div>
+        </div>
+        <div onMouseEnter="{{ showFig4 }}" onClick="{{ showFig4 }}" style="display: flex; gap: 14px; padding: 12px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); border-bottom: 1px solid rgba(22, 33, 43, 0.1); background: {{ figRowBg4 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(168, 101, 15); font-weight: 600; flex-shrink: 0; padding-top: 1px;">05</div>
+          <div style="color: rgb(22, 33, 43); font-size: 15.5px; line-height: 1.5;"><span style="font-weight: 600;">Planning for the utility.</span></div>
+        </div>
+      </div>
+      <a href="about.html" style="margin-top: 22px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; letter-spacing: 0.03em; text-decoration: none; color: rgb(168, 101, 15); display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(168, 101, 15, 0.4); padding-bottom: 2px; transition: border-color 0.2s;" style-hover="border-bottom-color:#A8650F;">Know more about the lab <span>→</span></a>
+    </div>
+    <div style="background: rgb(243, 244, 246); border-radius: 6px; padding: 20px; box-shadow: rgba(22, 33, 43, 0.16) 0px 22px 44px; position: relative; transition: transform 0.2s, box-shadow 0.2s;" style-hover="transform:translateY(-6px); box-shadow:rgba(22,33,43,0.18) 0px 28px 52px;">
+      <div style="border-radius: 3px; overflow: hidden; aspect-ratio: 4 / 3; background: rgb(255, 255, 255); position: relative;">
+        
+        <sc-for list="{{ researchFigs }}" as="f" hint-placeholder-count="4">
+          <img src="{{ f.src }}" alt="{{ f.alt }}" loading="lazy" onClick="{{ f.click }}" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; background: #fff; display: block; cursor: zoom-in; pointer-events: {{ f.pe }}; opacity: {{ f.opacity }}; transition: opacity 0.4s ease;">
+        </sc-for>
+        <sc-for list="{{ aboutPhotos }}" as="p" hint-placeholder-count="9">
+          <img src="{{ p.src }}" alt="From the research group" loading="lazy" onClick="{{ openLightboxFromEvent }}" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; opacity: {{ p.opacity }}; transition: opacity 0.6s ease;">
+        </sc-for>
+        <button onClick="{{ figPrev }}" aria-label="Previous picture" style="left:10px; position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; border:1px solid rgba(22,33,43,0.12); background:rgba(255,255,255,0.92); cursor:pointer; font-size:16px; color:#16212B; z-index:5; transition:border-color 0.2s, color 0.2s;" style-hover="border-color:#A8650F; color:#A8650F;">‹</button>
+        <button onClick="{{ figNext }}" aria-label="Next picture" style="right:10px; position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; border:1px solid rgba(22,33,43,0.12); background:rgba(255,255,255,0.92); cursor:pointer; font-size:16px; color:#16212B; z-index:5; transition:border-color 0.2s, color 0.2s;" style-hover="border-color:#A8650F; color:#A8650F;">›</button>
+        <div style="position:absolute; bottom:10px; right:10px; z-index:5; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; color:#16212B; background:rgba(243,244,246,0.92); border:1px solid rgba(22,33,43,0.12); padding:3px 10px; border-radius:20px;">{{ figCounter }}</div>
+      </div>
+      <div style="margin-top: 14px; min-height: 78px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15);">{{ figStory }}</div>
+        <div style="font-size: 14.5px; line-height: 1.5; color: rgb(22, 33, 43); margin-top: 6px;">{{ figBeat }}</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgb(91, 107, 120); margin-top: 4px;">{{ figCite }}</div>
+      </div>
+      <sc-if value="{{ hasAboutPhotos }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ prevAbout }}" aria-label="Previous photo" style="position: absolute; left: 32px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(22,33,43,0.12); background: rgb(255,255,255); cursor: pointer; font-size: 14px; color: #16212B;">‹</button>
+      <button onClick="{{ nextAbout }}" aria-label="Next photo" style="position: absolute; right: 32px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(22,33,43,0.12); background: rgb(255,255,255); cursor: pointer; font-size: 14px; color: #16212B;">›</button>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<section id="themes" style="padding: 88px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <div style="max-width: 64ch; margin-bottom: 48px;">
+      <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(168, 101, 15); display: flex; align-items: center; gap: 10px;" style-before="content:&quot;&quot;;width:22px; height:1px; background:#A8650F; display:inline-block;">What we work on</div>
+      <h2 style="font-family: Fraunces, serif; font-weight: 500; margin: 14px 0px 0px; letter-spacing: -0.01em; font-size: clamp(28px, 3.4vw, 38px);">Three research themes.</h2>
+      <p style="color: rgb(22, 33, 43); margin-top: 14px; font-size: 16px;">Most projects draw on more than one — the tags under each theme show where they connect.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+      <div id="theme-buildings" style="position: relative; cursor: pointer; background: rgb(243, 244, 246); border-width: 3px 1px 1px; border-style: solid; border-color: rgb(168, 101, 15) rgba(22, 33, 43, 0.12) rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 24px 22px 20px; display: flex; flex-direction: column; transition: background 0.2s;" style-hover="background:#E8EAED;">
+        <div style="width: 60px; height: 52px; margin-bottom: 14px; color: rgb(168, 101, 15);"><svg viewBox="0 0 76 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; display: block;">
+  <polygon points="14,32 34,14 54,32" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></polygon>
+  <rect x="18" y="32" width="32" height="22" stroke="currentColor" stroke-width="2"></rect>
+  <rect x="30" y="42" width="8" height="12" stroke="currentColor" stroke-width="1.5"></rect>
+  <rect x="22" y="37" width="6" height="6" fill="currentColor"><animate attributeName="opacity" values="0.15;1;1;0.15" keyTimes="0;0.15;0.55;0.7" dur="2.6s" repeatCount="indefinite"></animate></rect>
+  <rect x="40" y="37" width="6" height="6" fill="currentColor"><animate attributeName="opacity" values="1;0.15;0.15;1" keyTimes="0;0.15;0.55;0.7" dur="2.6s" repeatCount="indefinite"></animate></rect>
+  <g stroke="#1E8074" stroke-width="1" fill="#1E8074" fill-opacity="0.3">
+  <polygon points="40,19.4 47,25.7 45,27.9 38,21.6"><animate attributeName="fill-opacity" values="0.3;0.6;0.3" dur="2.2s" repeatCount="indefinite"></animate></polygon>
+  <line x1="42.3" y1="21.5" x2="40.3" y2="23.7"></line>
+  <line x1="44.6" y1="23.6" x2="42.6" y2="25.8"></line>
+  </g>
+  <rect x="59" y="38" width="12" height="16" rx="2" fill="#1E8074" fill-opacity="0.12" stroke="#1E8074" stroke-width="1.5"></rect>
+  <rect x="60.6" y="39.6" width="8.8" height="4" fill="#1E8074" fill-opacity="0.55"><animate attributeName="height" values="2;12.8;2" dur="2.6s" repeatCount="indefinite"></animate><animate attributeName="y" values="51.6;39.8;51.6" dur="2.6s" repeatCount="indefinite"></animate></rect>
+  <rect x="63" y="34" width="4" height="4.3" fill="none" stroke="#1E8074" stroke-width="1.3"></rect>
+  <polygon points="67,40 61,48 64,48 62.5,53 69,44.5 65.5,44.5 67,40" fill="#1E8074" stroke="none"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.3s" repeatCount="indefinite"></animate></polygon>
+</svg></div>
+        <div style="display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px;">
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px; line-height: 1.3;"><a href="smart-buildings.html" style="color: inherit; text-decoration: none;" style-after="content: ''; position: absolute; top: 0px; left: 0px; right: 0px; bottom: 0px;">Smart Buildings &amp; Automation</a></h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14px; margin: 0px 0px 16px; flex: 1 1 0%;"><span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12.5px;">HEMS</span>, <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12.5px;">HVAC</span> and cooling control, heat pumps, thermal comfort, and the in-house hardware that runs them.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 7px; padding-top: 14px; border-top: 1px solid rgba(22, 33, 43, 0.12);">
+          <a href="smart-buildings.html#connects" style="position: relative; z-index: 1; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; border: 1px solid rgb(30, 128, 116); border-radius: 14px; padding: 4px 10px; color: rgb(30, 128, 116); text-decoration: none; transition: background 0.2s; white-space: nowrap; flex-shrink: 0;" style-hover="background:rgba(30, 128, 116,0.1);">with Analytics</a>
+          <a href="smart-buildings.html#connects" style="position: relative; z-index: 1; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; border: 1px solid rgb(122, 59, 107); border-radius: 14px; padding: 4px 10px; color: rgb(122, 59, 107); text-decoration: none; transition: background 0.2s; white-space: nowrap; flex-shrink: 0;" style-hover="background:rgba(122, 59, 107,0.1);">with Markets</a>
+        </div>
+      </div>
+      <div id="theme-analytics" style="position: relative; cursor: pointer; background: rgb(243, 244, 246); border-width: 3px 1px 1px; border-style: solid; border-color: rgb(30, 128, 116) rgba(22, 33, 43, 0.12) rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 24px 22px 20px; display: flex; flex-direction: column; transition: background 0.2s;" style-hover="background:#E8EAED;">
+        <div style="width: 48px; height: 48px; margin-bottom: 14px; color: rgb(30, 128, 116);"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; display: block;">
+  <line x1="10" y1="10" x2="10" y2="52" stroke="currentColor" stroke-width="2"></line>
+  <line x1="10" y1="52" x2="54" y2="52" stroke="currentColor" stroke-width="2"></line>
+  <rect x="17" y="34" width="7" height="18" fill="currentColor" opacity="0.75"><animate attributeName="height" values="18;30;18" dur="3s" repeatCount="indefinite"></animate><animate attributeName="y" values="34;22;34" dur="3s" repeatCount="indefinite"></animate></rect>
+  <rect x="28" y="24" width="7" height="28" fill="currentColor" opacity="0.75"><animate attributeName="height" values="28;14;28" dur="3s" begin="0.4s" repeatCount="indefinite"></animate><animate attributeName="y" values="24;38;24" dur="3s" begin="0.4s" repeatCount="indefinite"></animate></rect>
+  <rect x="39" y="30" width="7" height="22" fill="currentColor" opacity="0.75"><animate attributeName="height" values="22;33;22" dur="3s" begin="0.8s" repeatCount="indefinite"></animate><animate attributeName="y" values="30;19;30" dur="3s" begin="0.8s" repeatCount="indefinite"></animate></rect>
+  <line y1="12" y2="52" stroke="currentColor" stroke-width="1.4" opacity="0.55"><animate attributeName="x1" values="14;52;14" dur="4s" repeatCount="indefinite"></animate><animate attributeName="x2" values="14;52;14" dur="4s" repeatCount="indefinite"></animate></line>
+</svg></div>
+        <div style="display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px;">
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px; line-height: 1.3;"><a href="energy-analytics.html" style="color: inherit; text-decoration: none;" style-after="content: ''; position: absolute; top: 0px; left: 0px; right: 0px; bottom: 0px;">Data-Driven Energy Analytics &amp; Digitalization</a></h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14px; margin: 0px 0px 16px; flex: 1 1 0%;">Smart meter analytics, <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12.5px;">NILM</span> and appliance detection, consumer profiling, forecasting, and anomaly detection.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 7px; padding-top: 14px; border-top: 1px solid rgba(22, 33, 43, 0.12);">
+          <a href="energy-analytics.html#connects" style="position: relative; z-index: 1; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; border: 1px solid rgb(168, 101, 15); border-radius: 14px; padding: 4px 10px; color: rgb(168, 101, 15); text-decoration: none; transition: background 0.2s; white-space: nowrap; flex-shrink: 0;" style-hover="background:rgba(168, 101, 15,0.1);">with Buildings</a>
+          <a href="energy-analytics.html#connects" style="position: relative; z-index: 1; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; border: 1px solid rgb(122, 59, 107); border-radius: 14px; padding: 4px 10px; color: rgb(122, 59, 107); text-decoration: none; transition: background 0.2s; white-space: nowrap; flex-shrink: 0;" style-hover="background:rgba(122, 59, 107,0.1);">with Markets</a>
+        </div>
+      </div>
+      <div id="theme-markets" style="position: relative; cursor: pointer; background: rgb(243, 244, 246); border-width: 3px 1px 1px; border-style: solid; border-color: rgb(122, 59, 107) rgba(22, 33, 43, 0.12) rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 24px 22px 20px; display: flex; flex-direction: column; transition: background 0.2s;" style-hover="background:#E8EAED;">
+        <div style="width: 48px; height: 48px; margin-bottom: 14px; color: rgb(122, 59, 107);"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; display: block;">
+  <g style="transform-origin: 32px 28px;">
+    <animateTransform attributeName="transform" type="scale" values="1 1;0.12 1;1 1" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite"></animateTransform>
+    <circle cx="32" cy="28" r="16" stroke="currentColor" stroke-width="2"></circle>
+    <path d="M26 20 h12 M26 25 h12 M36 20 c0 6 -5 5 -8 5 l9 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+  </g>
+  <line x1="10" y1="52" x2="54" y2="52" stroke="currentColor" stroke-width="1.4" opacity="0.35"></line>
+  <polygon points="0,-3.5 6,0 0,3.5" fill="currentColor"><animateMotion dur="1.6s" repeatCount="indefinite" path="M10,52 L50,52"></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.6s" repeatCount="indefinite"></animate></polygon>
+  <line x1="10" y1="59" x2="54" y2="59" stroke="currentColor" stroke-width="1.4" opacity="0.35"></line>
+  <polygon points="0,-3.5 -6,0 0,3.5" fill="currentColor"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M54,59 L14,59"></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.6s" begin="0.8s" repeatCount="indefinite"></animate></polygon>
+</svg></div>
+        <div style="display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px;">
+          <h3 style="font-family: Fraunces, serif; letter-spacing: -0.01em; font-size: 17px; font-weight: 600; margin: 0px; line-height: 1.3;"><a href="market-studies.html" style="color: inherit; text-decoration: none;" style-after="content: ''; position: absolute; top: 0px; left: 0px; right: 0px; bottom: 0px;">Economic Analysis &amp; Market Studies for Modern Grids</a></h3>
+        </div>
+        <p style="color: rgb(22, 33, 43); font-size: 14px; margin: 0px 0px 16px; flex: 1 1 0%;">Tariff design, peer-to-peer energy sharing, prosumer economics, community storage, and electricity markets.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 7px; padding-top: 14px; border-top: 1px solid rgba(22, 33, 43, 0.12);">
+          <a href="market-studies.html#connects" style="position: relative; z-index: 1; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; border: 1px solid rgb(168, 101, 15); border-radius: 14px; padding: 4px 10px; color: rgb(168, 101, 15); text-decoration: none; transition: background 0.2s; white-space: nowrap; flex-shrink: 0;" style-hover="background:rgba(168, 101, 15,0.1);">with Buildings</a>
+          <a href="market-studies.html#connects" style="position: relative; z-index: 1; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; border: 1px solid rgb(30, 128, 116); border-radius: 14px; padding: 4px 10px; color: rgb(30, 128, 116); text-decoration: none; transition: background 0.2s; white-space: nowrap; flex-shrink: 0;" style-hover="background:rgba(30, 128, 116,0.1);">with Analytics</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="infrastructure" style="padding: 88px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12); background: rgb(243, 244, 246);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
+    <div style="background: rgb(255, 255, 255); border-radius: 6px; padding: 20px; box-shadow: rgba(22, 33, 43, 0.16) 0px 22px 44px; position: relative; transition: transform 0.2s, box-shadow 0.2s;" style-hover="transform:translateY(-6px); box-shadow:rgba(22,33,43,0.18) 0px 28px 52px;">
+      <div style="border-radius: 3px; overflow: hidden; aspect-ratio: 4 / 3; background: rgb(243, 244, 246); position: relative;">
+        <sc-for list="{{ rdFigs }}" as="f" hint-placeholder-count="12">
+          <img src="{{ f.src }}" alt="{{ f.alt }}" loading="lazy" onClick="{{ f.click }}" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: {{ f.fit }}; padding: {{ f.pad }}; box-sizing: border-box; background: #fff; display: block; cursor: zoom-in; pointer-events: {{ f.pe }}; opacity: {{ f.opacity }}; transition: opacity 0.4s ease;">
+        </sc-for>
+        <button onClick="{{ rdPrev }}" aria-label="Previous picture" style="left:10px; position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; border:1px solid rgba(22,33,43,0.12); background:rgba(255,255,255,0.92); cursor:pointer; font-size:16px; color:#16212B; z-index:5; transition:border-color 0.2s, color 0.2s;" style-hover="border-color:#1E8074; color:#1E8074;">‹</button>
+        <button onClick="{{ rdNext }}" aria-label="Next picture" style="right:10px; position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; border:1px solid rgba(22,33,43,0.12); background:rgba(255,255,255,0.92); cursor:pointer; font-size:16px; color:#16212B; z-index:5; transition:border-color 0.2s, color 0.2s;" style-hover="border-color:#1E8074; color:#1E8074;">›</button>
+        <div style="position:absolute; bottom:10px; right:10px; z-index:5; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; color:#16212B; background:rgba(243,244,246,0.92); border:1px solid rgba(22,33,43,0.12); padding:3px 10px; border-radius:20px;">{{ rdCounter }}</div>
+      </div>
+      <div style="margin-top: 14px; min-height: 78px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(30, 128, 116);">{{ rdStory }}</div>
+        <div style="font-size: 14.5px; line-height: 1.5; color: rgb(22, 33, 43); margin-top: 6px;">{{ rdBeat }}</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgb(91, 107, 120); margin-top: 4px;">{{ rdCite }}</div>
+      </div>
+    </div>
+    <div>
+      <div style="width: 44px; height: 44px; border-radius: 3px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(30, 128, 116); margin-bottom: 20px;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6v4l4 8a3 3 0 0 1-2.7 4.3H7.7A3 3 0 0 1 5 15l4-8V3z"></path><path d="M7.5 15h9"></path><circle cx="10" cy="17.5" r="1.1" fill="currentColor" stroke="none"><animate attributeName="cy" values="18.8;15.5;18.8" dur="2.2s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite"></animate></circle><circle cx="13.5" cy="18.3" r="0.95" fill="currentColor" stroke="none"><animate attributeName="cy" values="19.3;15.8;19.3" dur="2.2s" begin="0.7s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="0;1;0" dur="2.2s" begin="0.7s" repeatCount="indefinite"></animate></circle><circle cx="11.7" cy="18" r="0.85" fill="currentColor" stroke="none"><animate attributeName="cy" values="19;15;19" dur="2.2s" begin="1.3s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="0;1;0" dur="2.2s" begin="1.3s" repeatCount="indefinite"></animate></circle></svg></div>
+      <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(30, 128, 116);">Research &amp; development</div>
+      <h2 style="font-family: Fraunces, serif; font-weight: 500; margin: 14px 0px 0px; letter-spacing: -0.01em; font-size: clamp(26px, 3vw, 34px);">How we turn ideas into working systems.</h2>
+      <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 2px;">
+        <div onMouseEnter="{{ showRd0 }}" onClick="{{ showRd0 }}" style="display: flex; gap: 14px; padding: 12px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ rdRowBg0 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(30, 128, 116); font-weight: 600; flex-shrink: 0; padding-top: 1px;">01</div>
+          <div style="color: rgb(22, 33, 43); font-size: 15.5px; line-height: 1.5;"><span style="font-weight: 600;">Models and simulators.</span></div>
+        </div>
+        <div onMouseEnter="{{ showRd1 }}" onClick="{{ showRd1 }}" style="display: flex; gap: 14px; padding: 12px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ rdRowBg1 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(30, 128, 116); font-weight: 600; flex-shrink: 0; padding-top: 1px;">02</div>
+          <div style="color: rgb(22, 33, 43); font-size: 15.5px; line-height: 1.5;"><span style="font-weight: 600;">Data and learning.</span></div>
+        </div>
+        <div onMouseEnter="{{ showRd2 }}" onClick="{{ showRd2 }}" style="display: flex; gap: 14px; padding: 12px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ rdRowBg2 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(30, 128, 116); font-weight: 600; flex-shrink: 0; padding-top: 1px;">03</div>
+          <div style="color: rgb(22, 33, 43); font-size: 15.5px; line-height: 1.5;"><span style="font-weight: 600;">Optimization and control.</span></div>
+        </div>
+        <div onMouseEnter="{{ showRd3 }}" onClick="{{ showRd3 }}" style="display: flex; gap: 14px; padding: 12px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); border-bottom: 1px solid rgba(22, 33, 43, 0.1); background: {{ rdRowBg3 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(30, 128, 116); font-weight: 600; flex-shrink: 0; padding-top: 1px;">04</div>
+          <div style="color: rgb(22, 33, 43); font-size: 15.5px; line-height: 1.5;"><span style="font-weight: 600;">Testbeds and field data.</span></div>
+        </div>
+      </div>
+            <div style="position: relative; margin-top: 22px; display: inline-block;" onMouseEnter="{{ openRndMenu }}" onMouseLeave="{{ closeRndMenu }}">
+        <a href="#infrastructure" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; letter-spacing: 0.03em; text-decoration: none; color: rgb(30, 128, 116); display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(30, 128, 116, 0.4); padding-bottom: 2px; transition: border-color 0.2s;" style-hover="border-bottom-color:#1E8074;">Know more about R&amp;D <span>→</span></a>
+        <div style="display: {{ rndMenuDisplay }}; position: absolute; top: 100%; left: 0px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 260px; padding: 20px 8px 8px; z-index: 60; white-space: normal;">
+          <a href="smart-buildings.html" style="transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Smart Buildings &amp; Automation</a>
+          <a href="energy-analytics.html" style="transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#1E8074;">Data-Driven Energy Analytics &amp; Digitalization</a>
+          <a href="market-studies.html" style="transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#7A3B6B;">Economic Analysis &amp; Market Studies for Modern Grids</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding: 88px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+        <div><div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(122, 59, 107);">What we're working on</div><h2 style="font-family: Fraunces, serif; font-weight: 500; margin: 14px 0px 0px; letter-spacing: -0.01em; font-size: clamp(26px, 3vw, 34px);">Projects</h2></div>
+        <div style="display: flex; gap: 6px; align-items: center; flex-shrink: 0; background: rgb(255, 255, 255); border-radius: 3px; padding: 6px 10px; margin-bottom: 0px;"><div style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: rgb(122, 59, 107); flex-shrink: 0;"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="6" width="26" height="17" rx="2"></rect><path d="M12 28h8M16 23v5"></path><path d="M7 9v11h16" stroke-width="1.1" opacity="0.6"></path><path d="M11 19.500C12.500 19.500 13 11.500 15 11.500S17.500 19.500 19 19.500Z" fill="currentColor" fill-opacity="0.18" stroke="none"><animate attributeName="fill-opacity" values="0;0.22;0.22;0" keyTimes="0;0.45;0.85;1" dur="3.5s" repeatCount="indefinite"></animate></path><path d="M11 18.500v2.500M19 18.500v2.500" stroke-width="1.2"></path><path d="M7.500 19.500H11C12.500 19.500 13 11.500 15 11.500S17.500 19.500 19 19.500H22.500" pathLength="40" stroke-width="1.6" opacity="1" stroke-dasharray="40" stroke-dashoffset="40"><animate attributeName="stroke-dashoffset" values="40;0;0;40" keyTimes="0;0.45;0.85;1" dur="3.5s" repeatCount="indefinite"></animate></path><circle cx="27" cy="6" r="5" fill="rgb(255,255,255)"></circle><path d="M27.800 3l-2.800 3.800h2l-.7 3.200 3-4.200h-2z" fill="currentColor" stroke-width="0.5"><animate attributeName="fill-opacity" values="0.4;1;0.4" dur="1.6s" repeatCount="indefinite"></animate></path></svg></div><div style="display: flex; flex-direction: row; gap: 6px; align-items: center;"><div style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: rgb(122, 59, 107); flex-shrink: 0;"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7l5 5M25 7l-5 5M16 25v-5" stroke-width="1.3" opacity="0.55"></path><rect x="12" y="12" width="8" height="8" rx="1.8" fill="rgb(255,255,255)"></rect><circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"></circle><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.3" fill="rgb(255,255,255)"></rect><rect x="25" y="1.5" width="5.5" height="5.5" rx="1.3" fill="rgb(255,255,255)"></rect><rect x="13.25" y="25" width="5.5" height="5.5" rx="1.3" fill="rgb(255,255,255)"></rect><circle cx="4.25" cy="4.25" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="27.75" cy="4.25" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="16" cy="27.75" r="0.9" fill="currentColor" stroke="none"></circle><circle r="1.25" cx="7.78" cy="6.22" fill="currentColor" stroke="none" opacity="0.15"><animate attributeName="cx" values="7.78;12.78;12.78" keyTimes="0;0.7;1" dur="1.6s" begin="0s" repeatCount="indefinite"></animate><animate attributeName="cy" values="6.22;11.22;11.22" keyTimes="0;0.7;1" dur="1.6s" begin="0s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="1.6s" begin="0s" repeatCount="indefinite"></animate></circle><circle r="1.25" cx="11.22" cy="12.78" fill="currentColor" stroke="none" opacity="0.15"><animate attributeName="cx" values="11.22;6.22;6.22" keyTimes="0;0.7;1" dur="1.6s" begin="0.8s" repeatCount="indefinite"></animate><animate attributeName="cy" values="12.78;7.78;7.78" keyTimes="0;0.7;1" dur="1.6s" begin="0.8s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="1.6s" begin="0.8s" repeatCount="indefinite"></animate></circle><circle r="1.25" cx="25.78" cy="7.78" fill="currentColor" stroke="none" opacity="0.15"><animate attributeName="cx" values="25.78;20.78;20.78" keyTimes="0;0.7;1" dur="1.6s" begin="0.4s" repeatCount="indefinite"></animate><animate attributeName="cy" values="7.78;12.78;12.78" keyTimes="0;0.7;1" dur="1.6s" begin="0.4s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="1.6s" begin="0.4s" repeatCount="indefinite"></animate></circle><circle r="1.25" cx="19.22" cy="11.22" fill="currentColor" stroke="none" opacity="0.15"><animate attributeName="cx" values="19.22;24.22;24.22" keyTimes="0;0.7;1" dur="1.6s" begin="1.2s" repeatCount="indefinite"></animate><animate attributeName="cy" values="11.22;6.22;6.22" keyTimes="0;0.7;1" dur="1.6s" begin="1.2s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="1.6s" begin="1.2s" repeatCount="indefinite"></animate></circle><circle r="1.25" cx="14.9" cy="25" fill="currentColor" stroke="none" opacity="0.15"><animate attributeName="cx" values="14.9;14.9;14.9" keyTimes="0;0.7;1" dur="1.6s" begin="0.2s" repeatCount="indefinite"></animate><animate attributeName="cy" values="25;20;20" keyTimes="0;0.7;1" dur="1.6s" begin="0.2s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="1.6s" begin="0.2s" repeatCount="indefinite"></animate></circle><circle r="1.25" cx="17.1" cy="20" fill="currentColor" stroke="none" opacity="0.15"><animate attributeName="cx" values="17.1;17.1;17.1" keyTimes="0;0.7;1" dur="1.6s" begin="1s" repeatCount="indefinite"></animate><animate attributeName="cy" values="20;25;25" keyTimes="0;0.7;1" dur="1.6s" begin="1s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="1.6s" begin="1s" repeatCount="indefinite"></animate></circle></svg></div><div style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: rgb(122, 59, 107); flex-shrink: 0;"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="9" y="6" width="14" height="20" rx="2" fill="rgb(255,255,255)"></rect><path d="M9 26L23 6" stroke-width="1.2"></path><path d="M11.2 11.6c.8-1.8 1.7-1.8 2.5 0s1.7 1.8 2.5 0" stroke-width="1.3"></path><path d="M16.6 21h4.2M16.6 23h4.2" stroke-width="1.3" stroke-dasharray="2 1.4"></path><path d="M1.5 16h4.5" stroke-width="1.5" stroke-dasharray="2.4 2.4"><animate attributeName="stroke-dashoffset" values="0;-4.8" dur="0.9s" repeatCount="indefinite"></animate></path><path d="M5.5 13.5L8.5 16l-3 2.5" stroke-width="1.5"></path><path d="M26 16h4.5" stroke-width="1.5" stroke-dasharray="2.4 2.4"><animate attributeName="stroke-dashoffset" values="0;-4.8" dur="0.9s" repeatCount="indefinite"></animate></path><path d="M26.5 13.5L29.5 16l-3 2.5" stroke-width="1.5" transform="translate(1.5 0)"></path></svg></div></div></div>
+      </div>
+      <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 0px;">
+        <div onMouseEnter="{{ showProj0 }}" onClick="{{ showProj0 }}" style="display: flex; gap: 14px; padding: 10px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ projRowBg0 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(122, 59, 107); font-weight: 600; flex-shrink: 0; padding-top: 1px;">01</div>
+          <div>
+            <div style="color: rgb(22, 33, 43); font-size: 15px; font-weight: 600; line-height: 1.4;">Campus-based Miniature Ecosystems – Driving Innovations in Net-Zero Built Environments</div>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); margin-top: 4px;">GESH/IITB</div>
+            <sc-if value="{{ projOpen0 }}" hint-placeholder-val="{{ false }}"><div style="color: rgb(22, 33, 43); font-size: 13.5px; line-height: 1.5; margin-top: 6px;">Initial seed funding awarded. Full proposal selected for final round.</div></sc-if>
+          </div>
+        </div>
+        <div onMouseEnter="{{ showProj1 }}" onClick="{{ showProj1 }}" style="display: flex; gap: 14px; padding: 10px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ projRowBg1 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(122, 59, 107); font-weight: 600; flex-shrink: 0; padding-top: 1px;">02</div>
+          <div>
+            <div style="color: rgb(22, 33, 43); font-size: 15px; font-weight: 600; line-height: 1.4;">PAIR: Sustainable Buildings</div>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); margin-top: 4px;">ANRF · Sep '25 – Sep '30</div>
+            <sc-if value="{{ projOpen1 }}" hint-placeholder-val="{{ false }}"><div style="color: rgb(22, 33, 43); font-size: 13.5px; line-height: 1.5; margin-top: 6px;">Working on use of sensors for energy efficient operations.</div></sc-if>
+          </div>
+        </div>
+        <div onMouseEnter="{{ showProj2 }}" onClick="{{ showProj2 }}" style="display: flex; gap: 14px; padding: 10px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ projRowBg2 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(122, 59, 107); font-weight: 600; flex-shrink: 0; padding-top: 1px;">03</div>
+          <div>
+            <div style="color: rgb(22, 33, 43); font-size: 15px; font-weight: 600; line-height: 1.4;">Data Driven Analytics for Smart Energy Management in Buildings and Communities</div>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); margin-top: 4px;">SERB · Sep '23 – Sep '26</div>
+            <sc-if value="{{ projOpen2 }}" hint-placeholder-val="{{ false }}"><div style="color: rgb(22, 33, 43); font-size: 13.5px; line-height: 1.5; margin-top: 6px;">Developed sensors and actuators for coordinated control of ACs and fans.</div></sc-if>
+          </div>
+        </div>
+        <div onMouseEnter="{{ showProj3 }}" onClick="{{ showProj3 }}" style="display: flex; gap: 14px; padding: 10px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ projRowBg3 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(122, 59, 107); font-weight: 600; flex-shrink: 0; padding-top: 1px;">04</div>
+          <div>
+            <div style="color: rgb(22, 33, 43); font-size: 15px; font-weight: 600; line-height: 1.4;">Signaling for Real-Time Control in the Smart Grid</div>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); margin-top: 4px;">CEFIPRA · Apr '21 – Dec '24</div>
+            <sc-if value="{{ projOpen3 }}" hint-placeholder-val="{{ false }}"><div style="color: rgb(22, 33, 43); font-size: 13.5px; line-height: 1.5; margin-top: 6px;">Investigated strategies for DR incentive design.</div></sc-if>
+          </div>
+        </div>
+        <div onMouseEnter="{{ showProj4 }}" onClick="{{ showProj4 }}" style="display: flex; gap: 14px; padding: 10px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ projRowBg4 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(122, 59, 107); font-weight: 600; flex-shrink: 0; padding-top: 1px;">05</div>
+          <div>
+            <div style="color: rgb(22, 33, 43); font-size: 15px; font-weight: 600; line-height: 1.4;">Managing Energy in a Retail Store: A Pilot Project for MBEI</div>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); margin-top: 4px;">Murata Business Engineering India (MBEI) · May '20 – May '21</div>
+            <sc-if value="{{ projOpen4 }}" hint-placeholder-val="{{ false }}"><div style="color: rgb(22, 33, 43); font-size: 13.5px; line-height: 1.5; margin-top: 6px;">Pilot testing of products developed in the Cognition and Control for Demand Management project.</div></sc-if>
+          </div>
+        </div>
+        <div onMouseEnter="{{ showProj5 }}" onClick="{{ showProj5 }}" style="display: flex; gap: 14px; padding: 10px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ projRowBg5 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(122, 59, 107); font-weight: 600; flex-shrink: 0; padding-top: 1px;">06</div>
+          <div>
+            <div style="color: rgb(22, 33, 43); font-size: 15px; font-weight: 600; line-height: 1.4;">SMART Planning and Operations of Grids with Renewables and Storage</div>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); margin-top: 4px;">DST (Mission Innovation scheme) · June '18 – Dec '21</div>
+            <sc-if value="{{ projOpen5 }}" hint-placeholder-val="{{ false }}"><div style="color: rgb(22, 33, 43); font-size: 13.5px; line-height: 1.5; margin-top: 6px;">Developed analytics for demand response and a utility planning tool.</div></sc-if>
+          </div>
+        </div>
+        <div onMouseEnter="{{ showProj6 }}" onClick="{{ showProj6 }}" style="display: flex; gap: 14px; padding: 10px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); background: {{ projRowBg6 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(122, 59, 107); font-weight: 600; flex-shrink: 0; padding-top: 1px;">07</div>
+          <div>
+            <div style="color: rgb(22, 33, 43); font-size: 15px; font-weight: 600; line-height: 1.4;">Cognition and Control for Demand Management: Sensors, Actuators and Web Services for Smart Consumers</div>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); margin-top: 4px;">MHRD and MOP (IMPRINT scheme) · Mar '17 – Mar '22</div>
+            <sc-if value="{{ projOpen6 }}" hint-placeholder-val="{{ false }}"><div style="color: rgb(22, 33, 43); font-size: 13.5px; line-height: 1.5; margin-top: 6px;">Developed low cost, portable sensors, actuators and analytics for load control, with pilot testing for MBEI. Created two live test beds for validation.</div></sc-if>
+          </div>
+        </div>
+        <div onMouseEnter="{{ showProj7 }}" onClick="{{ showProj7 }}" style="display: flex; gap: 14px; padding: 10px 10px; margin: 0px -10px; cursor: pointer; border-top: 1px solid rgba(22, 33, 43, 0.1); border-bottom: 1px solid rgba(22, 33, 43, 0.1); background: {{ projRowBg7 }}; transition: background 0.2s;">
+          <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(122, 59, 107); font-weight: 600; flex-shrink: 0; padding-top: 1px;">08</div>
+          <div>
+            <div style="color: rgb(22, 33, 43); font-size: 15px; font-weight: 600; line-height: 1.4;">Assessing the Impacts of Distributed (Rooftop) Photovoltaics on Distribution Transformers</div>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); margin-top: 4px;">GERMI (consultancy) · May '19 – Dec '19</div>
+            <sc-if value="{{ projOpen7 }}" hint-placeholder-val="{{ false }}"><div style="color: rgb(22, 33, 43); font-size: 13.5px; line-height: 1.5; margin-top: 6px;">Transformer derating tool designed.</div></sc-if>
+          </div>
+        </div>
+      </div>
+      <p style="color: rgb(22, 33, 43); margin-top: 12px; font-size: 13px; font-style: italic;">Several of these are currently recruiting students.</p>
+      <a href="projects.html" style="margin-top: 22px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; letter-spacing: 0.03em; text-decoration: none; color: rgb(122, 59, 107); display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(122, 59, 107, 0.4); padding-bottom: 2px; transition: border-color 0.2s;" style-hover="border-bottom-color:#7A3B6B;">Know more about projects <span>→</span></a>
+    </div>
+    <div style="background: rgb(243, 244, 246); border-radius: 6px; padding: 20px; box-shadow: rgba(22, 33, 43, 0.16) 0px 22px 44px; position: relative; transition: transform 0.2s, box-shadow 0.2s;" style-hover="transform:translateY(-6px); box-shadow:rgba(22,33,43,0.18) 0px 28px 52px;">
+      <div style="border-radius: 3px; overflow: hidden; aspect-ratio: 4 / 3; background: rgb(255, 255, 255); position: relative;">
+        <sc-for list="{{ projFigs }}" as="f" hint-placeholder-count="8">
+          <img src="{{ f.src }}" alt="{{ f.alt }}" loading="lazy" onClick="{{ f.click }}" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: {{ f.fit }}; padding: {{ f.pad }}; box-sizing: border-box; background: #fff; display: block; cursor: zoom-in; pointer-events: {{ f.pe }}; opacity: {{ f.opacity }}; transition: opacity 0.4s ease;">
+        </sc-for>
+        <button onClick="{{ projPrev }}" aria-label="Previous picture" style="left:10px; position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; border:1px solid rgba(22,33,43,0.12); background:rgba(255,255,255,0.92); cursor:pointer; font-size:16px; color:#16212B; z-index:5; transition:border-color 0.2s, color 0.2s;" style-hover="border-color:#7A3B6B; color:#7A3B6B;">‹</button>
+        <button onClick="{{ projNext }}" aria-label="Next picture" style="right:10px; position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; border:1px solid rgba(22,33,43,0.12); background:rgba(255,255,255,0.92); cursor:pointer; font-size:16px; color:#16212B; z-index:5; transition:border-color 0.2s, color 0.2s;" style-hover="border-color:#7A3B6B; color:#7A3B6B;">›</button>
+        <div style="position:absolute; bottom:10px; right:10px; z-index:5; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; color:#16212B; background:rgba(243,244,246,0.92); border:1px solid rgba(22,33,43,0.12); padding:3px 10px; border-radius:20px;">{{ projCounter }}</div>
+      </div>
+      <div style="margin-top: 14px; min-height: 78px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(122, 59, 107);">{{ projTag }}</div>
+        <div style="font-size: 14.5px; line-height: 1.5; color: rgb(22, 33, 43); margin-top: 6px;">{{ projBeat }}</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgb(91, 107, 120); margin-top: 4px;">{{ projCite }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news" style="padding: 88px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <div style="background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 26px 26px 22px; display: flex; flex-direction: column; height: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: rgb(22, 33, 43); padding-bottom: 16px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); margin-bottom: 6px;">
+          <span>Latest News</span>
+          <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+        </div>
+        <div style="max-height: 270px; overflow-y: auto;">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">FlexiHome, our award-winning smart AC and fan system led by Prof. Kowli, makes the news at Techfest 2026. Read in: <a href="https://www.loksatta.com/mumbai/flexihome-smart-system-ac-energy-saving-iit-bombay-research-mumbai-print-news-zws-70-6327934/" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">Loksatta</a> · <a href="https://timesofindia.indiatimes.com/city/mumbai/flying-taxis-rescue-drones-smart-homes-iit-bombays-techfest-2026-offers-a-glimpse-into-the-future/articleshow/136813082.cms" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">The Times of India</a> · <a href="https://www.hindustantimes.com/cities/mumbai-news/ai-robotics-drones-take-centre-stage-at-iit-bombay-s-techfest-2026-101797448904564.html" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">Hindustan Times</a> · <a href="https://www.newsbytesapp.com/news/science/iit-bombays-techfest-2026-opens-with-ai-robotics-drones/tldr" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">NewsBytes</a></span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2026</span>
+          </div>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Air conditioner demand flexibility in a Mumbai residence — NPSC</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2026</span>
+          </a>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Measurement and model uncertainties in power system state estimation — NPSC</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2026</span>
+          </a>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Reconstructing state-level dispatch in India from public data — NPSC</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2026</span>
+          </a>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Assessing classroom thermal comfort with CFD in hot, humid climates — EI.A</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Oct 2026</span>
+          </a>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Data centre integration in Indian residential renewable energy communities — EI.A</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Oct 2026</span>
+          </a>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Quantifying responses to dynamic pricing through behavioural clustering — EI.A</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Oct 2026</span>
+          </a>
+          <a href="news.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Prof. Anupama Kowli wins 1973 Batch Excellence in Research Award</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Sep 2026</span>
+          </a>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">FlexiHome, led by Prof. Kowli, wins the <a href="https://wri-india.org/initiatives/accelerating-clean-energy-india" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">ACE Rising Star Award</a> at Accelerating Clean Energy (ACE) 2026, WRI India, 23–24 June</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Jun 2026</span>
+          </div>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Thermal comfort classification model published — Building and Environment</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Feb 2026</span>
+          </a>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Tariff impact analysis on peer-to-peer energy sharing published — ICPS</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2025</span>
+          </a>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Battery degradation modelling paper presented at ETFG</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2025</span>
+          </a>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Analog-digital MPC converter paper published — IECON</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Oct 2025</span>
+          </a>
+          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Scheduling heat pumps for grid export published — EIA Nordic</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Aug 2025</span>
+          </a>
+          <a href="news.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Prof. Kowli invited panelist at GIS Connect 2025, Burns &amp; McDonnell India</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">2025</span>
+          </a>
+          <a href="news.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Prof. Kowli invited panelist on the data centre industry at Energize 5.0, Siemens Bengaluru</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;"></span>
+          </a>
+          <a href="news.html#earlier" style="display: block; padding: 14px 0px 6px; text-decoration: none; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; color: rgb(168, 101, 15);" style-hover="color:#16212B;">Earlier news →</a>
+        </div>
+        <a href="publications.html" style="display: block; text-align: center; margin-top: auto; background: rgb(22, 33, 43); color: rgb(255, 255, 255); text-decoration: none; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; padding: 12px; border-radius: 3px; transition: opacity 0.2s;" style-hover="opacity:0.85;">All publications</a>
+      </div>
+      <div style="background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 26px 26px 22px; display: flex; flex-direction: column; height: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: rgb(22, 33, 43); padding-bottom: 16px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); margin-bottom: 6px;">
+          <span>Open Positions</span>
+          <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Community battery sharing pilot</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 12px; white-space: nowrap; color: rgb(30, 128, 116); border: 1px solid rgb(30, 128, 116);">Recruiting</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Cooling flexibility field study</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 12px; white-space: nowrap; color: rgb(91, 107, 120); border: 1px solid rgba(22, 33, 43, 0.12);">No openings</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">NILM for Indian households</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 12px; white-space: nowrap; color: rgb(30, 128, 116); border: 1px solid rgb(30, 128, 116);">Recruiting</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px;">
+            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">SG-ready heat pump integration</span>
+            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 12px; white-space: nowrap; color: rgb(91, 107, 120); border: 1px solid rgba(22, 33, 43, 0.12);">No openings</span>
+          </div>
+        </div>
+        <a href="contact.html" style="display: block; text-align: center; margin-top: auto; background: rgb(22, 33, 43); color: rgb(255, 255, 255); text-decoration: none; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; padding: 12px; border-radius: 3px; transition: opacity 0.2s;" style-hover="opacity:0.85;">Join the research group</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding: 88px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <div style="max-width: 64ch; margin-bottom: 48px;">
+      <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(168, 101, 15); display: flex; align-items: center; gap: 10px;" style-before="content:&quot;&quot;;width:22px; height:1px; background:#A8650F; display:inline-block;">Get in touch</div>
+      <h2 style="font-family: Fraunces, serif; font-weight: 500; margin: 14px 0px 0px; letter-spacing: -0.01em; font-size: clamp(28px, 3.4vw, 38px);">Interested in collaborating or joining the research group?</h2>
+      <p style="color: rgb(22, 33, 43); margin-top: 14px; font-size: 16px;">We'd love to hear from you — prospective students, collaborators, and industry partners are all welcome to reach out.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px;">
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 26px; text-align: center;">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; margin: 0px auto 14px; color: rgb(30, 128, 116);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></div>
+        <h3 style="font-family: Fraunces, serif; font-weight: 500; margin: 0px 0px 8px; letter-spacing: -0.01em; font-size: 15px;">Location</h3>
+        <p style="color: rgb(22, 33, 43); font-size: 13.5px; margin: 0px;">Department of Electrical Engineering<br />IIT Bombay, Powai, Mumbai 400076<br />India</p>
+      </div>
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 26px; text-align: center;">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; margin: 0px auto 14px; color: rgb(30, 128, 116);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></div>
+        <h3 style="font-family: Fraunces, serif; font-weight: 500; margin: 0px 0px 8px; letter-spacing: -0.01em; font-size: 15px;">Email</h3>
+        <p style="color: rgb(22, 33, 43); font-size: 13.5px; margin: 0px;"><a href="mailto:anu.kowli@iitb.ac.in" style="text-decoration: none; color: inherit;">anu.kowli@iitb.ac.in</a></p>
+      </div>
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 26px; text-align: center;">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; margin: 0px auto 14px; color: rgb(30, 128, 116);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .6 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.5 2.9.6a2 2 0 0 1 1.8 2.1z"></path></svg></div>
+        <h3 style="font-family: Fraunces, serif; font-weight: 500; margin: 0px 0px 8px; letter-spacing: -0.01em; font-size: 15px;">Department Office</h3>
+        <p style="color: rgb(22, 33, 43); font-size: 13.5px; margin: 0px;"><a href="tel:+912225767401" style="text-decoration: none; color: inherit;">+91 22 2576 7401</a></p>
+      </div>
+    </div>
+    <div style="border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; overflow: hidden;">
+      <a href="https://iitb-oss.github.io/iitbmap/" target="_blank" rel="noopener" style="position: relative; display: block; text-decoration: none; line-height: 0;">
+        <img src="photos/site/campus-map.jpg" alt="Google Maps satellite view of the Department of Electrical Engineering, IIT Bombay" width="1290" height="850" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block;">
+        <span style="position: absolute; left: 14px; bottom: 34px; line-height: 1; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: #16212B; background: rgba(255,255,255,0.94); border: 1px solid rgba(22,33,43,0.12); border-radius: 3px; padding: 9px 13px;">Open the IIT Bombay campus map →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer style="padding: 60px 0px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12); background: rgb(243, 244, 246);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 32px;">
+    <div>
+      <a href="index.html#home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
+        <img src="photos/site/iitb-logo.png" decoding="async" alt="IIT Bombay logo" style="height: 38px; width: auto; display: block; flex-shrink: 0;">
+        <span style="font-family: Fraunces, serif; font-size: 16px; font-weight: 600; line-height: 1.25;"><span style="color: rgb(168, 101, 15);">Anupama Kowli's</span><br>Research Group</span>
+      </a>
+      <p style="color: rgb(22, 33, 43); font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12.5px; line-height: 1.7; margin: 16px 0px 0px;">Department of Electrical Engineering<br>Indian Institute of Technology Bombay<br>Powai, Mumbai 400076</p>
+      <div style="display: flex; gap: 10px; margin-top: 18px;">
+        <a href="mailto:anu.kowli@iitb.ac.in" aria-label="Email" style="width: 34px; height: 34px; border-radius: 3px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; color: rgb(91, 107, 120); transition: color 0.15s, border-color 0.15s;" style-hover="color:#A8650F; border-color:rgba(168,101,15,0.4);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 7l10 6 10-6"></path></svg></a>
+        <a href="https://scholar.google.com/citations?user=0cuvAPkAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" style="width: 34px; height: 34px; border-radius: 3px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; color: rgb(91, 107, 120); transition: color 0.15s, border-color 0.15s;" style-hover="color:#A8650F; border-color:rgba(168,101,15,0.4);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path><path d="M6.5 9.75V15c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V9.75"></path><path d="M21 8v6"></path></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Research</h3>
+      <a href="smart-buildings.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Smart Buildings</a>
+      <a href="energy-analytics.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Energy Analytics</a>
+      <a href="market-studies.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Market Studies</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Resources</h3>
+      <a href="publications.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Publications</a>
+      <a href="projects.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Projects</a>
+      <a href="news.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">News &amp; Blogs</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">About</h3>
+      <a href="about.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">About the Lab</a>
+      <a href="team.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Our Team</a>
+      <a href="https://www.iitb.ac.in" target="_blank" rel="noopener" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">IIT Bombay</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Connect</h3>
+      <a href="contact.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Contact Us</a>
+      <a href="contact.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Prospective Students</a>
+    </div>
+  </div>
+  <div style="max-width: 1180px; margin: 40px auto 0px; padding: 18px 32px; border-top: 1px solid rgba(22, 33, 43, 0.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(91, 107, 120);">© {{ currentYear }} Anupama Kowli's Research Group</div>
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(91, 107, 120);">Department of Electrical Engineering, IIT Bombay</div>
+  </div>
+</footer>
+
+<div class="lb" style="position:fixed; inset:0; z-index:999; display:flex; opacity: {{ lbOpacity }}; visibility: {{ lbVisibility }}; transition: opacity 0.3s ease, visibility 0.3s; align-items:center; justify-content:center; background:rgb(255,255,255); cursor:zoom-out; padding:40px;" onClick="{{ closeLightbox }}">
+  <div class="lb-x" style="position:absolute; top:26px; right:32px; font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:#16212B; background:#F3F4F6; border:1px solid rgba(22,33,43,0.12); padding:8px 16px; border-radius:20px; cursor:pointer;">Close ✕</div>
+  <sc-if value="{{ lightboxHasNav }}" hint-placeholder-val="{{ false }}">
+    <button class="lb-prev" onClick="{{ lightboxPrev }}" aria-label="Previous photo" style="position:absolute; left:32px; top:50%; transform:translateY(-50%); width:48px; height:48px; border-radius:50%; border:1px solid rgba(22,33,43,0.12); background:rgba(255,255,255,0.92); cursor:pointer; font-size:20px; color:#16212B; transition:border-color 0.2s, color 0.2s;" style-hover="border-color:#A8650F; color:#A8650F;">‹</button>
+    <button class="lb-next" onClick="{{ lightboxNext }}" aria-label="Next photo" style="position:absolute; right:32px; top:50%; transform:translateY(-50%); width:48px; height:48px; border-radius:50%; border:1px solid rgba(22,33,43,0.12); background:rgba(255,255,255,0.92); cursor:pointer; font-size:20px; color:#16212B; transition:border-color 0.2s, color 0.2s;" style-hover="border-color:#A8650F; color:#A8650F;">›</button>
+    <div style="position:absolute; bottom:26px; left:50%; transform:translateX(-50%); font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.06em; color:#16212B; background:#F3F4F6; border:1px solid rgba(22,33,43,0.12); padding:6px 14px; border-radius:20px;">{{ lightboxCounter }}</div>
+  </sc-if>
+  <sc-if value="{{ lbHasCap }}" hint-placeholder-val="{{ false }}">
+    <div class="lb-cap" style="position:absolute; bottom:72px; left:50%; transform:translateX(-50%); z-index:20; width:min(60vw, 640px); text-align:center; cursor:default;" onClick="{{ stopProp }}">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#A8650F;">{{ lbTag }}</div>
+      <div style="font-family:Fraunces,serif; font-size:19px; line-height:1.4; color:#16212B; margin-top:8px;">{{ lbBeat }}</div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5B6B78; margin-top:8px;">{{ lbCite }}</div>
+    </div>
+  </sc-if>
+  <div style="position: absolute; inset: 0px; pointer-events: none;">
+    <sc-for list="{{ lbPhotos }}" as="p" hint-placeholder-count="0">
+      <img class="stk" decoding="async" src="{{ p.src }}" alt="Enlarged photo" onClick="{{ p.click }}" style="position: absolute; top: calc(24px + (100vh - 310px) / 2); left: 50%; width: 62vw; height: calc(100vh - 310px); object-fit: contain; border-radius: 4px; transform: {{ p.t }}; opacity: {{ p.o }}; z-index: {{ p.z }}; pointer-events: {{ p.pe }}; cursor: {{ p.cur }}; transition: transform 0.45s cubic-bezier(.22,.7,.2,1), opacity 0.45s ease;">
+    </sc-for>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+/* One set of page-wide listeners: phone menu, swipe in photo viewers. */
+function siteInit() {
+  if (typeof document === 'undefined' || window.__siteInit) return;
+  window.__siteInit = true;
+  const root = document.documentElement;
+  const setNav = (on) => {
+    root.classList.toggle('nav-open', on);
+    const b = document.querySelector('.nav-btn');
+    if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) document.querySelectorAll('.has-dd.open').forEach(l => l.classList.remove('open'));
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.nav-btn')) { setNav(!root.classList.contains('nav-open')); return; }
+    if (!root.classList.contains('nav-open')) return;
+    const top = e.target.closest('.has-dd > a');
+    if (top) {
+      e.preventDefault();
+      const li = top.parentElement, on = !li.classList.contains('open');
+      document.querySelectorAll('.has-dd.open').forEach(l => l.classList.remove('open'));
+      li.classList.toggle('open', on);
+      return;
+    }
+    if (e.target.closest('.nav-list a') || !e.target.closest('nav')) setNav(false);
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+  let t0 = null;
+  document.addEventListener('touchstart', (e) => { const lb = e.target.closest && e.target.closest('.lb'); t0 = lb && e.touches.length === 1 ? { lb, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!t0) return;
+    const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { const b = t0.lb.querySelector(dx < 0 ? '.lb-next' : '.lb-prev'); if (b) b.click(); }
+    t0 = null;
+  }, { passive: true });
+}
+
+class Component extends DCLogic {
+  state = { lightboxSrc: null, figIdx: Math.floor(Math.random() * 5), figSub: Math.floor(Math.random() * 3), rdIdx: Math.floor(Math.random() * 4), rdSub: Math.floor(Math.random() * 3), pjIdx: Math.floor(Math.random() * 8), aboutIdx: 0, rndIdx: 0, projIdx: 0, rndMenuOpen: false,
+    aboutFiles: [],
+    rndFiles: [],
+    projFiles: []
+  };
+
+  componentDidMount() {
+    window.addEventListener('keydown', this.onKey);
+    if (window.location.hash) {
+      const id = window.location.hash.slice(1);
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.pageYOffset - 70;
+          window.scrollTo({ top: y, behavior: 'instant' });
+        }
+      }, 100);
+    }
+    this.pjTimer = setInterval(() => (this.lastNav && Date.now() - this.lastNav < 8000) ? null : this.setState(s => ({ pjIdx: (s.pjIdx + 1) % 8 })), 6000);
+    this.rdTimer = setInterval(() => (this.lastNav && Date.now() - this.lastNav < 8000) ? null : this.setState(s => { const sub = (s.rdSub || 0) + 1; return sub < 3 ? { rdSub: sub } : { rdSub: 0, rdIdx: (s.rdIdx + 1) % 4 }; }), 6000);
+    this.figTimer = setInterval(() => (this.lastNav && Date.now() - this.lastNav < 8000) ? null : this.setState(s => { const sub = (s.figSub || 0) + 1; return sub < [3, 3, 3, 3, 4][s.figIdx] ? { figSub: sub } : { figSub: 0, figIdx: (s.figIdx + 1) % 5 }; }), 6000);
+  }
+
+  componentWillUnmount() {
+    (this.timers || []).forEach(clearInterval);
+    clearInterval(this.figTimer);
+    clearInterval(this.rdTimer);
+    clearInterval(this.pjTimer);
+    window.removeEventListener('keydown', this.onKey);
+  }
+
+  step(key, len, dir) {
+    this.setState(s => ({ [key]: (s[key] + dir + len) % len }));
+  }
+
+  buildCarousel(sources, activeIdx, color, stateKey, captions) {
+    return sources.map((src, i) => ({
+      src,
+      active: i === activeIdx,
+      opacity: i === activeIdx ? 1 : 0,
+      caption: captions ? captions[activeIdx] : null,
+      dotColor: i === activeIdx ? color : 'rgba(22,33,43,0.18)',
+      onSelect: () => this.setState({ [stateKey]: i })
+    }));
+  }
+
+  openLightbox(e, src) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    if (!src) return;
+    const s = this.state;
+    const lists = [
+      s.aboutFiles.map(f => `assets/homepage/about/${f}`),
+      s.rndFiles.map(f => `assets/homepage/rnd/${f}`),
+      s.projFiles.map(f => `assets/homepage/projects/${f}`)
+    ];
+    let list = [src], idx = 0;
+    for (const l of lists) {
+      const i = l.findIndex(p => src.endsWith(p));
+      if (i >= 0) { list = l.map(p => new URL(p, document.baseURI).href); idx = i; break; }
+    }
+    this.setState({ lightboxSrc: list[idx], lbList: list, lbCaps: null, lbIdx: idx });
+  }
+
+  stepLightbox(dir) {
+    this.setState(s => {
+      const l = s.lbList || [];
+      if (l.length < 2) return null;
+      const i = (s.lbIdx + dir + l.length) % l.length;
+      return { lbIdx: i, lightboxSrc: l[i] };
+    });
+  }
+
+  onKey = (e) => {
+    if (!this.state.lightboxSrc) return;
+    if (e.key === 'ArrowRight') this.stepLightbox(1);
+    else if (e.key === 'ArrowLeft') this.stepLightbox(-1);
+    else if (e.key === 'Escape') this.setState({ lightboxSrc: null });
+  };
+
+  renderVals() {
+    siteInit();
+    if (this.state.lightboxSrc) this.lbKeep = { list: this.state.lbList || [], caps: this.state.lbCaps, idx: this.state.lbIdx || 0 };
+    const lbK = this.lbKeep || { list: [], caps: null, idx: 0 };
+    const PROJ_FIGS = [
+      { src: 'photos/home/selected-projects/project-1.png', fit: 'contain', pad: '14px', tag: 'Project 01 · Net-zero campus', alt: 'Microgrid of homes with solar and batteries', beat: 'Toward net-zero spaces: homes with solar and batteries sharing power through a local microgrid.', cite: 'Neela, Thakare, Srivastava, Kowli & Bharadwaj, IEEE PEDES 2024' },
+      { src: 'photos/home/selected-projects/project-2.jpg', fit: 'cover', pad: '0px', tag: 'Project 02 · Sustainable buildings', alt: 'Talk on smart buildings: fewer sensors, comfort and energy', beat: 'Smart buildings with fewer sensors: assess comfort, then optimize energy and comfort together.', cite: 'From a group talk on smart buildings' },
+      { src: 'photos/home/selected-projects/project-3.jpg', fit: 'cover', pad: '0px', tag: 'Project 03 · Sensors and actuators', alt: 'A batch of in-house sensor and actuator boards', beat: 'A batch of the group’s low-cost boards for sensing rooms and controlling ACs and fans.', cite: 'In-house hardware' },
+      { src: 'photos/home/selected-projects/project-4.png', fit: 'contain', pad: '14px', tag: 'Project 04 · Price signals', alt: 'Household load clusters under baseline and dynamic tariffs', beat: 'How groups of households change their daily use when prices change through the day.', cite: 'Shakya, Singh & Kowli, EI.A 2026' },
+      { src: 'photos/home/selected-projects/project-5.jpg', fit: 'cover', pad: '0px', tag: 'Project 05 · Retail pilot', alt: 'Low-cost sensor unit showing live readings', beat: 'Low-cost sensor units of the kind developed for demand management pilots.', cite: 'In-house hardware' },
+      { src: 'photos/home/selected-projects/project-6.png', fit: 'contain', pad: '14px', tag: 'Project 06 · Grids with solar and storage', alt: 'Prosumer schedule of grid power and battery', beat: 'Scheduling a prosumer’s battery and grid trades so solar homes keep their commitments to the grid.', cite: 'Raj & Kowli, IEEE APPEEC 2017' },
+      { src: 'photos/home/selected-projects/project-7.png', fit: 'contain', pad: '14px', tag: 'Project 07 · Live testbeds', alt: 'Wireless sensor network in an IIT Bombay classroom', beat: 'A live testbed: a wireless sensor network monitoring an IIT Bombay classroom.', cite: 'Joshi, Desai & Kowli, 2017' },
+      { src: 'photos/home/selected-projects/project-8.png', fit: 'contain', pad: '14px', tag: 'Project 08 · Rooftop PV', alt: 'Rooftop PV output across rainy, winter and summer days', beat: 'Rooftop PV output across seasons, the starting point for judging its load on transformers.', cite: 'Kowli, Raj & Bandam, NPSC 2016' }
+    ];
+    const RD_STORIES = ['Models and simulators', 'Data and learning', 'Optimization and control', 'Testbeds and field data'];
+    const RD_GROUPS = [
+      [
+        { src: 'photos/home/research-section/1-models-a.png', alt: 'Actual and modelled power profiles of a washing machine and an EV', fit: 'contain', pad: '14px', beat: 'Simple models that still capture how a washing machine or an EV really draws power.', cite: 'Vibhute, Kowli & Kulkarni, Energy 2025' },
+        { src: 'photos/home/research-section/1-models-b.png', alt: 'Simulated lab temperatures under three setpoint strategies', fit: 'contain', pad: '14px', beat: 'A data-driven simulator of our lab tests three AC setpoint strategies before trying them for real.', cite: 'Yadav & Kowli, J. Building Engineering 2022' },
+        { src: 'photos/home/research-section/1-models-c.png', alt: 'CFD airflow streamlines in a classroom', fit: 'contain', pad: '14px', beat: 'CFD of a classroom shows how air from ACs and fans actually moves around people.', cite: 'Nandi, Duke, Singh, Kowli & Sinha, EI.A 2026' }
+      ],
+      [
+        { src: 'photos/home/research-section/2-data-a.png', alt: 'Transfer-learning CNN-LSTM thermal comfort model', fit: 'contain', pad: '14px', beat: 'A deep-learning comfort model that carries what it learnt in one building over to another.', cite: 'Somu, Sriram, Kowli & Ramamritham, Building and Environment 2021' },
+        { src: 'photos/home/research-section/2-data-b.png', alt: 'Predicted and actual occupancy from environmental sensors', fit: 'contain', pad: '14px', beat: 'Estimating how many people are in a room from temperature, humidity and CO₂ readings.', cite: 'Chitnis, Somu & Kowli, Energy and Built Environment 2025' },
+        { src: 'photos/home/research-section/2-data-c.png', alt: 'Thermal comfort votes by city and season in India', fit: 'contain', pad: '14px', beat: 'How people in different Indian cities and seasons describe their thermal comfort.', cite: 'Duke, Kowli & Zhou, Building and Environment 2026' }
+      ],
+      [
+        { src: 'photos/home/research-section/3-control-a.png', alt: 'Optimal home schedule with time-of-use pricing', fit: 'contain', pad: '14px', beat: 'An optimal home schedule: loads and battery timed around time-of-use prices.', cite: 'Kowli, Jose, Borkar & Imthias Ahamed, IEEE ISGT Asia 2017' },
+        { src: 'photos/home/research-section/3-control-b.png', alt: 'Model predictive control scheme with receding horizon', fit: 'contain', pad: '14px', beat: 'Model predictive control re-plans every step as new solar forecasts arrive.', cite: 'Raj & Kowli, Solar Energy 2024' },
+        { src: 'photos/home/research-section/3-control-c.png', alt: 'Grid power of a large household under different schemes and tariffs', fit: 'contain', pad: '14px', beat: 'Grid power for a large household under different scheduling schemes and tariffs.', cite: 'Vibhute, Kowli & Kulkarni, Energy 2025' }
+      ],
+      [
+        { src: 'photos/home/research-section/4-hardware-a.jpg', alt: 'ESP32 sensor board showing live temperature and humidity readings', fit: 'cover', pad: '0px', beat: 'Our ESP32 sensor boards report live temperature and humidity from four sensors.', cite: 'In-house hardware, Anupama Kowli’s Research Group' },
+        { src: 'photos/home/research-section/4-hardware-b.jpg', alt: 'Handheld CO2 sensor node built in the lab', fit: 'cover', pad: '0px', beat: 'A CO₂ sensor node built in the lab to track indoor air and occupancy.', cite: 'In-house hardware, Anupama Kowli’s Research Group' },
+        { src: 'photos/home/research-section/4-hardware-c.png', alt: 'The instrumented lab bay and its layout with sensor locations', fit: 'contain', pad: '14px', beat: 'The instrumented lab bay where comfort and control ideas are tested.', cite: 'Yadav & Kowli, J. Building Engineering 2022' }
+      ]
+    ];
+    const rdGroup = RD_GROUPS[this.state.rdIdx];
+    const rdSub = Math.min(this.state.rdSub || 0, rdGroup.length - 1);
+    const FIG_STORIES = ['Homes that plan their own day', 'What a meter reading reveals', 'Neighbours sharing sunshine', 'Built on our own hardware', 'Planning for the utility'];
+    const FIG_GROUPS = [
+      [
+        { src: 'photos/home/about-section/1-homes-a.png', alt: 'Power flows and battery state of charge over one day', beat: 'A home battery soaks up midday solar and carries the house through the evening peak.', cite: 'Dey & Kowli, IEEE ETFG 2025' },
+        { src: 'photos/home/about-section/1-homes-b.png', alt: 'Heat pump energy use under time-of-day control', beat: 'Heat pumps shift their heating into cheaper hours, guided by the tariff.', cite: 'Somawanshi, Dey, Kowli et al., IEEE ISGT Asia 2024' },
+        { src: 'photos/home/about-section/1-homes-c.png', alt: 'Classroom temperature contours for AC and fan settings', beat: 'Comfort stays in check: we model how ACs and fans shape the temperature people feel.', cite: 'Nandi, Duke, Singh, Kowli & Sinha, EI.A 2026' }
+      ],
+      [
+        { src: 'photos/home/about-section/2-meter-readings-a.png', alt: 'Year-long smart-meter heatmaps for two homes', beat: 'A year of 15-minute readings shows each home’s habits: a morning water heater here, summer AC there.', cite: 'Shakya, Vibhute & Kowli, NPSC 2024' },
+        { src: 'photos/home/about-section/2-meter-readings-b.png', alt: 'One day of household load with appliance events', beat: 'Zoom into one day and the single meter curve splits into individual appliance events.', cite: 'Shakya & Kowli, Energy and Buildings 2026' },
+        { src: 'photos/home/about-section/2-meter-readings-d.png', alt: 'Household loads and total system load with and without demand response for water heaters', beat: 'Shift water heaters by up to 30 minutes and the morning system peak drops.', cite: 'Vibhute, Shakya & Kowli, Energise 2023' }
+      ],
+      [
+        { src: 'photos/home/about-section/3-sharing-sunshine-b.png', alt: 'Typical day for a net-zero home in Pune', beat: 'One solar home with a battery covers much of its own day.', cite: 'Kowli, Thakare, Meena & Bhargava, Energy Efficiency First 2026' },
+        { src: 'photos/home/about-section/3-sharing-sunshine-a.png', alt: 'Load duration curves for individual and shared batteries', beat: 'When neighbours share batteries and surplus solar, the community needs no grid power 60% of the time.', cite: 'Kalojiya & Kowli, EI.A 2024' },
+        { src: 'photos/home/about-section/3-sharing-sunshine-c.png', alt: 'Energy breakdown for a solar community with shared storage', beat: 'Even a data centre can join the community and run on shared solar and storage.', cite: 'Nayak, Kalojiya & Kowli, EI.A 2026' }
+      ],
+      [
+        { src: 'photos/home/about-section/4-own-hardware-b.png', alt: 'Sensor nodes in a lab and conference hall at IIT Bombay', beat: 'We build our own sensor nodes and place them across campus rooms.', cite: 'Kowli, Rani & Sanap, J. Building Engineering 2023' },
+        { src: 'photos/home/about-section/4-own-hardware-c.png', alt: 'Analog-digital board for real-time motor emulation', beat: 'Our analog–digital boards run models of machines in real time.', cite: 'Shah, Kowli & Chandorkar, IEEE ECCE 2024' },
+        { src: 'photos/home/about-section/4-own-hardware-a.png', alt: 'Digital twin of a buck converter', beat: 'The same hardware runs a digital twin that tracks a converter’s health as it works.', cite: 'Shah, Kowli & Chandorkar, IEEE IECON 2025' }
+      ],
+      [
+        { src: 'photos/home/about-section/2-meter-readings-c.png', alt: 'India peak-day load split by sector', beat: 'The utility’s view: India’s peak-day demand, split by sector, hour by hour.', cite: 'Buwa & Kowli, ICPS 2025' },
+        { src: 'photos/home/about-section/5-utility-planning-a.png', alt: 'Recorded and smoothed solar generation over one day', beat: 'Rooftop solar swings minute to minute as clouds pass, which the grid has to absorb.', cite: 'Raj & Kowli, Solar Energy 2022' },
+        { src: 'photos/home/about-section/5-utility-planning-b.png', alt: 'Solar power before and after battery smoothing', beat: 'A small battery smooths those swings before the power reaches the grid.', cite: 'Gopalan, Porlikar & Kowli, NPSC 2024' },
+        { src: 'photos/home/about-section/5-utility-planning-d.png', alt: 'IEEE 123-node distribution feeder with new lines added for reliability', beat: 'A few well-placed new lines (red) keep critical points supplied when part of a feeder fails.', cite: 'Jose & Kowli, IEEE Systems Journal 2021' }
+      ]
+    ];
+    const curGroup = FIG_GROUPS[this.state.figIdx];
+    const curSub = Math.min(this.state.figSub || 0, curGroup.length - 1);
+    const absU = (u) => new URL(u, document.baseURI).href;
+    const mkFlat = (G) => G.flatMap((g, gi) => g.map((f, si) => [gi, si]));
+    const figFlat = mkFlat(FIG_GROUPS), rdFlat = mkFlat(RD_GROUPS);
+    const figPos = figFlat.findIndex(([g, k]) => g === this.state.figIdx && k === curSub);
+    const rdPos = rdFlat.findIndex(([g, k]) => g === this.state.rdIdx && k === rdSub);
+    const figUrls = figFlat.map(([g, k]) => absU(FIG_GROUPS[g][k].src));
+    const rdUrls = rdFlat.map(([g, k]) => absU(RD_GROUPS[g][k].src));
+    const pjUrls = PROJ_FIGS.map(f => absU(f.src));
+    const openSet = (urls, caps, i) => (e) => { e.stopPropagation(); this.setState({ lightboxSrc: urls[i], lbList: urls, lbCaps: caps, lbIdx: i }); };
+    const figCaps = figFlat.map(([g, k]) => ({ tag: FIG_STORIES[g], beat: FIG_GROUPS[g][k].beat, cite: FIG_GROUPS[g][k].cite }));
+    const rdCaps = rdFlat.map(([g, k]) => ({ tag: RD_STORIES[g], beat: RD_GROUPS[g][k].beat, cite: RD_GROUPS[g][k].cite }));
+    const pjCaps = PROJ_FIGS.map(f => ({ tag: f.tag, beat: f.beat, cite: f.cite }));
+    const lbCap = lbK.caps ? (lbK.caps[lbK.idx] || null) : null;
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const pick = (key, len) => { this.lastPick = this.lastPick || {}; let r; do { r = Math.floor(Math.random() * len); } while (len > 1 && r === this.lastPick[key]); this.lastPick[key] = r; return r; };
+    return {
+      currentYear: new Date().getFullYear(),
+      rndMenuDisplay: this.state.rndMenuOpen ? 'block' : 'none',
+      openRndMenu: () => this.setState({ rndMenuOpen: true }),
+      closeRndMenu: () => this.setState({ rndMenuOpen: false }),
+      researchFigs: figFlat.map(([g, k], i) => ({ src: FIG_GROUPS[g][k].src, alt: FIG_GROUPS[g][k].alt, opacity: i === figPos ? 1 : 0, pe: i === figPos ? 'auto' : 'none', click: openSet(figUrls, figCaps, i) })),
+      figPrev: () => { this.lastNav = Date.now(); const [g, k] = figFlat[(figPos - 1 + figFlat.length) % figFlat.length]; this.setState({ figIdx: g, figSub: k }); },
+      figNext: () => { this.lastNav = Date.now(); const [g, k] = figFlat[(figPos + 1) % figFlat.length]; this.setState({ figIdx: g, figSub: k }); },
+      figCounter: pad2(figPos + 1) + ' / ' + pad2(figFlat.length),
+      rdPrev: () => { this.lastNav = Date.now(); const [g, k] = rdFlat[(rdPos - 1 + rdFlat.length) % rdFlat.length]; this.setState({ rdIdx: g, rdSub: k }); },
+      rdNext: () => { this.lastNav = Date.now(); const [g, k] = rdFlat[(rdPos + 1) % rdFlat.length]; this.setState({ rdIdx: g, rdSub: k }); },
+      rdCounter: pad2(rdPos + 1) + ' / ' + pad2(rdFlat.length),
+      projPrev: () => { this.lastNav = Date.now(); this.setState({ pjIdx: (this.state.pjIdx + 7) % 8 }); },
+      projNext: () => { this.lastNav = Date.now(); this.setState({ pjIdx: (this.state.pjIdx + 1) % 8 }); },
+      projCounter: pad2(this.state.pjIdx + 1) + ' / 08',
+      figStory: FIG_STORIES[this.state.figIdx],
+      figBeat: curGroup[curSub].beat,
+      figCite: curGroup[curSub].cite,
+      showFig0: () => { if (this.state.figIdx !== 0) this.setState({ figIdx: 0, figSub: pick('f0', FIG_GROUPS[0].length) }); },
+      figRowBg0: this.state.figIdx === 0 ? 'rgba(168, 101, 15, 0.07)' : 'transparent',
+      showFig1: () => { if (this.state.figIdx !== 1) this.setState({ figIdx: 1, figSub: pick('f1', FIG_GROUPS[1].length) }); },
+      figRowBg1: this.state.figIdx === 1 ? 'rgba(168, 101, 15, 0.07)' : 'transparent',
+      showFig2: () => { if (this.state.figIdx !== 2) this.setState({ figIdx: 2, figSub: pick('f2', FIG_GROUPS[2].length) }); },
+      figRowBg2: this.state.figIdx === 2 ? 'rgba(168, 101, 15, 0.07)' : 'transparent',
+      showFig3: () => { if (this.state.figIdx !== 3) this.setState({ figIdx: 3, figSub: pick('f3', FIG_GROUPS[3].length) }); },
+      showFig4: () => { if (this.state.figIdx !== 4) this.setState({ figIdx: 4, figSub: pick('f4', FIG_GROUPS[4].length) }); },
+      figRowBg4: this.state.figIdx === 4 ? 'rgba(168, 101, 15, 0.07)' : 'transparent',
+      figRowBg3: this.state.figIdx === 3 ? 'rgba(168, 101, 15, 0.07)' : 'transparent',
+      rdFigs: rdFlat.map(([g, k], i) => ({ src: RD_GROUPS[g][k].src, alt: RD_GROUPS[g][k].alt, fit: RD_GROUPS[g][k].fit, pad: RD_GROUPS[g][k].pad, opacity: i === rdPos ? 1 : 0, pe: i === rdPos ? 'auto' : 'none', click: openSet(rdUrls, rdCaps, i) })),
+      rdStory: RD_STORIES[this.state.rdIdx],
+      rdBeat: rdGroup[rdSub].beat,
+      rdCite: rdGroup[rdSub].cite,
+      showRd0: () => { if (this.state.rdIdx !== 0) this.setState({ rdIdx: 0, rdSub: pick('r0', RD_GROUPS[0].length) }); },
+      rdRowBg0: this.state.rdIdx === 0 ? 'rgba(30, 128, 116, 0.07)' : 'transparent',
+      showRd1: () => { if (this.state.rdIdx !== 1) this.setState({ rdIdx: 1, rdSub: pick('r1', RD_GROUPS[1].length) }); },
+      rdRowBg1: this.state.rdIdx === 1 ? 'rgba(30, 128, 116, 0.07)' : 'transparent',
+      showRd2: () => { if (this.state.rdIdx !== 2) this.setState({ rdIdx: 2, rdSub: pick('r2', RD_GROUPS[2].length) }); },
+      rdRowBg2: this.state.rdIdx === 2 ? 'rgba(30, 128, 116, 0.07)' : 'transparent',
+      showRd3: () => { if (this.state.rdIdx !== 3) this.setState({ rdIdx: 3, rdSub: pick('r3', RD_GROUPS[3].length) }); },
+      rdRowBg3: this.state.rdIdx === 3 ? 'rgba(30, 128, 116, 0.07)' : 'transparent',
+      projFigs: PROJ_FIGS.map((f, i) => ({ src: f.src, alt: f.alt, fit: f.fit, pad: f.pad, opacity: i === this.state.pjIdx ? 1 : 0, pe: i === this.state.pjIdx ? 'auto' : 'none', click: openSet(pjUrls, pjCaps, i) })),
+      projTag: PROJ_FIGS[this.state.pjIdx].tag,
+      projBeat: PROJ_FIGS[this.state.pjIdx].beat,
+      projCite: PROJ_FIGS[this.state.pjIdx].cite,
+      showProj0: () => { if (this.state.pjIdx !== 0) this.setState({ pjIdx: 0 }); },
+      projRowBg0: this.state.pjIdx === 0 ? 'rgba(122, 59, 107, 0.07)' : 'transparent',
+      projOpen0: this.state.pjIdx === 0,
+      showProj1: () => { if (this.state.pjIdx !== 1) this.setState({ pjIdx: 1 }); },
+      projRowBg1: this.state.pjIdx === 1 ? 'rgba(122, 59, 107, 0.07)' : 'transparent',
+      projOpen1: this.state.pjIdx === 1,
+      showProj2: () => { if (this.state.pjIdx !== 2) this.setState({ pjIdx: 2 }); },
+      projRowBg2: this.state.pjIdx === 2 ? 'rgba(122, 59, 107, 0.07)' : 'transparent',
+      projOpen2: this.state.pjIdx === 2,
+      showProj3: () => { if (this.state.pjIdx !== 3) this.setState({ pjIdx: 3 }); },
+      projRowBg3: this.state.pjIdx === 3 ? 'rgba(122, 59, 107, 0.07)' : 'transparent',
+      projOpen3: this.state.pjIdx === 3,
+      showProj4: () => { if (this.state.pjIdx !== 4) this.setState({ pjIdx: 4 }); },
+      projRowBg4: this.state.pjIdx === 4 ? 'rgba(122, 59, 107, 0.07)' : 'transparent',
+      projOpen4: this.state.pjIdx === 4,
+      showProj5: () => { if (this.state.pjIdx !== 5) this.setState({ pjIdx: 5 }); },
+      projRowBg5: this.state.pjIdx === 5 ? 'rgba(122, 59, 107, 0.07)' : 'transparent',
+      projOpen5: this.state.pjIdx === 5,
+      showProj6: () => { if (this.state.pjIdx !== 6) this.setState({ pjIdx: 6 }); },
+      projRowBg6: this.state.pjIdx === 6 ? 'rgba(122, 59, 107, 0.07)' : 'transparent',
+      projOpen6: this.state.pjIdx === 6,
+      showProj7: () => { if (this.state.pjIdx !== 7) this.setState({ pjIdx: 7 }); },
+      projRowBg7: this.state.pjIdx === 7 ? 'rgba(122, 59, 107, 0.07)' : 'transparent',
+      projOpen7: this.state.pjIdx === 7,
+      hasAboutPhotos: this.state.aboutFiles.length > 0,
+      prevAbout: () => this.step('aboutIdx', this.state.aboutFiles.length, -1),
+      nextAbout: () => this.step('aboutIdx', this.state.aboutFiles.length, 1),
+      prevRnd: () => this.step('rndIdx', this.state.rndFiles.length, -1),
+      nextRnd: () => this.step('rndIdx', this.state.rndFiles.length, 1),
+      prevProj: () => this.step('projIdx', this.state.projFiles.length, -1),
+      nextProj: () => this.step('projIdx', this.state.projFiles.length, 1),
+      aboutPhotos: this.buildCarousel(
+        this.state.aboutFiles.map(f => `assets/homepage/about/${f}`),
+        this.state.aboutIdx, '#A8650F', 'aboutIdx'
+      ),
+      rndPhotos: this.buildCarousel(
+        this.state.rndFiles.map(f => `assets/homepage/rnd/${f}`),
+        this.state.rndIdx, '#1E8074', 'rndIdx'
+      ),
+      rndCaption: '',
+      projectPhotos: this.buildCarousel(
+        this.state.projFiles.map(f => `assets/homepage/projects/${f}`),
+        this.state.projIdx, '#7A3B6B', 'projIdx'
+      ),
+      lightboxHasNav: lbK.list.length > 1,
+      lightboxCounter: `${lbK.idx + 1} / ${lbK.list.length}`,
+      lightboxPrev: (e) => { e.stopPropagation(); this.stepLightbox(-1); },
+      lightboxNext: (e) => { e.stopPropagation(); this.stepLightbox(1); },
+      lbOpacity: this.state.lightboxSrc ? 1 : 0,
+      lbVisibility: this.state.lightboxSrc ? 'visible' : 'hidden',
+      hasLightboxSrc: !!this.state.lightboxSrc,
+      lbPhotos: lbK.list.map((src, i) => {
+        const n = lbK.list.length; let d = i - lbK.idx; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+        const a = Math.abs(d), sg = d < 0 ? -1 : 1, x = a === 0 ? 0 : a === 1 ? 70 : 105, sc = a === 0 ? 1 : a === 1 ? 0.6 : 0.45;
+        return { src, t: 'translate(-50%, -50%) translateX(' + (sg * x) + '%) scale(' + sc + ')', o: a === 0 ? 1 : a === 1 ? 0.4 : 0, z: 10 - a, pe: a > 1 ? 'none' : 'auto', cur: a === 0 ? 'default' : 'pointer', click: (e) => { e.stopPropagation(); if (d !== 0) this.stepLightbox(d); } };
+      }),
+      openLightboxFromEvent: (e) => { const s = this.state, src = e.target.src || ''; this.openLightbox(e, src); },
+      lbHasCap: !!lbCap,
+      lbTag: lbCap ? lbCap.tag : '',
+      lbBeat: lbCap ? lbCap.beat : '',
+      lbCite: lbCap ? lbCap.cite : '',
+      closeLightbox: () => this.setState({ lightboxSrc: null }),
+      stopProp: (e) => e.stopPropagation()
+    };
+  }
+}
+</script>
+</body>
+</html>

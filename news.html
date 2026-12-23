@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News &amp; Blogs | Anupama Kowli's Research Group, IIT Bombay</title>
+<meta name="description" content="Research group at the Department of Electrical Engineering, IIT Bombay, working on smart buildings, energy data analytics and electricity markets.">
+<link rel="icon" type="image/png" href="photos/site/iitb-logo.png">
+<script>window.__resources = {'https://unpkg.com/react@18.3.1/umd/react.production.min.js': './code/react.production.min.js', 'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js': './code/react-dom.production.min.js'};</script>
+<script src="./code/support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    html{scroll-behavior:smooth;}
+    body{margin:0; background:#FFFFFF; color:#16212B; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+    a{color:inherit;}
+    @keyframes ddPulseA{0%,100%{background-color:rgba(168,101,15,0)}50%{background-color:rgba(168,101,15,0.12)}}
+    @keyframes ddPulseC{0%,100%{background-color:rgba(122,59,107,0)}50%{background-color:rgba(122,59,107,0.12)}}
+    @keyframes ddPulseB{0%,100%{background-color:rgba(30,128,116,0)}50%{background-color:rgba(30,128,116,0.12)}}
+    /* site: smooth menus, pop-ups and phone layout */
+    html{scrollbar-gutter:stable; -webkit-text-size-adjust:100%;}
+    .nav-btn{display:none;}
+    .dd{opacity:0; visibility:hidden; transform:translateX(-50%) translateY(-6px) !important; transition:opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;}
+    .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{opacity:1; visibility:visible; transform:translateX(-50%) !important;}
+    .lb-prev, .lb-next, .lb-x{z-index:30 !important;}
+    .cv-wrap button{white-space:nowrap;}
+    section[id]{scroll-margin-top:64px;}
+    .lb{touch-action:pinch-zoom; overscroll-behavior:contain;}
+    .stk{will-change:transform, opacity;}
+    button, a{-webkit-tap-highlight-color:rgba(168,101,15,0.12); touch-action:manipulation;}
+    @media (hover:none){[style*="rgba(22,33,43,0.95) 0%"], [style*="rgba(22, 33, 43, 0.95) 0%"]{display:none !important;}}
+    @media (max-width:900px){
+      nav{background:#FFFFFF !important; backdrop-filter:none !important;}
+      .nav-row{flex-wrap:nowrap !important; padding:8px 20px !important; min-height:56px !important;}
+      .nav-row > a{font-size:16px !important; min-width:0;}
+      .nav-row > a img{height:38px !important;}
+      .nav-btn{display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin-right:-8px; padding:0; border:0; background:none; color:#16212B; cursor:pointer; flex-shrink:0;}
+      .nav-btn path{transition:transform 0.25s ease, opacity 0.2s ease; transform-origin:12px 12px;}
+      .nav-open .nav-btn path:nth-child(1){transform:translateY(5px) rotate(45deg);}
+      .nav-open .nav-btn path:nth-child(2){opacity:0;}
+      .nav-open .nav-btn path:nth-child(3){transform:translateY(-5px) rotate(-45deg);}
+      .nav-list{position:absolute; top:100%; left:0; right:0; display:block !important; background:#FFFFFF; padding:6px 20px 18px !important; border-bottom:1px solid rgba(22,33,43,0.12); box-shadow:rgba(22,33,43,0.14) 0 18px 30px; max-height:calc(100vh - 58px); max-height:calc(100dvh - 58px); overflow-y:auto; overscroll-behavior:contain; white-space:normal !important; opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;}
+      .nav-open .nav-list{opacity:1; visibility:visible; transform:none;}
+      .nav-list > li{border-bottom:1px solid rgba(22,33,43,0.08);}
+      .nav-list > li:last-child{border-bottom:0;}
+      .nav-list > li > a{display:flex !important; align-items:center; justify-content:space-between; min-height:46px; font-size:13px !important; border-bottom:0 !important;}
+      .nav-list > li > a > span{font-size:12px !important; transition:transform 0.25s ease;}
+      .has-dd.open > a > span{transform:rotate(180deg) !important;}
+      .nav-list .dd, .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{position:static !important; opacity:1; visibility:hidden; transform:none !important; max-width:none !important; min-width:0 !important; border:0 !important; box-shadow:none !important; padding:0 0 0 12px !important; max-height:0; overflow:hidden; transition:max-height 0.3s ease, visibility 0.3s;}
+      .has-dd.open > .dd{visibility:visible !important; max-height:340px;}
+      .dd a{animation:none !important; padding:11px 8px !important; font-size:13px !important;}
+      footer > div:first-child{grid-template-columns:1fr 1fr !important; gap:30px 20px !important;}
+      footer > div:first-child > div:first-child{grid-column:1 / -1;}
+      footer a{padding-top:8px !important; padding-bottom:8px !important;}
+      .lb .stk{width:88vw !important; height:calc(100vh - 230px) !important; height:calc(100dvh - 230px) !important; top:calc(50% - 40px) !important; filter:none !important;}
+      .lb .stk-auto{height:auto !important; width:min(90vw, calc((100vh - 240px) * var(--r))) !important;}
+      .lb-prev, .lb-next{top:auto !important; bottom:16px !important; transform:none !important; z-index:30;}
+      .lb-prev{left:16px !important;} .lb-next{right:16px !important;}
+      .lb-x{top:14px !important; right:14px !important; z-index:30;}
+      .lb-cap{width:auto !important; left:20px !important; right:20px !important; font-size:12px !important; transform:none !important; max-width:none !important;}
+    }
+    @media (max-width:700px){
+      [style*="padding: 0px 32px"], [style*="padding: 18px 32px"]{padding-left:20px !important; padding-right:20px !important;}
+      section[style*="padding: 72px 0px"], section[style*="padding: 80px 0px"], section[style*="padding: 88px 0px"], section[style*="padding: 96px 0px"]{padding-top:48px !important; padding-bottom:48px !important;}
+      section [style*="grid-template-columns: 1fr 1fr"], section [style*="grid-template-columns: repeat(2"], section [style*="grid-template-columns: repeat(3"], section [style*="grid-template-columns: 1fr auto 1fr"], section [style*="minmax(320px"]{grid-template-columns:minmax(0, 1fr) !important;}
+      section .team-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:12px !important;}
+      .team-grid > div > div:last-child{padding:12px !important;}
+      .team-grid a, .team-grid button{white-space:nowrap;}
+      .cv-wrap{padding:0 !important;} .cv-wrap > div{border:0 !important; border-radius:0 !important;} #cv-scroll{padding:10px 10px 4px !important;}
+      section .prow{grid-template-columns:34px minmax(0, 1fr) !important; gap:6px 10px !important; padding:20px 0 !important;}
+      section .prow > *{grid-column:2;} section .prow > *:first-child{grid-column:1;}
+      #news [style*="height: 100%"]{height:auto !important;} #news a[style*="margin-top: auto"]{margin-top:18px !important;}
+      [style*="text-align: justify"]{text-align:left !important;}
+      .hero-key{display:none !important;} .hero-art{opacity:0.25 !important;}
+      .lb .lb-cap-side{left:70px !important; right:70px !important; bottom:20px !important;}
+      .prow-head{display:none !important;}
+      input, textarea, select{font-size:16px !important;}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition-duration:0.01ms !important; scroll-behavior:auto !important;}}
+  </style>
+</helmet>
+
+<nav style="position: sticky; top: 0px; z-index: 50; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+  <div class="nav-row" style="max-width: 1180px; margin: 0px auto; padding: 10px 32px; display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; flex-wrap: wrap;">
+    <a href="index.html#home" style="font-family: Fraunces, serif; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; text-decoration: none; color: inherit;"><img src="photos/site/iitb-logo.png" decoding="async" alt="IIT Bombay logo" style="height: 44px; width: auto; display: block; flex-shrink: 0;"><span style="color: rgb(168, 101, 15);">Anupama Kowli's</span> Research Group</a>
+    <button class="nav-btn" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg></button>
+    <ul class="nav-list" style="display: flex; gap: 13px; list-style: none; margin: 0px; padding: 0px; align-items: center; white-space: nowrap; flex-wrap: wrap; row-gap: 8px;">
+      <li><a tabindex="0" href="index.html#home" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Home</a></li>
+      <li><a tabindex="0" href="about.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">About</a></li>
+      <li class="has-dd" style="position: relative;">
+        <a role="button" tabindex="0" style="cursor: pointer; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Research <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 190px; max-width: 190px; padding: 20px 8px 8px; z-index: 60; white-space: normal;">
+          <a href="smart-buildings.html" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Smart Buildings &amp; Automation</a>
+          <a href="energy-analytics.html" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Data-Driven Energy Analytics &amp; Digitalization</a>
+          <a href="market-studies.html" style="animation: ddPulseC 2.6s ease-in-out 0.9s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Economic Analysis &amp; Market Studies for Modern Grids</a>
+        </div>
+      </li>
+      <li class="has-dd" style="position: relative;">
+        <a role="button" tabindex="0" style="cursor: pointer; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Publications &amp; Projects <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 240px; padding: 20px 8px 8px; z-index: 60;">
+          <a href="publications.html" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Publications</a>
+          <a href="projects.html" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Projects</a>
+        </div>
+      </li>
+      <li class="has-dd" style="position: relative;">
+        <a tabindex="0" href="team.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Team <span style="font-size: 9px; transform: translateY(1px);">▾</span></a>
+        <div class="dd" style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; box-shadow: rgba(22, 33, 43, 0.12) 0px 12px 28px; min-width: 200px; padding: 20px 8px 8px; z-index: 60;">
+          <a href="team.html#pi" style="animation: ddPulseA 2.6s ease-in-out 0.1s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Professor</a>
+          <a href="team.html#postdocs" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Postdoctoral Fellows</a>
+          <a href="team.html#current" style="animation: ddPulseB 2.6s ease-in-out 0.5s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Current Students</a>
+          <a href="team.html#alumni" style="animation: ddPulseC 2.6s ease-in-out 0.9s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Alumni</a>
+          <a href="team.html#admin" style="animation: ddPulseA 2.6s ease-in-out 1.3s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Admin Staff</a>
+          <a href="team.html#gallery" style="animation: ddPulseB 2.6s ease-in-out 1.7s infinite; transition: color 0.2s; display: block; padding: 10px 12px; border-radius: 3px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: rgb(22, 33, 43); text-decoration: none;" style-hover="background:#F3F4F6; color:#A8650F;">Gallery</a>
+        </div>
+      </li>
+      <li><a tabindex="0" href="news.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(22, 33, 43); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid #A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">News &amp; Blogs</a></li>
+      <li><a tabindex="0" href="contact.html" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: rgb(91, 107, 120); transition: color 0.2s; padding: 4px 1px; border-bottom: 1px solid transparent;" style-hover="color:#16212B; border-bottom-color:#A8650F;" style-focus="color:#A8650F; border-bottom-color:#A8650F; outline:none;" style-active="color:#A8650F; border-bottom-color:#A8650F;">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header style="position: relative; padding: 72px 0px 56px; overflow: hidden; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+  <div style="position: absolute; inset: 0px; background-image: linear-gradient(rgba(22, 33, 43, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 33, 43, 0.12) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(black, transparent 85%); opacity: 0.5;"></div>
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; position: relative; z-index: 2;">
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(168, 101, 15); display: flex; align-items: center; gap: 10px;" style-before="content:&quot;&quot;;width:22px; height:1px; background:#A8650F; display:inline-block;">News &amp; Blogs</div>
+    <h1 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(34px, 5vw, 52px); max-width: 20ch; line-height: 1.05; margin: 18px 0px 0px;">Updates and lighter reads.</h1>
+    <p style="max-width: 62ch; font-size: 17px; color: rgb(22, 33, 43); margin-top: 18px;">News from the group, plus cartoons and light posts about our work.</p>
+  </div>
+</header>
+
+<section style="padding: 64px 0px;">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <div style="max-width: 900px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; overflow: hidden; box-shadow: rgba(22, 33, 43, 0.08) 0px 8px 24px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 24px; background: rgb(22, 33, 43); border-bottom: 3px solid rgb(168, 101, 15);">
+        <h2 style="font-family: Fraunces, serif; font-weight: 600; font-size: 21px; letter-spacing: -0.01em; line-height: 1.3; color: #FFFFFF; margin: 0px;">Latest News</h2>
+      </div>
+      <div onMouseEnter="{{ holdBulletin }}" onMouseLeave="{{ releaseBulletin }}" id="news-scroll" tabindex="0" role="region" aria-label="Latest news, scrollable" style="max-height: 645px; overflow-y: auto; padding: 4px 24px; position: relative; scrollbar-width: thin; scrollbar-color: rgba(168, 101, 15, 0.55) rgb(243, 244, 246);">
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Dec</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 22px;">
+          <div style="flex: 1 1 250px; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">FlexiHome makes the news at Techfest 2026</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">In the news</div>
+            <div style="font-size: 14px; line-height: 1.6; color: rgb(91, 107, 120); margin-top: 6px;">Our award-winning smart AC and fan system, led by Prof. Kowli. Read in: <a href="https://www.loksatta.com/mumbai/flexihome-smart-system-ac-energy-saving-iit-bombay-research-mumbai-print-news-zws-70-6327934/" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">Loksatta</a> · <a href="https://timesofindia.indiatimes.com/city/mumbai/flying-taxis-rescue-drones-smart-homes-iit-bombays-techfest-2026-offers-a-glimpse-into-the-future/articleshow/136813082.cms" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">The Times of India</a> · <a href="https://www.hindustantimes.com/cities/mumbai-news/ai-robotics-drones-take-centre-stage-at-iit-bombay-s-techfest-2026-101797448904564.html" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">Hindustan Times</a> · <a href="https://www.newsbytesapp.com/news/science/iit-bombays-techfest-2026-opens-with-ai-robotics-drones/tldr" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">NewsBytes</a></div>
+          </div>
+          <img src="photos/home/selected-projects/project-3.jpg" alt="A batch of the group’s low-cost boards for sensing rooms and controlling ACs and fans." title="Click to enlarge" onClick="{{ openPhoto }}" loading="lazy" decoding="async" style="width: 168px; aspect-ratio: 3 / 2; object-fit: cover; display: block; flex-shrink: 0; border-radius: 3px; cursor: zoom-in; transition: opacity 0.2s;" style-hover="opacity:0.88;">
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Dec</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Air conditioner demand flexibility in a Mumbai residence</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · NPSC</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Dec</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Measurement and model uncertainties in power system state estimation</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · NPSC</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Dec</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Reconstructing state-level dispatch in India from public data</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · NPSC</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Oct</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Assessing classroom thermal comfort with CFD in hot, humid climates</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · EI.A</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Oct</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Data centre integration in Indian residential renewable energy communities</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · EI.A</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Oct</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Quantifying responses to dynamic pricing through behavioural clustering</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · EI.A</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Sep</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 22px;">
+          <div style="flex: 1 1 250px; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Anupama Kowli wins 1973 Batch Excellence in Research Award</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+          <img src="photos/about/award-1973-batch.jpg" alt="Prof. Kowli receives the award at IIT Bombay’s National Engineers’ Day celebrations." title="Click to enlarge" onClick="{{ openPhoto }}" loading="lazy" decoding="async" style="width: 168px; aspect-ratio: 3 / 2; object-fit: cover; display: block; flex-shrink: 0; border-radius: 3px; cursor: zoom-in; transition: opacity 0.2s;" style-hover="opacity:0.88;">
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Jun</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 22px;">
+          <div style="flex: 1 1 250px; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">FlexiHome wins the ACE Rising Star Award</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+            <div style="font-size: 14px; line-height: 1.6; color: rgb(91, 107, 120); margin-top: 6px;">Led by Prof. Kowli, at <a href="https://wri-india.org/initiatives/accelerating-clean-energy-india" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">Accelerating Clean Energy (ACE) 2026</a>, WRI India, 23–24 June.</div>
+          </div>
+          <img src="photos/news/ace-2026-team.jpg" alt="Mrinal Kanti Dey, Sri Sankaran and Gopalji Kalojiya with their poster at ACE 2026, IIT Bombay." title="Click to enlarge" onClick="{{ openPhoto }}" loading="lazy" decoding="async" style="width: 168px; aspect-ratio: 3 / 2; object-fit: cover; display: block; flex-shrink: 0; border-radius: 3px; cursor: zoom-in; transition: opacity 0.2s;" style-hover="opacity:0.88;">
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Feb</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">A thermal comfort classification model for India</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · Building and Environment</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Dec</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2025</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Tariff impact analysis on peer-to-peer energy sharing</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · ICPS</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Dec</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2025</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Battery degradation modelling for home energy scheduling</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · ETFG</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Oct</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2025</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Analog-digital predictive control for grid-connected converters</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · IECON</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Aug</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2025</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;"><a href="publications.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Scheduling heat pumps to balance thermal storage and grid export</a></h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Publication · EIA Nordic</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2025</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli invited panelist at GIS Connect 2025, Burns &amp; McDonnell India</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Invited</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">—</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli invited panelist on the data centre industry at Energize 5.0, Siemens Bengaluru</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Invited</div>
+          </div>
+        </article>
+      <div id="older-news" style="display: grid; grid-template-rows: {{ olderRows }}; opacity: {{ olderOpacity }}; visibility: {{ olderVisibility }}; transition: grid-template-rows 0.55s cubic-bezier(.22,.7,.2,1), opacity 0.45s ease, visibility 0.55s ease;">
+        <div style="min-height: 0px; overflow: hidden;">
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Apr</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2024</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Team SHUNYA, mentored by Prof. Kowli, wins first place in the U.S. Solar Decathlon Design Challenge</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 11.5px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2023–24</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli receives TIH-IoT Faculty Fellowship from the TIH-IoT Foundation</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Apr</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2023</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Team SHUNYA, mentored by Prof. Kowli, is first runner-up in the U.S. Solar Decathlon Build Challenge</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2022</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Yuvraj Singh Rathore, mentored by Prof. Kowli, wins Best Departmental Thesis and POSOCO Best Thesis Awards</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Apr</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2021</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Team SHUNYA, mentored by Prof. Kowli, is first runner-up in the U.S. Solar Decathlon Design Challenge</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2020</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Yogesh Yadav, mentored by Prof. Kowli, wins Best Departmental Thesis Award</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2020</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli receives BHAVAN fellowship from the Department of Science and Technology and the Indo-US Science and Technology Forum</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2020</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli wins Prahlad P Chhabria Award for Best Woman Professional (Early Career)</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2020</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli receives Departmental Excellence in Teaching Award, IIT Bombay</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2019</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli invited speaker at the Japan Science and Technology Agency workshop on Distributed Energy Management Systems</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Invited</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2019</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli invited visitor to the Mathematics of Energy Systems programme, Isaac Newton Institute, Cambridge</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Invited</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Feb</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2018</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli invited speaker at the National Academies Conference on Global Electrification, Italy</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Invited</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Jun</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2016</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli invited speaker at the ICMS workshop on Energy Management: Flexibility, Risk and Optimisation, UK</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Invited</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2014</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli invited visitor to KTH, Sweden, under the KTH–IITB agreement</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Invited</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2013</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli invited to the Indo-American Frontiers of Engineering Symposium, India</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Invited</div>
+          </div>
+        </article>
+        <article style="display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0px;">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="font-size: 13px; font-weight: 600; color: rgb(168, 101, 15); line-height: 48px;">2005</div></div>
+          <div style="flex: 1 1 0%; min-width: 0px;">
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 19px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px;">Prof. Kowli receives Siemens Budding Technocrats Scholarship</h3>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; font-weight: 600; color: rgb(30, 128, 116); margin-top: 6px;">Award</div>
+          </div>
+        </article>
+        </div>
+      </div>
+      </div>
+      <button id="earlier" onClick="{{ toggleOlder }}" aria-expanded="{{ olderExpanded }}" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0px; padding: 15px 22px; border: 0px; border-top: 1px solid rgba(22,33,43,0.12); background: rgb(243, 244, 246); cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(168, 101, 15); transition: background-color 0.2s, color 0.2s;" style-hover="background-color:rgb(247,241,233); color:#16212B;">
+        <span>{{ olderLabel }}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: {{ olderArrow }}; transition: transform 0.45s ease;"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 0px 0px 88px; border-top: 1px solid rgba(22, 33, 43, 0.12); padding-top: 64px;">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(168, 101, 15); margin-bottom: 14px;">Blog &amp; Posts</div>
+    <h2 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: clamp(24px, 2.8vw, 30px); margin: 0px 0px 32px;">Lighter reads from the group.</h2>
+    <div style="max-width: 480px;">
+      <div style="background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 16px 18px;">
+          <div style="width: 38px; height: 38px; border-radius: 50%; background: rgb(243, 244, 246); border: 1px solid rgba(22,33,43,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: rgb(168, 101, 15); font-family: Fraunces, serif; font-weight: 600; font-size: 14px;">AK</div>
+          <div>
+            <div style="font-family: Fraunces, serif; font-weight: 600; font-size: 14.5px; line-height: 1.2;">Anupama Kowli's Research Group</div>
+            <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: rgb(91, 107, 120); margin-top: 2px;">@kowligroup</div>
+          </div>
+        </div>
+        <div style="background: rgb(243, 244, 246); border-top: 1px solid rgba(22,33,43,0.12); border-bottom: 1px solid rgba(22,33,43,0.12);">
+          <img src="photos/news/ac-demand-response-cartoon.jpg" alt="Four-panel comic: a resident's AC setpoint shifts from 24°C to 26°C during a demand response event, earning a small payment" style="width: 100%; display: block;">
+        </div>
+        <div style="padding: 16px 18px 8px;">
+          <h3 style="font-family: Fraunces, serif; font-weight: 600; font-size: 16px; margin: 0px 0px 6px;">AC demand flexibility, explained in four panels</h3>
+          <p style="color: rgb(22, 33, 43); font-size: 13.5px; margin: 0px; line-height: 1.5;">A resident's AC setpoint shifts from 24°C to 26°C during a one-hour demand response event — saving energy and earning a small UPI payment for participating.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 22px; padding: 10px 18px 16px; border-top: 1px solid rgba(22,33,43,0.12); margin-top: 10px;">
+          <button style="display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0px; cursor: pointer; color: rgb(91, 107, 120); font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; transition: color 0.2s;" style-hover="color:#A8650F;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>Like</button>
+          <button style="display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0px; cursor: pointer; color: rgb(91, 107, 120); font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; transition: color 0.2s;" style-hover="color:#A8650F;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-1.1 4.2L21 21l-5.3-1.1a8.5 8.5 0 1 1 5.3-8.4z"></path></svg>Comment</button>
+          <button style="display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0px; cursor: pointer; color: rgb(91, 107, 120); font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; transition: color 0.2s;" style-hover="color:#A8650F;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v14"></path></svg>Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding: 60px 0px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12); background: rgb(243, 244, 246);">
+  <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 32px;">
+    <div>
+      <a href="index.html#home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
+        <img src="photos/site/iitb-logo.png" decoding="async" alt="IIT Bombay logo" style="height: 38px; width: auto; display: block; flex-shrink: 0;">
+        <span style="font-family: Fraunces, serif; font-size: 16px; font-weight: 600; line-height: 1.25;"><span style="color: rgb(168, 101, 15);">Anupama Kowli's</span><br>Research Group</span>
+      </a>
+      <p style="color: rgb(22, 33, 43); font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12.5px; line-height: 1.7; margin: 16px 0px 0px;">Department of Electrical Engineering<br>Indian Institute of Technology Bombay<br>Powai, Mumbai 400076</p>
+      <div style="display: flex; gap: 10px; margin-top: 18px;">
+        <a href="mailto:anu.kowli@iitb.ac.in" aria-label="Email" style="width: 34px; height: 34px; border-radius: 3px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; color: rgb(91, 107, 120); transition: color 0.15s, border-color 0.15s;" style-hover="color:#A8650F; border-color:rgba(168,101,15,0.4);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 7l10 6 10-6"></path></svg></a>
+        <a href="https://scholar.google.com/citations?user=0cuvAPkAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" style="width: 34px; height: 34px; border-radius: 3px; background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); display: flex; align-items: center; justify-content: center; color: rgb(91, 107, 120); transition: color 0.15s, border-color 0.15s;" style-hover="color:#A8650F; border-color:rgba(168,101,15,0.4);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path><path d="M6.5 9.75V15c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V9.75"></path><path d="M21 8v6"></path></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Research</h3>
+      <a href="smart-buildings.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Smart Buildings</a>
+      <a href="energy-analytics.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Energy Analytics</a>
+      <a href="market-studies.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Market Studies</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Resources</h3>
+      <a href="publications.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Publications</a>
+      <a href="projects.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Projects</a>
+      <a href="news.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">News &amp; Blogs</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">About</h3>
+      <a href="about.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">About the Lab</a>
+      <a href="team.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Our Team</a>
+      <a href="https://www.iitb.ac.in" target="_blank" rel="noopener" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">IIT Bombay</a>
+    </div>
+    <div>
+      <h3 style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(168, 101, 15); margin: 0px 0px 14px;">Connect</h3>
+      <a href="contact.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Contact Us</a>
+      <a href="contact.html" style="color: rgb(91, 107, 120); text-decoration: none; font-size: 14px; display: block; padding: 5px 0px; transition: color 0.15s;" style-hover="color:#16212B;">Prospective Students</a>
+    </div>
+  </div>
+  <div style="max-width: 1180px; margin: 40px auto 0px; padding: 18px 32px; border-top: 1px solid rgba(22, 33, 43, 0.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(91, 107, 120);">© {{ currentYear }} Anupama Kowli's Research Group</div>
+    <div style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; color: rgb(91, 107, 120);">Department of Electrical Engineering, IIT Bombay</div>
+  </div>
+</footer>
+
+<div onClick="{{ closePhoto }}" style="position: fixed; inset: 0px; z-index: 999; display: flex; align-items: center; justify-content: center; padding: 28px; box-sizing: border-box; background: rgb(255,255,255); cursor: zoom-out; opacity: {{ phOpacity }}; visibility: {{ phVisibility }}; transition: opacity 0.4s ease, visibility 0.4s ease;">
+  <div role="dialog" aria-modal="true" aria-label="News photo" style="max-width: min(1000px, 100%); text-align: center; transform: {{ phTransform }}; transition: transform 0.45s cubic-bezier(.22,.7,.2,1);">
+    <img src="{{ phSrc }}" alt="{{ phCap }}" style="max-width: 100%; max-height: calc(100vh - 170px); object-fit: contain; border-radius: 4px; box-shadow: rgba(22,33,43,0.25) 0px 24px 50px;">
+    <div style="font-family: Fraunces, serif; font-size: 17px; line-height: 1.45; color: #16212B; margin: 18px auto 0px; max-width: 640px;">{{ phCap }}</div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+/* One set of page-wide listeners: phone menu, swipe in photo viewers. */
+function siteInit() {
+  if (typeof document === 'undefined' || window.__siteInit) return;
+  window.__siteInit = true;
+  const root = document.documentElement;
+  const setNav = (on) => {
+    root.classList.toggle('nav-open', on);
+    const b = document.querySelector('.nav-btn');
+    if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) document.querySelectorAll('.has-dd.open').forEach(l => l.classList.remove('open'));
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.nav-btn')) { setNav(!root.classList.contains('nav-open')); return; }
+    if (!root.classList.contains('nav-open')) return;
+    const top = e.target.closest('.has-dd > a');
+    if (top) {
+      e.preventDefault();
+      const li = top.parentElement, on = !li.classList.contains('open');
+      document.querySelectorAll('.has-dd.open').forEach(l => l.classList.remove('open'));
+      li.classList.toggle('open', on);
+      return;
+    }
+    if (e.target.closest('.nav-list a') || !e.target.closest('nav')) setNav(false);
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+  let t0 = null;
+  document.addEventListener('touchstart', (e) => { const lb = e.target.closest && e.target.closest('.lb'); t0 = lb && e.touches.length === 1 ? { lb, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!t0) return;
+    const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { const b = t0.lb.querySelector(dx < 0 ? '.lb-next' : '.lb-prev'); if (b) b.click(); }
+    t0 = null;
+  }, { passive: true });
+}
+
+class Component extends DCLogic {
+  state = { olderOpen: false, bulletinOn: true, phOpen: false, phSrc: 'photos/news/ace-2026-team.jpg', phCap: '' };
+
+  onKey = (e) => { if (e.key === 'Escape' && this.state.phOpen) this.setState({ phOpen: false }); };
+
+  scrollNews(open) {
+    const box = document.getElementById('news-scroll');
+    const older = document.getElementById('older-news');
+    if (box && older) box.scrollTo({ top: open ? older.offsetTop : 0, behavior: 'smooth' });
+  }
+
+  stepNews() {
+    const box = document.getElementById('news-scroll');
+    if (!box || !this.state.bulletinOn || this.held || this.state.phOpen || document.hidden) return;
+    if (Date.now() - (this.lastTouch || 0) < 8000 || (box.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) return;
+    if (box.scrollTop + box.clientHeight >= box.scrollHeight - 4) { box.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const next = Array.from(box.querySelectorAll('article')).find(a => a.offsetTop > box.scrollTop + 12);
+    if (next) box.scrollTo({ top: next.offsetTop, behavior: 'smooth' });
+  }
+
+  toggleOlder() {
+    this.lastTouch = Date.now();
+    const open = !this.state.olderOpen;
+    this.setState({ olderOpen: open });
+    if (open) setTimeout(() => this.scrollNews(true), 580);
+    else this.scrollNews(false);
+  }
+
+  componentDidMount() {
+    window.addEventListener('keydown', this.onKey);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ bulletinOn: false });
+    this.touchNews = () => { this.lastTouch = Date.now(); };
+    ['wheel', 'touchstart', 'touchmove'].forEach(n => window.addEventListener(n, this.touchNews, { passive: true }));
+    this.newsTimer = setInterval(() => this.stepNews(), 3500);
+    if (window.location.hash === '#earlier') {
+      this.setState({ olderOpen: true });
+      setTimeout(() => {
+        const el = document.getElementById('news-scroll');
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 130, behavior: 'smooth' });
+        this.scrollNews(true);
+      }, 620);
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this.onKey);
+    ['wheel', 'touchstart', 'touchmove'].forEach(n => window.removeEventListener(n, this.touchNews));
+    clearInterval(this.newsTimer);
+  }
+
+  renderVals() {
+    siteInit();
+    return {
+      currentYear: new Date().getFullYear(),
+      toggleOlder: () => this.toggleOlder(),
+      holdBulletin: () => { this.held = true; },
+      releaseBulletin: () => { this.held = false; },
+      olderExpanded: this.state.olderOpen ? 'true' : 'false',
+      olderLabel: this.state.olderOpen ? 'Hide earlier news' : 'Show earlier news',
+      olderArrow: this.state.olderOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+      olderRows: this.state.olderOpen ? '1fr' : '0fr',
+      olderOpacity: this.state.olderOpen ? 1 : 0,
+      olderVisibility: this.state.olderOpen ? 'visible' : 'hidden',
+      openPhoto: (e) => this.setState({ phOpen: true, phSrc: e.currentTarget.getAttribute('src'), phCap: e.currentTarget.getAttribute('alt') }),
+      closePhoto: () => this.setState({ phOpen: false }),
+      phSrc: this.state.phSrc,
+      phCap: this.state.phCap,
+      phOpacity: this.state.phOpen ? 1 : 0,
+      phVisibility: this.state.phOpen ? 'visible' : 'hidden',
+      phTransform: this.state.phOpen ? 'translateY(0px) scale(1)' : 'translateY(24px) scale(0.96)',
+    };
+  }
+}
+
+</script>
+</body>
+</html>
