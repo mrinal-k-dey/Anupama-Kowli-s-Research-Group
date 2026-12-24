@@ -64,6 +64,7 @@
       .lb-x{top:14px !important; right:14px !important; z-index:30;}
       .lb-cap{width:auto !important; left:20px !important; right:20px !important; font-size:12px !important; transform:none !important; max-width:none !important;}
     }
+    @media (max-width:900px){section .news-grid{grid-template-columns:minmax(0, 1fr) !important;}}
     @media (max-width:700px){
       [style*="padding: 0px 32px"], [style*="padding: 18px 32px"]{padding-left:20px !important; padding-right:20px !important;}
       section[style*="padding: 72px 0px"], section[style*="padding: 80px 0px"], section[style*="padding: 88px 0px"], section[style*="padding: 96px 0px"]{padding-top:48px !important; padding-bottom:48px !important;}
@@ -74,7 +75,6 @@
       .cv-wrap{padding:0 !important;} .cv-wrap > div{border:0 !important; border-radius:0 !important;} #cv-scroll{padding:10px 10px 4px !important;}
       section .prow{grid-template-columns:34px minmax(0, 1fr) !important; gap:6px 10px !important; padding:20px 0 !important;}
       section .prow > *{grid-column:2;} section .prow > *:first-child{grid-column:1;}
-      #news [style*="height: 100%"]{height:auto !important;} #news a[style*="margin-top: auto"]{margin-top:18px !important;}
       [style*="text-align: justify"]{text-align:left !important;}
       .hero-key{display:none !important;} .hero-art{opacity:0.25 !important;}
       .lb .lb-cap-side{left:70px !important; right:70px !important; bottom:20px !important;}
@@ -458,125 +458,47 @@
 
 <section id="news" style="padding: 88px 0px; border-top: 1px solid rgba(22, 33, 43, 0.12);">
   <div style="max-width: 1180px; margin: 0px auto; padding: 0px 32px;">
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-      <div style="background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 26px 26px 22px; display: flex; flex-direction: column; height: 100%;">
-        <div style="display: flex; justify-content: space-between; align-items: center; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: rgb(22, 33, 43); padding-bottom: 16px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); margin-bottom: 6px;">
-          <span>Latest News</span>
-          <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+    <div class="news-grid" style="display: grid; grid-template-columns: minmax(0px, 1.7fr) minmax(0px, 1fr); gap: 24px;">
+      <div style="background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; overflow: hidden; box-shadow: rgba(22, 33, 43, 0.08) 0px 8px 24px; display: flex; flex-direction: column; min-width: 0px;">
+        <div style="display: flex; align-items: center; padding: 13px 24px; background: rgb(22, 33, 43); border-bottom: 3px solid rgb(168, 101, 15);">
+          <h2 style="font-family: Fraunces, serif; font-weight: 600; font-size: 21px; letter-spacing: -0.01em; line-height: 1.3; color: #FFFFFF; margin: 0px;">Latest News</h2>
         </div>
-        <div style="max-height: 270px; overflow-y: auto;">
-          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">FlexiHome, our award-winning smart AC and fan system led by Prof. Kowli, makes the news at Techfest 2026. Read in: <a href="https://www.loksatta.com/mumbai/flexihome-smart-system-ac-energy-saving-iit-bombay-research-mumbai-print-news-zws-70-6327934/" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">Loksatta</a> · <a href="https://timesofindia.indiatimes.com/city/mumbai/flying-taxis-rescue-drones-smart-homes-iit-bombays-techfest-2026-offers-a-glimpse-into-the-future/articleshow/136813082.cms" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">The Times of India</a> · <a href="https://www.hindustantimes.com/cities/mumbai-news/ai-robotics-drones-take-centre-stage-at-iit-bombay-s-techfest-2026-101797448904564.html" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">Hindustan Times</a> · <a href="https://www.newsbytesapp.com/news/science/iit-bombays-techfest-2026-opens-with-ai-robotics-drones/tldr" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">NewsBytes</a></span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2026</span>
-          </div>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Air conditioner demand flexibility in a Mumbai residence — NPSC</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2026</span>
-          </a>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Measurement and model uncertainties in power system state estimation — NPSC</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2026</span>
-          </a>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Reconstructing state-level dispatch in India from public data — NPSC</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2026</span>
-          </a>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Assessing classroom thermal comfort with CFD in hot, humid climates — EI.A</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Oct 2026</span>
-          </a>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Data centre integration in Indian residential renewable energy communities — EI.A</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Oct 2026</span>
-          </a>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Quantifying responses to dynamic pricing through behavioural clustering — EI.A</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Oct 2026</span>
-          </a>
-          <a href="news.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Prof. Anupama Kowli wins 1973 Batch Excellence in Research Award</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Sep 2026</span>
-          </a>
-          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">FlexiHome, led by Prof. Kowli, wins the <a href="https://wri-india.org/initiatives/accelerating-clean-energy-india" target="_blank" rel="noopener" style="color: rgb(168, 101, 15); text-decoration: underline; text-underline-offset: 3px;" style-hover="color:#16212B;">ACE Rising Star Award</a> at Accelerating Clean Energy (ACE) 2026, WRI India, 23–24 June</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Jun 2026</span>
-          </div>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Thermal comfort classification model published — Building and Environment</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Feb 2026</span>
-          </a>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Tariff impact analysis on peer-to-peer energy sharing published — ICPS</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2025</span>
-          </a>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Battery degradation modelling paper presented at ETFG</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Dec 2025</span>
-          </a>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Analog-digital MPC converter paper published — IECON</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Oct 2025</span>
-          </a>
-          <a href="publications.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Scheduling heat pumps for grid export published — EIA Nordic</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">Aug 2025</span>
-          </a>
-          <a href="news.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Prof. Kowli invited panelist at GIS Connect 2025, Burns &amp; McDonnell India</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;">2025</span>
-          </a>
-          <a href="news.html" style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); text-decoration: none; color: inherit;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Prof. Kowli invited panelist on the data centre industry at Energize 5.0, Siemens Bengaluru</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11.5px; color: rgb(91, 107, 120); white-space: nowrap;"></span>
-          </a>
-          <a href="news.html#earlier" style="display: block; padding: 14px 0px 6px; text-decoration: none; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 600; color: rgb(168, 101, 15);" style-hover="color:#16212B;">Earlier news →</a>
+        <div style="padding: 2px 24px;">
+          <article style="display: flex; align-items: center; gap: 20px; padding: 12px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Dec</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 17.5px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px; flex: 1 1 0%; min-width: 0px;"><a href="news.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">FlexiHome makes the news at Techfest 2026</a></h3>
+          </article>
+          <article style="display: flex; align-items: center; gap: 20px; padding: 12px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Dec</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 17.5px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px; flex: 1 1 0%; min-width: 0px;"><a href="news.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">AC flexibility, state estimation and power dispatch at NPSC 2026</a></h3>
+          </article>
+          <article style="display: flex; align-items: center; gap: 20px; padding: 12px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Oct</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 17.5px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px; flex: 1 1 0%; min-width: 0px;"><a href="news.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Classroom comfort, data centres and dynamic pricing at EI.A 2026</a></h3>
+          </article>
+          <article style="display: flex; align-items: center; gap: 20px; padding: 12px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Sep</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 17.5px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px; flex: 1 1 0%; min-width: 0px;"><a href="news.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Prof. Anupama Kowli wins 1973 Batch Excellence in Research Award</a></h3>
+          </article>
+          <article style="display: flex; align-items: center; gap: 20px; padding: 12px 0px;">
+          <div style="width: 62px; flex-shrink: 0; text-align: center; border: 1px solid rgba(168, 101, 15, 0.35); border-radius: 3px; overflow: hidden; font-family: &quot;JetBrains Mono&quot;, monospace;"><div style="background: rgb(168, 101, 15); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 22px;">Sep</div><div style="font-size: 13px; font-weight: 600; color: rgb(22, 33, 43); line-height: 26px;">2026</div></div>
+            <h3 style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 17.5px; line-height: 1.35; color: rgb(22, 33, 43); margin: 0px; flex: 1 1 0%; min-width: 0px;"><a href="news.html" style="color: inherit; text-decoration: none; transition: color 0.2s;" style-hover="color:#A8650F;">Prof. Kowli receives Departmental Excellence in Teaching Award, IIT Bombay</a></h3>
+          </article>
         </div>
-        <a href="publications.html" style="display: block; text-align: center; margin-top: auto; background: rgb(22, 33, 43); color: rgb(255, 255, 255); text-decoration: none; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; padding: 12px; border-radius: 3px; transition: opacity 0.2s;" style-hover="opacity:0.85;">All publications</a>
+        <div style="display: flex; margin-top: auto; border-top: 1px solid rgba(22, 33, 43, 0.12); background: rgb(243, 244, 246);">
+          <a href="news.html" style="flex: 1 1 0%; padding: 15px 12px; text-align: center; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(168, 101, 15); transition: background-color 0.2s, color 0.2s;" style-hover="background-color:rgb(247,241,233); color:#16212B;">All news</a>
+          <a href="publications.html" style="flex: 1 1 0%; padding: 15px 12px; text-align: center; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(168, 101, 15); transition: background-color 0.2s, color 0.2s; border-left: 1px solid rgba(22, 33, 43, 0.12);" style-hover="background-color:rgb(247,241,233); color:#16212B;">All publications</a>
+        </div>
       </div>
-      <div style="background: rgb(255, 255, 255); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 26px 26px 22px; display: flex; flex-direction: column; height: 100%;">
-        <div style="display: flex; justify-content: space-between; align-items: center; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: rgb(22, 33, 43); padding-bottom: 16px; border-bottom: 1px solid rgba(22, 33, 43, 0.12); margin-bottom: 6px;">
-          <span>Open Positions</span>
-          <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
+      <div style="background: rgb(243, 244, 246); border: 1px solid rgba(22, 33, 43, 0.12); border-radius: 3px; padding: 24px; display: flex; flex-direction: column; min-width: 0px; box-sizing: border-box;">
+        <h2 style="font-family: Fraunces, serif; font-weight: 500; font-size: 24px; letter-spacing: -0.01em; line-height: 1.25; color: rgb(22, 33, 43); margin: 0px;">Open Positions</h2>
+        <div style="display: grid; gap: 10px; margin-top: 18px;">
+          <a href="contact.html" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 16px; border-radius: 3px; background: #FFFFFF; border: 1px solid rgb(30, 128, 116); text-decoration: none; transition: box-shadow 0.2s;" style-hover="box-shadow:rgba(22,33,43,0.12) 0px 6px 16px;"><span style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 17px; line-height: 1.35; color: rgb(22, 33, 43);">Community battery sharing pilot</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; width: 74px; box-sizing: border-box; text-align: center; padding: 5px 0px; border-radius: 3px; flex-shrink: 0; background: rgb(30, 128, 116); border: 1px solid rgb(30, 128, 116); color: #FFFFFF;">Open</span></a>
+          <a href="contact.html" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 16px; border-radius: 3px; background: #FFFFFF; border: 1px solid rgb(30, 128, 116); text-decoration: none; transition: box-shadow 0.2s;" style-hover="box-shadow:rgba(22,33,43,0.12) 0px 6px 16px;"><span style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 17px; line-height: 1.35; color: rgb(22, 33, 43);">NILM for Indian households</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; width: 74px; box-sizing: border-box; text-align: center; padding: 5px 0px; border-radius: 3px; flex-shrink: 0; background: rgb(30, 128, 116); border: 1px solid rgb(30, 128, 116); color: #FFFFFF;">Open</span></a>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 16px; border-radius: 3px; border: 1px solid rgba(22, 33, 43, 0.12);"><span style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 17px; line-height: 1.35; color: rgb(91, 107, 120);">Cooling flexibility field study</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; width: 74px; box-sizing: border-box; text-align: center; padding: 5px 0px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(22, 33, 43, 0.22); color: rgb(91, 107, 120);">Closed</span></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 16px; border-radius: 3px; border: 1px solid rgba(22, 33, 43, 0.12);"><span style="font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.01em; font-size: 17px; line-height: 1.35; color: rgb(91, 107, 120);">SG-ready heat pump integration</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; width: 74px; box-sizing: border-box; text-align: center; padding: 5px 0px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(22, 33, 43, 0.22); color: rgb(91, 107, 120);">Closed</span></div>
         </div>
-        <div>
-          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Community battery sharing pilot</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 12px; white-space: nowrap; color: rgb(30, 128, 116); border: 1px solid rgb(30, 128, 116);">Recruiting</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">Cooling flexibility field study</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 12px; white-space: nowrap; color: rgb(91, 107, 120); border: 1px solid rgba(22, 33, 43, 0.12);">No openings</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px; border-bottom: 1px solid rgba(22, 33, 43, 0.12);">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">NILM for Indian households</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 12px; white-space: nowrap; color: rgb(30, 128, 116); border: 1px solid rgb(30, 128, 116);">Recruiting</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px; padding: 14px 0px;">
-            <i style="width: 6px; height: 6px; border-radius: 50%; background: rgb(168, 101, 15); display: inline-block; flex-shrink: 0;"></i>
-            <span style="font-size: 14px; color: rgb(22, 33, 43); flex: 1 1 0%; line-height: 1.4;">SG-ready heat pump integration</span>
-            <span style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 12px; white-space: nowrap; color: rgb(91, 107, 120); border: 1px solid rgba(22, 33, 43, 0.12);">No openings</span>
-          </div>
-        </div>
-        <a href="contact.html" style="display: block; text-align: center; margin-top: auto; background: rgb(22, 33, 43); color: rgb(255, 255, 255); text-decoration: none; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; padding: 12px; border-radius: 3px; transition: opacity 0.2s;" style-hover="opacity:0.85;">Join the research group</a>
+        <div style="margin-top: auto; padding-top: 24px;"><a href="contact.html" style="display: block; text-align: center; background: rgb(22, 33, 43); color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 14px; border-radius: 3px; transition: opacity 0.2s;" style-hover="opacity:0.85;">Join the research group</a></div>
       </div>
     </div>
   </div>

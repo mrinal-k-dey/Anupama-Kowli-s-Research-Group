@@ -42,7 +42,7 @@ window.TEAM = {
     },
     {
       name: "Prashant Khare",
-      role: "National Postdoctoral Fellow",
+      role: "Postdoctoral Fellow",
       interests: "Microgrids, wide-area measurement systems, real-time power system simulation.",
       photo: "photos/team/prashant-khare.webp",
       cv: [
@@ -61,7 +61,10 @@ window.TEAM = {
       role: "PhD Student",
       interests: "Smart meter analytics, appliance identification.",
       photo: "photos/team/deepti-shakya.webp",
-      cv: [],
+      cv: [
+        "cvs/deepti-shakya/page-1.webp",
+        "cvs/deepti-shakya/page-2.webp"
+      ],
       linkedin: "https://www.linkedin.com/in/deepti-shakya-9a9916a9/",
       scholar: "https://scholar.google.com/scholar?q=%22Deepti%20Shakya%22%20IIT%20Bombay"
     },
@@ -102,7 +105,10 @@ window.TEAM = {
       role: "PhD Student",
       interests: "Battery degradation, HEMS, cooling demand response.",
       photo: "photos/team/mrinal-kanti-dey.webp",
-      cv: [],
+      cv: [
+        "cvs/mrinal-kanti-dey/page-1.webp",
+        "cvs/mrinal-kanti-dey/page-2.webp"
+      ],
       linkedin: "https://www.linkedin.com/in/mrinal-kanti-dey-4a685b15b/",
       scholar: "https://scholar.google.com/citations?hl=en&user=c0cYZTwAAAAJ"
     },
@@ -168,7 +174,7 @@ window.TEAM = {
     },
     {
       name: "Ayushmaan Singh",
-      role: "B.Tech Student",
+      role: "EIP Student, NIT Surat and IIT Bombay",
       interests: "Smart grids, EV battery diagnostics, embedded systems.",
       photo: "photos/team/ayushmaan-singh.png",
       cv: [
