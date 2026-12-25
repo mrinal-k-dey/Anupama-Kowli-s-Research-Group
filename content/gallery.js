@@ -14,5 +14,6 @@ window.GALLERY = [
   { photo: "photos/gallery/coffee-break-2026-04.webp", caption: "Coffee break, April 2026", shape: 1.333 },
   { photo: "photos/gallery/group-lunch-2026-06.webp", caption: "Group lunch, June 2026", shape: 1.333 },
   { photo: "photos/gallery/lab-visit-2026-07.webp", caption: "In the lab, July 2026", shape: 1.333 },
-  { photo: "photos/gallery/in-the-lab.webp", caption: "In the lab", shape: 1.333 }
+  { photo: "photos/gallery/in-the-lab.webp", caption: "In the lab", shape: 1.333 },
+  { photo: "photos/gallery/visit-shashwat-joshi.webp", caption: "With Shashwat Joshi, Founder and CEO of SJTech Solutions", shape: 1.333 }
 ];

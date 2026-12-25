@@ -59,7 +59,7 @@ window.TEAM = {
     {
       name: "Deepti Shakya",
       role: "PhD Student",
-      interests: "Smart meter analytics, appliance identification.",
+      interests: "Smart meter data analytics.",
       photo: "photos/team/deepti-shakya.webp",
       cv: [
         "cvs/deepti-shakya/page-1.webp",
@@ -117,7 +117,10 @@ window.TEAM = {
       role: "PhD Student",
       interests: "Thermal comfort, smart buildings, occupancy modelling.",
       photo: "photos/team/ojo-patrick-duke.webp",
-      cv: [],
+      cv: [
+        "cvs/ojo-patrick-duke/page-1.webp",
+        "cvs/ojo-patrick-duke/page-2.webp"
+      ],
       linkedin: "https://www.linkedin.com/in/ojo-patrick-duke-1a30a365/",
       scholar: "https://scholar.google.com/citations?hl=en&user=lrlrNDcAAAAJ"
     },
@@ -143,13 +146,15 @@ window.TEAM = {
       scholar: "https://scholar.google.com/scholar?q=%22Archit%20Khurana%22%20IIT%20Bombay"
     },
     {
-      name: "Pallavi Joshi-Buwa",
+      name: "Pallavi Omkar Buwa",
       role: "PhD Student",
-      interests: "",
+      interests: "EV impact assessment, life-cycle emissions.",
       photo: "",
-      cv: [],
+      cv: [
+        "cvs/pallavi-omkar-buwa/page-1.webp"
+      ],
       linkedin: "https://www.linkedin.com/in/pallavi-joshi-buwa-75954696/",
-      scholar: "https://scholar.google.com/scholar?q=%22Pallavi%20Joshi-Buwa%22%20IIT%20Bombay"
+      scholar: "https://scholar.google.com/scholar?q=%22Pallavi%20Omkar%20Buwa%22%20IIT%20Bombay"
     },
     {
       name: "Sri Sankaran",
