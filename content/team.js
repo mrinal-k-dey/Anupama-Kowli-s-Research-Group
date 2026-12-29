@@ -149,7 +149,7 @@ window.TEAM = {
       name: "Pallavi Omkar Buwa",
       role: "PhD Student",
       interests: "EV impact assessment, life-cycle emissions.",
-      photo: "",
+      photo: "photos/team/pallavi-omkar-buwa.webp",
       cv: [
         "cvs/pallavi-omkar-buwa/page-1.webp"
       ],

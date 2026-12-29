@@ -25,6 +25,8 @@
     @keyframes ddPulseB{0%,100%{background-color:rgba(30,128,116,0)}50%{background-color:rgba(30,128,116,0.12)}}
     /* site: smooth menus, pop-ups and phone layout */
     html{scrollbar-gutter:stable; -webkit-text-size-adjust:100%;}
+    /* Let the page wrappers grow with the content, so the top bar stays in view all the way down. */
+    html, body, body > .dc-root, .dc-root > .sc-host{height:auto !important; min-height:100%;}
     .nav-btn{display:none;}
     .dd{opacity:0; visibility:hidden; transform:translateX(-50%) translateY(-6px) !important; transition:opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;}
     .has-dd:hover > .dd, .has-dd:has(:focus-visible) > .dd{opacity:1; visibility:visible; transform:translateX(-50%) !important;}
