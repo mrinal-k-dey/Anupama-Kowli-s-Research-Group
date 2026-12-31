@@ -9,6 +9,7 @@
   Move to alumni      Cut the block and paste it inside "alumni".
   No photo yet        Write photo: ""   (their initials are shown instead)
   No LinkedIn, etc.   Write linkedin: "" or scholar: ""   (the button is hidden)
+  Personal website    Add a line website: "https://..." after scholar (only if they have one)
   CV                  One picture for each page, in order. No CV: write cv: []
 
   Capital and small letters in file names must match exactly.
@@ -84,7 +85,9 @@ window.TEAM = {
       role: "PhD Student",
       interests: "Heat pumps, HEMS, thermal storage.",
       photo: "photos/team/aditya-somawanshi.webp",
-      cv: [],
+      cv: [
+        "cvs/aditya-somawanshi/page-1.webp"
+      ],
       linkedin: "https://www.linkedin.com/in/aditya-somawanshi-052512104/",
       scholar: "https://scholar.google.com/scholar?q=%22Aditya%20Somawanshi%22%20IIT%20Bombay"
     },
@@ -110,7 +113,8 @@ window.TEAM = {
         "cvs/mrinal-kanti-dey/page-2.webp"
       ],
       linkedin: "https://www.linkedin.com/in/mrinal-kanti-dey-4a685b15b/",
-      scholar: "https://scholar.google.com/citations?hl=en&user=c0cYZTwAAAAJ"
+      scholar: "https://scholar.google.com/citations?hl=en&user=c0cYZTwAAAAJ",
+      website: "https://mrinal-k-dey.github.io/"
     },
     {
       name: "Ojo Patrick Duke",
@@ -206,16 +210,17 @@ window.TEAM = {
   alumni: [
     {
       name: "Joel Jose",
-      role: "PhD Student",
+      role: "PhD Graduate",
       interests: "Distribution systems, reliability, optimization.",
       photo: "photos/team/joel-jose.webp",
       cv: [],
       linkedin: "https://www.linkedin.com/in/joeljoseiitb/",
-      scholar: "https://scholar.google.co.in/citations?user=1mh3uBwAAAAJ&hl=en"
+      scholar: "https://scholar.google.co.in/citations?user=1mh3uBwAAAAJ&hl=en",
+      website: "https://joel-jose.github.io/"
     },
     {
       name: "Raj Raviraj",
-      role: "PhD Student",
+      role: "PhD Graduate",
       interests: "Power systems, optimization.",
       photo: "photos/team/raj-raviraj.webp",
       cv: [],
@@ -224,7 +229,7 @@ window.TEAM = {
     },
     {
       name: "Siddhant Vibhute",
-      role: "PhD Student",
+      role: "PhD Graduate",
       interests: "HEMS, demand response, optimization.",
       photo: "photos/team/siddhant-vibhute.webp",
       cv: [],
@@ -232,13 +237,13 @@ window.TEAM = {
       scholar: "https://scholar.google.com/citations?hl=en&user=o9Cnsu0AAAAJ"
     },
     {
-      name: "Vignesh",
+      name: "Vighnesh Pawaskar",
       role: "Project Research Associate",
-      interests: "",
-      photo: "",
+      interests: "Industrial AI, signal processing, anomaly detection.",
+      photo: "photos/team/vighnesh-pawaskar.webp",
       cv: [],
-      linkedin: "",
-      scholar: "https://scholar.google.com/scholar?q=%22Vignesh%22%20IIT%20Bombay"
+      linkedin: "https://www.linkedin.com/in/vighnesh-pawaskar/",
+      scholar: ""
     }
   ],
 
